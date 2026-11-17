@@ -24,4 +24,4 @@ To replay a synthetic source file offline and print JSON findings and skipped li
 
 The replay reads a single small file and does not use scenario labels. It assumes one year and one fixed UTC offset for that file; it does not infer year rollover or daylight-saving changes. The two benign files produce no findings; the burst file produces one. These synthetic examples are checks of behavior, not a measurement of real-world detection accuracy.
 
-The first sanitised Kali sample is `tests/fixtures/lab_ssh_2026-11-17.log`. Replay it with `--year 2026 --utc-offset=-05:00`. Its provenance and limits are in `docs/SSH_LAB_SAMPLE_2026-11-17.md`; use `docs/SSH_SAMPLE_PROTOCOL.md` for further samples.
+Three sanitised Kali episodes are in `tests/fixtures/`: one and two password errors followed by success, plus the three-error burst. Replay them with `--year 2026 --utc-offset=-05:00`. The bounded rules-only check is in `docs/SSH_RULES_BASELINE_2026-11-17.md`; capture details are in `docs/SSH_LAB_SAMPLE_2026-11-17.md` and `docs/SSH_LAB_BENIGN_SAMPLES_2026-11-17.md`. Use `docs/SSH_SAMPLE_PROTOCOL.md` for further samples.

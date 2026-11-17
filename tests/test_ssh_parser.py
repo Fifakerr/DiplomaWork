@@ -88,6 +88,45 @@ class SshParserTests(unittest.TestCase):
         self.assertEqual("2026-11-17T18:07:10Z", events[0]["event_time"])
         self.assertEqual("2026-11-17T18:07:39Z", events[-1]["event_time"])
 
+    def test_separated_benign_lab_episodes_do_not_accumulate_failures(self):
+        events = []
+        for name in ("lab_ssh_one_failure_2026-11-17", "lab_ssh_two_failures_2026-11-17"):
+            source = f"tests/fixtures/{name}.log"
+            lines = (FIXTURE_DIR / f"{name}.log").read_text(
+                encoding="utf-8"
+            ).splitlines()
+            parsed, _ = parse_sshd_lines(
+                lines, source=source, year=2026, utc_offset="-05:00"
+            )
+            events.extend(parsed)
+
+        self.assertEqual(5, len(events))
+        self.assertEqual([], detect_ssh_bursts(events))
+
+    def test_full_lab_timeline_has_only_the_burst_finding(self):
+        events = []
+        for name in (
+            "lab_ssh_2026-11-17",
+            "lab_ssh_one_failure_2026-11-17",
+            "lab_ssh_two_failures_2026-11-17",
+        ):
+            source = f"tests/fixtures/{name}.log"
+            lines = (FIXTURE_DIR / f"{name}.log").read_text(
+                encoding="utf-8"
+            ).splitlines()
+            parsed, _ = parse_sshd_lines(
+                lines, source=source, year=2026, utc_offset="-05:00"
+            )
+            events.extend(parsed)
+
+        findings = detect_ssh_bursts(events)
+        self.assertEqual(9, len(events))
+        self.assertEqual(1, len(findings))
+        self.assertEqual(
+            [f"tests/fixtures/lab_ssh_2026-11-17.log#L{number}" for number in (2, 4, 6, 9)],
+            findings[0]["evidence_event_ids"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

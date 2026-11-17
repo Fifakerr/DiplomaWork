@@ -2,5 +2,7 @@
   "single_failure_then_success": "benign",
   "two_failures_then_success": "benign_unusual",
   "burst_then_success": "simulated_attack",
-  "lab_ssh_2026-11-17": "simulated_attack"
+  "lab_ssh_2026-11-17": "simulated_attack",
+  "lab_ssh_one_failure_2026-11-17": "benign",
+  "lab_ssh_two_failures_2026-11-17": "benign_unusual"
 }

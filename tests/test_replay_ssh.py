@@ -87,6 +87,34 @@ class ReplaySshTests(unittest.TestCase):
         self.assertEqual("labuser", output["findings"][0]["user"])
         self.assertEqual("lab-host-01", output["findings"][0]["host"])
 
+    def test_lab_single_failure_then_success_has_no_finding(self):
+        source, result = replay("lab_ssh_one_failure_2026-11-17", utc_offset="-05:00")
+
+        self.assertEqual(0, result.returncode, result.stderr)
+        output = json.loads(result.stdout)
+        self.assertEqual(5, output["line_count"])
+        self.assertEqual(2, output["event_count"])
+        self.assertEqual(
+            [f"{source}#L1", f"{source}#L3", f"{source}#L5"],
+            output["skipped_raw_refs"],
+        )
+        self.assertEqual(0, output["finding_count"])
+        self.assertEqual([], output["findings"])
+
+    def test_lab_two_failures_then_success_has_no_finding(self):
+        source, result = replay("lab_ssh_two_failures_2026-11-17", utc_offset="-05:00")
+
+        self.assertEqual(0, result.returncode, result.stderr)
+        output = json.loads(result.stdout)
+        self.assertEqual(8, output["line_count"])
+        self.assertEqual(3, output["event_count"])
+        self.assertEqual(
+            [f"{source}#L{number}" for number in (1, 3, 4, 6, 8)],
+            output["skipped_raw_refs"],
+        )
+        self.assertEqual(0, output["finding_count"])
+        self.assertEqual([], output["findings"])
+
     def test_invalid_offset_is_rejected(self):
         _, result = replay("single_failure_then_success", utc_offset="not-an-offset")
 

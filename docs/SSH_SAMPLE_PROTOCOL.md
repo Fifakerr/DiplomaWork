@@ -2,9 +2,11 @@
 
 ## Current status
 
-The repository contains synthetic SSH episodes and one sanitised Kali
-laboratory sample. Its provenance and limited check are recorded in
-`docs/SSH_LAB_SAMPLE_2026-11-17.md`. Further samples will remain offline
+The repository contains synthetic SSH episodes and three sanitised Kali
+laboratory episodes. Their provenance and limited checks are recorded in
+`docs/SSH_LAB_SAMPLE_2026-11-17.md`,
+`docs/SSH_LAB_BENIGN_SAMPLES_2026-11-17.md`, and
+`docs/SSH_RULES_BASELINE_2026-11-17.md`. Further samples will remain offline
 replays; they do not require Wazuh, Zeek, Docker, a database, or ML.
 
 ## Obtain one small sample
@@ -21,7 +23,9 @@ replays; they do not require Wazuh, Zeek, Docker, a database, or ML.
    If the interval crosses a year boundary or a UTC-offset change, split it
    into separate samples or provide timestamp metadata for each line.
 4. Record a SHA-256 hash of the sanitised file so later runs use the same
-   observations. Do not use rule findings as scenario labels.
+   observations. Versioned `.log` files use LF line endings via
+   `.gitattributes` so their hashes remain stable across Git checkouts. Do
+   not use rule findings as scenario labels.
 
 | Manifest field | Record |
 |---|---|
