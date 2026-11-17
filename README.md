@@ -23,3 +23,5 @@ To replay a synthetic source file offline and print JSON findings and skipped li
 ```
 
 The replay reads a single small file and does not use scenario labels. It assumes one year and one fixed UTC offset for that file; it does not infer year rollover or daylight-saving changes. The two benign files produce no findings; the burst file produces one. These synthetic examples are checks of behavior, not a measurement of real-world detection accuracy.
+
+Before replaying a laboratory sample, use the collection and independent-labeling checklist in `docs/SSH_SAMPLE_PROTOCOL.md`.
