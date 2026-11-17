@@ -1,0 +1,2 @@
+Nov 17 12:00:00 linux-01 sshd[1201]: Failed password for alice from 192.0.2.10 port 41001 ssh2
+Nov 17 12:01:00 linux-01 sshd[1201]: Accepted password for alice from 192.0.2.10 port 41002 ssh2
