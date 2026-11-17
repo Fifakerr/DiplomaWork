@@ -1,0 +1,4 @@
+Nov 17 12:10:00 linux-01 sshd[1205]: Failed password for alice from 192.0.2.10 port 41010 ssh2
+Nov 17 12:11:00 linux-01 sshd[1205]: Failed password for alice from 192.0.2.10 port 41011 ssh2
+Nov 17 12:12:00 linux-01 sshd[1205]: Accepted password for alice from 192.0.2.10 port 41012 ssh2
+Nov 17 12:12:01 linux-01 sshd[1205]: pam_unix(sshd:session): session opened for user alice

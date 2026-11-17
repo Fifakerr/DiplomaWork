@@ -27,6 +27,14 @@ def parse_sshd_lines(lines, *, source, year, utc_offset):
     """
     if not source:
         raise ValueError("source must identify the input file")
+    if isinstance(year, bool) or not isinstance(year, int) or not 1 <= year <= 9999:
+        raise ValueError("year must be an integer from 1 to 9999")
+    if not isinstance(utc_offset, str) or not re.fullmatch(r"[+-]\d{2}:\d{2}", utc_offset):
+        raise ValueError("utc_offset must have the form +HH:MM or -HH:MM")
+    try:
+        datetime.strptime(f"2000 Jan 01 00:00:00 {utc_offset}", "%Y %b %d %H:%M:%S %z")
+    except ValueError as exc:
+        raise ValueError("utc_offset must be a valid UTC offset") from exc
 
     events = []
     skipped_raw_refs = []

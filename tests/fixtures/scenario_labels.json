@@ -1,4 +1,5 @@
 {
   "single_failure_then_success": "benign",
+  "two_failures_then_success": "benign_unusual",
   "burst_then_success": "simulated_attack"
 }
