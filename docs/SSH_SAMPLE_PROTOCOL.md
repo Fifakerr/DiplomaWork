@@ -2,10 +2,10 @@
 
 ## Current status
 
-The repository contains only synthetic SSH events and log lines. No laboratory
-or production SSH sample has been supplied. The first real-format check will
-remain an offline replay; it will not require Wazuh, Zeek, Docker, a database,
-or ML.
+The repository contains synthetic SSH episodes and one sanitised Kali
+laboratory sample. Its provenance and limited check are recorded in
+`docs/SSH_LAB_SAMPLE_2026-11-17.md`. Further samples will remain offline
+replays; they do not require Wazuh, Zeek, Docker, a database, or ML.
 
 ## Obtain one small sample
 

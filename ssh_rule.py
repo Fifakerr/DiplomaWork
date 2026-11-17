@@ -1,4 +1,4 @@
-"""Rules-only detection for synthetic Linux SSH authentication events."""
+"""Rules-only detection for normalized Linux SSH authentication events."""
 
 from datetime import datetime, timedelta
 

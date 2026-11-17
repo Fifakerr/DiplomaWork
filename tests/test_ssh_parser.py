@@ -75,6 +75,19 @@ class SshParserTests(unittest.TestCase):
         self.assertEqual([], skipped)
         self.assertEqual("2026-11-17T12:00:00Z", events[0]["event_time"])
 
+    def test_lab_journal_uses_recorded_offset(self):
+        source = "tests/fixtures/lab_ssh_2026-11-17.log"
+        lines = (FIXTURE_DIR / "lab_ssh_2026-11-17.log").read_text(
+            encoding="utf-8"
+        ).splitlines()
+        events, skipped = parse_sshd_lines(
+            lines, source=source, year=2026, utc_offset="-05:00"
+        )
+
+        self.assertEqual(6, len(skipped))
+        self.assertEqual("2026-11-17T18:07:10Z", events[0]["event_time"])
+        self.assertEqual("2026-11-17T18:07:39Z", events[-1]["event_time"])
+
 
 if __name__ == "__main__":
     unittest.main()

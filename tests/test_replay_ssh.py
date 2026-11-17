@@ -68,6 +68,25 @@ class ReplaySshTests(unittest.TestCase):
         self.assertEqual(0, output["finding_count"])
         self.assertEqual([], output["findings"])
 
+    def test_lab_journal_counts_only_sshd_password_messages(self):
+        source, result = replay("lab_ssh_2026-11-17", utc_offset="-05:00")
+
+        self.assertEqual(0, result.returncode, result.stderr)
+        output = json.loads(result.stdout)
+        self.assertEqual(10, output["line_count"])
+        self.assertEqual(4, output["event_count"])
+        self.assertEqual(
+            [f"{source}#L{number}" for number in (1, 3, 5, 7, 8, 10)],
+            output["skipped_raw_refs"],
+        )
+        self.assertEqual(1, output["finding_count"])
+        self.assertEqual(
+            [f"{source}#L{number}" for number in (2, 4, 6, 9)],
+            output["findings"][0]["evidence_event_ids"],
+        )
+        self.assertEqual("labuser", output["findings"][0]["user"])
+        self.assertEqual("lab-host-01", output["findings"][0]["host"])
+
     def test_invalid_offset_is_rejected(self):
         _, result = replay("single_failure_then_success", utc_offset="not-an-offset")
 

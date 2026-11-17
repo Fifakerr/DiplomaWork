@@ -1,4 +1,4 @@
-"""Normalize a small, explicit subset of synthetic Linux sshd log lines."""
+"""Normalize a small, explicit subset of Linux SSH authentication log lines."""
 
 import re
 from datetime import datetime, timezone
@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 _HEADER = re.compile(
     r"^(?P<month>[A-Z][a-z]{2})\s+(?P<day>\d{1,2})\s+"
     r"(?P<clock>\d{2}:\d{2}:\d{2})\s+(?P<host>\S+)\s+"
-    r"sshd\[\d+\]:\s+(?P<message>.+)$"
+    r"sshd(?:-session)?\[\d+\]:\s+(?P<message>.+)$"
 )
 _FAILED = re.compile(
     r"^Failed password for (?:invalid user )?(?P<user>\S+) "
