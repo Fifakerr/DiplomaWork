@@ -1,0 +1,69 @@
+{
+  "single_failure_then_success": [
+    {
+      "event_id": "single-failure-1",
+      "event_time": "2026-11-17T12:00:00Z",
+      "host": "linux-01",
+      "user": "alice",
+      "event_type": "password_failure"
+    },
+    {
+      "event_id": "single-success-1",
+      "event_time": "2026-11-17T12:01:00Z",
+      "host": "linux-01",
+      "user": "alice",
+      "event_type": "login_success"
+    }
+  ],
+  "burst_then_success": [
+    {
+      "event_id": "burst-outside-window",
+      "event_time": "2026-11-17T11:59:59Z",
+      "host": "linux-01",
+      "user": "alice",
+      "event_type": "password_failure"
+    },
+    {
+      "event_id": "burst-failure-1",
+      "event_time": "2026-11-17T12:00:00Z",
+      "host": "linux-01",
+      "user": "alice",
+      "event_type": "password_failure"
+    },
+    {
+      "event_id": "burst-failure-2",
+      "event_time": "2026-11-17T12:02:00Z",
+      "host": "linux-01",
+      "user": "alice",
+      "event_type": "password_failure"
+    },
+    {
+      "event_id": "burst-other-host",
+      "event_time": "2026-11-17T12:03:00Z",
+      "host": "linux-02",
+      "user": "alice",
+      "event_type": "password_failure"
+    },
+    {
+      "event_id": "burst-other-user",
+      "event_time": "2026-11-17T12:03:30Z",
+      "host": "linux-01",
+      "user": "bob",
+      "event_type": "password_failure"
+    },
+    {
+      "event_id": "burst-failure-3",
+      "event_time": "2026-11-17T12:04:00Z",
+      "host": "linux-01",
+      "user": "alice",
+      "event_type": "password_failure"
+    },
+    {
+      "event_id": "burst-success-1",
+      "event_time": "2026-11-17T12:05:00Z",
+      "host": "linux-01",
+      "user": "alice",
+      "event_type": "login_success"
+    }
+  ]
+}
