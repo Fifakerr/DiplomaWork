@@ -42,6 +42,7 @@ and misses under the rule. Scenario labels are assigned by construction,
 independently of the detector output. See `docs/SSH_RULE_LIMITS.md` for the
 scenario assumptions. This selected set does not estimate detection accuracy
 on operational data. The table shows that every current episode is a
-development example and its second review is pending. The reviewer packet and
+development example; all five initial labels agree with a second review
+reported by the user. The reviewer packet and
 the predeclared split method for new captures are in
 `docs/SSH_REVIEW_PACKET.md` and `docs/SSH_EVALUATION_PROTOCOL.md`.

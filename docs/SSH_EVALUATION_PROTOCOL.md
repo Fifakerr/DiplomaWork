@@ -11,7 +11,16 @@ assignments, and second-review records. All five current episodes are
 three Kali episodes share one capture group; the two hand-authored
 counterexamples share another. The other normalised synthetic fixtures are
 unit tests, not entries in this episode register. No current episode is a
-validation or final test observation. All second reviews are pending.
+validation or final test observation.
+
+On 22 November 2026, the user forwarded a colleague's five labels and
+written bases, and supplied `2026-11-22T11:43:32Z` as the review completion
+time. The user stated that the colleague saw only the reviewer packet and
+logs before replying. `reviewer-02` is a project pseudonym assigned to that
+colleague; their identity was not independently verified. The responses are
+transcribed verbatim in the register. All five labels agree with the initial
+scenario labels. This checks the documented scenario interpretation, not
+operational ground truth or detector accuracy.
 
 ## Independent second review
 

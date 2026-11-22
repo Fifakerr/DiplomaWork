@@ -5,31 +5,56 @@
       "episode_id": "lab_ssh_one_failure_2026-11-17",
       "group_id": "kali-ssh-2026-11-17",
       "split": "development",
-      "second_review": null
+      "second_review": {
+        "reviewer_id": "reviewer-02",
+        "reviewed_at_utc": "2026-11-22T11:43:32Z",
+        "label": "benign",
+        "basis": "Запись оператора описывает одну ошибку и разрешённый успешный вход; журнал этому соответствует."
+      }
     },
     {
       "episode_id": "lab_ssh_two_failures_2026-11-17",
       "group_id": "kali-ssh-2026-11-17",
       "split": "development",
-      "second_review": null
+      "second_review": {
+        "reviewer_id": "reviewer-02",
+        "reviewed_at_utc": "2026-11-22T11:43:32Z",
+        "label": "benign_unusual",
+        "basis": "Две ошибки выглядят необычнее, но запись оператора подтверждает разрешённое действие."
+      }
     },
     {
       "episode_id": "lab_ssh_2026-11-17",
       "group_id": "kali-ssh-2026-11-17",
       "split": "development",
-      "second_review": null
+      "second_review": {
+        "reviewer_id": "reviewer-02",
+        "reviewed_at_utc": "2026-11-22T11:43:32Z",
+        "label": "simulated_attack",
+        "basis": "Оператор намеренно имитировал подбор учётных данных: три неудачные попытки, затем успешная авторизация. Сценарий прямо определён как учебная симуляция атаки."
+      }
     },
     {
       "episode_id": "synthetic_benign_three_typos",
       "group_id": "synthetic-counterexamples-2026-11-18",
       "split": "development",
-      "second_review": null
+      "second_review": {
+        "reviewer_id": "reviewer-02",
+        "reviewed_at_utc": "2026-11-22T11:43:32Z",
+        "label": "benign_unusual",
+        "basis": "По условию пользователь авторизован, хотя три ошибки выглядят подозрительно."
+      }
     },
     {
       "episode_id": "synthetic_attack_two_failures",
       "group_id": "synthetic-counterexamples-2026-11-18",
       "split": "development",
-      "second_review": null
+      "second_review": {
+        "reviewer_id": "reviewer-02",
+        "reviewed_at_utc": "2026-11-22T11:43:32Z",
+        "label": "simulated_attack",
+        "basis": "Синтетический сценарий несанкционированного доступа: человек без разрешения совершил две неудачные попытки, затем получил действующий пароль и вошёл. Отсутствие права доступа установлено описанием сценария, а не журналом."
+      }
     }
   ]
 }

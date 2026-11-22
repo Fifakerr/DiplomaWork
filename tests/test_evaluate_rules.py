@@ -28,7 +28,7 @@ class EpisodeEvaluationTests(unittest.TestCase):
             [result["sample_kind"] for result in results],
         )
         self.assertEqual(["development"] * 5, [result["split"] for result in results])
-        self.assertEqual(["pending"] * 5, [result["review_status"] for result in results])
+        self.assertEqual(["agreed"] * 5, [result["review_status"] for result in results])
         self.assertEqual([0, 0, 1, 1, 0], [result["finding_count"] for result in results])
         self.assertEqual(
             [f"tests/fixtures/lab_ssh_2026-11-17.log#L{number}" for number in (2, 4, 6, 9)],
@@ -92,12 +92,12 @@ class EpisodeEvaluationTests(unittest.TestCase):
 
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertIn(
-            "| lab_ssh_one_failure_2026-11-17 | controlled_lab | development | pending | benign | 2 / 3 | 0 | none |",
+            "| lab_ssh_one_failure_2026-11-17 | controlled_lab | development | agreed | benign | 2 / 3 | 0 | none |",
             result.stdout,
         )
         self.assertIn("lab_ssh_2026-11-17.log#L9", result.stdout)
         self.assertIn(
-            "| synthetic_attack_two_failures | synthetic | development | pending | simulated_attack | 3 / 0 | 0 | none |",
+            "| synthetic_attack_two_failures | synthetic | development | agreed | simulated_attack | 3 / 0 | 0 | none |",
             result.stdout,
         )
 
