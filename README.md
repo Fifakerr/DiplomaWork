@@ -29,13 +29,12 @@ fixtures produce no findings; the burst fixture produces one. These synthetic
 examples are checks of behavior, not a measurement of real-world detection
 accuracy.
 
-Five sanitised Kali episodes are in `tests/fixtures/`: the original one- and
-two-error benign cases and three-error attack simulation, plus a new
-legitimate three-error case and two-error attack simulation. Replay them with
-`--year 2026 --utc-offset=-05:00`. The original check is in
-`docs/SSH_RULES_BASELINE_2026-11-17.md`; the new capture record is in
-`docs/SSH_LAB_RUN01_2026-11-22.md`. Use `docs/SSH_SAMPLE_PROTOCOL.md` for
-further samples.
+Nine sanitised Kali episodes are in `tests/fixtures/`: three original cases
+and two cases from each of `run01`, `run02`, and `run03`. Replay them with
+`--year 2026 --utc-offset=-05:00`. Their capture records are in
+`docs/SSH_RULES_BASELINE_2026-11-17.md` and the corresponding
+`docs/SSH_LAB_RUN0*.md` files. Use `docs/SSH_SAMPLE_PROTOCOL.md` for further
+samples.
 
 To reproduce the episode-level rules table from
 `tests/fixtures/episodes_manifest.json`, the separate `scenario_labels.json`,
@@ -52,10 +51,12 @@ failures followed by success do not. These illustrate possible false alarms
 and misses under the rule. Scenario labels are assigned by construction,
 independently of the detector output. See `docs/SSH_RULE_LIMITS.md` for the
 scenario assumptions. This selected set does not estimate detection accuracy
-on operational data. The table shows that every current episode is a
-development example; all seven initial labels agree with second reviews
-reported by the user. The reviewer packets are `docs/SSH_REVIEW_PACKET.md` and
-`docs/SSH_REVIEW_PACKET_RUN01.md`; the split method is in
+on operational data. Nine current episodes are `development` examples; the
+two `run03` episodes are one `validation` capture group. The original seven
+initial labels agree with second reviews reported by the user; second review
+of the four newer episodes is pending. The reviewer packets are
+`docs/SSH_REVIEW_PACKET.md`, `docs/SSH_REVIEW_PACKET_RUN01.md`, and
+`docs/SSH_REVIEW_PACKET_RUN02_RUN03.md`; the split method is in
 `docs/SSH_EVALUATION_PROTOCOL.md`. Use
 `split_policy.py` to calculate a new capture group's split before replay;
 the episode report checks registered splits against that policy.

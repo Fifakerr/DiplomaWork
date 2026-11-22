@@ -2,12 +2,12 @@
 
 ## Current status
 
-The repository contains synthetic SSH episodes and five sanitised Kali
+The repository contains synthetic SSH episodes and nine sanitised Kali
 laboratory episodes. Their provenance and limited checks are recorded in
 `docs/SSH_LAB_SAMPLE_2026-11-17.md`,
 `docs/SSH_LAB_BENIGN_SAMPLES_2026-11-17.md`, and
-`docs/SSH_RULES_BASELINE_2026-11-17.md`, with the newer pair in
-`docs/SSH_LAB_RUN01_2026-11-22.md`. Further samples will remain offline
+`docs/SSH_RULES_BASELINE_2026-11-17.md`, with newer pairs in the
+`docs/SSH_LAB_RUN0*.md` records. Further samples will remain offline
 replays; they do not require Wazuh, Zeek, Docker, a database, or ML.
 
 ## Obtain one small sample

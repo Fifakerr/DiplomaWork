@@ -38,7 +38,7 @@ class EpisodeEvaluationTests(unittest.TestCase):
             ["agreed"] * 7 + ["pending"] * 4,
             [result["review_status"] for result in results],
         )
-        self.assertEqual([0, 0, 1, 1, 0, 1, 0, 0, 1], [result["finding_count"] for result in results[:9]])
+        self.assertEqual([0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0], [result["finding_count"] for result in results])
         self.assertEqual(
             [f"tests/fixtures/lab_ssh_2026-11-17.log#L{number}" for number in (2, 4, 6, 9)],
             results[2]["evidence_event_ids"],
@@ -58,11 +58,18 @@ class EpisodeEvaluationTests(unittest.TestCase):
             [f"tests/fixtures/lab_ssh_run02_attack_three_2026-11-22.log#L{number}" for number in (2, 5, 8, 10)],
             results[8]["evidence_event_ids"],
         )
+        self.assertEqual(
+            [f"tests/fixtures/lab_ssh_run03_benign_three_2026-11-22.log#L{number}" for number in (3, 6, 9, 11)],
+            results[9]["evidence_event_ids"],
+        )
+        self.assertEqual([], results[10]["evidence_event_ids"])
         count_keys = ("line_count", "event_count", "skipped_count")
         self.assertEqual((13, 4, 9), tuple(results[5][key] for key in count_keys))
         self.assertEqual((12, 3, 9), tuple(results[6][key] for key in count_keys))
         self.assertEqual((7, 2, 5), tuple(results[7][key] for key in count_keys))
         self.assertEqual((12, 4, 8), tuple(results[8][key] for key in count_keys))
+        self.assertEqual((13, 4, 9), tuple(results[9][key] for key in count_keys))
+        self.assertEqual((10, 3, 7), tuple(results[10][key] for key in count_keys))
 
     def test_missing_label_cannot_be_treated_as_benign(self):
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))

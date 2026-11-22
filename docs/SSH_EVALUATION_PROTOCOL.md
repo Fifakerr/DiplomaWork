@@ -2,17 +2,16 @@
 
 ## Current register
 
-`tests/fixtures/episodes_manifest.json` records the seven complete episode
+`tests/fixtures/episodes_manifest.json` records the eleven complete episode
 bounds and source settings. `tests/fixtures/scenario_labels.json` holds the
 initial operator or author labels separately from SSH events and detector input.
 `tests/fixtures/evaluation_register.json` records capture groups, split
-assignments, and second-review records. All seven current episodes are
-`development`: they were used to design or inspect the rule. Three older Kali
-episodes share one capture group, the two newer Kali episodes share
-`ssh-20261122-run01`, and the two hand-authored counterexamples share
-another group. The other normalised synthetic fixtures are
-unit tests, not entries in this episode register. No current episode is a
-validation or final test observation.
+assignments, and second-review records. Nine current episodes are
+`development`: three older Kali episodes share one capture group, four newer
+Kali episodes occupy `run01` and `run02`, and two hand-authored counterexamples
+share another group. The two `run03` Kali episodes form one `validation`
+capture group. The other normalised synthetic fixtures are unit tests, not
+entries in this episode register. No held-out test observation exists.
 
 On 22 November 2026, the user forwarded a colleague's five labels and
 written bases, and supplied `2026-11-22T11:43:32Z` as the review completion
@@ -34,6 +33,26 @@ The reviewer-only packet is `docs/SSH_REVIEW_PACKET_RUN01.md`. The first
 literal label was committed after its replay, while its benign action was
 recorded before capture; this timing is disclosed in
 `docs/SSH_LAB_RUN01_2026-11-22.md`.
+
+The `run02` and `run03` groups were pre-registered together in
+`docs/SSH_CAPTURE_PLAN_2026-11-22_RUN02_RUN03.md`. `run02` is development;
+`run03` is validation. The four action labels, capture bounds, and sanitised
+logs were registered before `run03` was first replayed. Its first rule result
+was inspected only after commit `6a16709`. Second review of these four
+episodes remains pending; the reviewer-only packet is
+`docs/SSH_REVIEW_PACKET_RUN02_RUN03.md`. The one validation group is too small
+and too similar to development examples for operational accuracy claims, and
+no rule change has been made from its observations.
+
+The packet uses neutral case codes so the reviewer does not see episode IDs
+containing scenario words. Transcribe returned labels using this mapping:
+
+| Packet case | Registered episode ID |
+|---|---|
+| `R02-A` | `lab_ssh_run02_benign_one_2026-11-22` |
+| `R02-B` | `lab_ssh_run02_attack_three_2026-11-22` |
+| `R03-A` | `lab_ssh_run03_benign_three_2026-11-22` |
+| `R03-B` | `lab_ssh_run03_attack_two_2026-11-22` |
 
 ## Independent second review
 
@@ -100,4 +119,4 @@ The object above is a format example, not a completed review.
   validity, even if groups do not overlap.
 
 This protocol defines the split and review gate. It does not claim that a
-validation set, held-out set, or accuracy estimate exists yet.
+held-out set or an accuracy estimate exists yet.
