@@ -32,4 +32,11 @@ To reproduce the episode-level rules table from `tests/fixtures/episodes_manifes
 & (Get-Command python,python3 -All | Where-Object { $_.Source -notlike '*\WindowsApps\*' } | Select-Object -First 1 -ExpandProperty Source) -B evaluate_rules.py
 ```
 
-The table reports findings and evidence for controlled lab episodes. It does not estimate detection accuracy on operational data.
+The table reports findings and evidence for controlled lab episodes and two
+deliberately selected synthetic counterexamples. In the synthetic benign case,
+three password typos trigger a finding; in the synthetic attack case, two
+failures followed by success do not. These illustrate possible false alarms
+and misses under the rule. Scenario labels are assigned by construction,
+independently of the detector output. See `docs/SSH_RULE_LIMITS.md` for the
+scenario assumptions. This selected set does not estimate detection accuracy
+on operational data.

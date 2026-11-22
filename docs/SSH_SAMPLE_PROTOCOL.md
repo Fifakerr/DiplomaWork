@@ -42,9 +42,11 @@ replays; they do not require Wazuh, Zeek, Docker, a database, or ML.
 ## Label complete episodes independently
 
 For each controlled lab action, record an episode ID, UTC start and end,
-sanitised host and account, label (`benign`, `simulated_attack`, or `uncertain`),
+sanitised host and account, label (`benign`, `benign_unusual`,
+`simulated_attack`, or `uncertain`),
 the action or observation supporting that label, and reviewer. Record the
-scenario before inspecting rule output. Keep labels in a separate file; do not
+scenario before inspecting rule output. `benign_unusual` is a benign episode
+that could resemble suspicious behavior. Keep labels in a separate file; do not
 insert them into SSH events or parser output. An uncertain episode remains
 uncertain rather than being counted as a negative example.
 

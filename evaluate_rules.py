@@ -32,6 +32,9 @@ def evaluate_episodes(manifest, labels, root=PROJECT_ROOT):
         if episode_id in seen_ids:
             raise ValueError(f"duplicate episode_id: {episode_id}")
         seen_ids.add(episode_id)
+        sample_kind = episode["sample_kind"]
+        if sample_kind not in {"controlled_lab", "synthetic"}:
+            raise ValueError(f"invalid sample_kind: {episode_id}")
 
         source = episode["source"]
         lines = (root / source).read_text(encoding="utf-8").splitlines()
@@ -71,6 +74,7 @@ def evaluate_episodes(manifest, labels, root=PROJECT_ROOT):
         results.append(
             {
                 "episode_id": episode_id,
+                "sample_kind": sample_kind,
                 "label": labels[episode_id],
                 "source": source,
                 "line_count": len(lines),
@@ -89,16 +93,16 @@ def main():
     labels = json.loads(LABELS_PATH.read_text(encoding="utf-8"))
     results = evaluate_episodes(manifest, labels)
 
-    print("| Episode | Independent label | Parsed / skipped | Findings | Evidence event IDs |")
-    print("|---|---|---:|---:|---|")
+    print("| Episode | Sample kind | Scenario label | Parsed / skipped | Findings | Evidence event IDs |")
+    print("|---|---|---|---:|---:|---|")
     for result in results:
         evidence = ", ".join(result["evidence_event_ids"]) or "none"
         print(
-            f"| {result['episode_id']} | {result['label']} | "
+            f"| {result['episode_id']} | {result['sample_kind']} | {result['label']} | "
             f"{result['event_count']} / {result['skipped_count']} | "
             f"{result['finding_count']} | {evidence} |"
         )
-    print("\nControlled lab checks only; these are not real-world accuracy estimates.")
+    print("\nSelected lab and synthetic checks only; these are not real-world accuracy estimates.")
 
 
 if __name__ == "__main__":

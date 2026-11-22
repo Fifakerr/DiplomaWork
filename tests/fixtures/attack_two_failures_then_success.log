@@ -1,0 +1,3 @@
+Nov 18 13:00:00 linux-01 sshd[1401]: Failed password for alice from 192.0.2.30 port 43000 ssh2
+Nov 18 13:01:00 linux-01 sshd[1402]: Failed password for alice from 192.0.2.30 port 43001 ssh2
+Nov 18 13:02:00 linux-01 sshd[1403]: Accepted password for alice from 192.0.2.30 port 43002 ssh2

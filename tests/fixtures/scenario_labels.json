@@ -4,5 +4,7 @@
   "burst_then_success": "simulated_attack",
   "lab_ssh_2026-11-17": "simulated_attack",
   "lab_ssh_one_failure_2026-11-17": "benign",
-  "lab_ssh_two_failures_2026-11-17": "benign_unusual"
+  "lab_ssh_two_failures_2026-11-17": "benign_unusual",
+  "synthetic_benign_three_typos": "benign_unusual",
+  "synthetic_attack_two_failures": "simulated_attack"
 }
