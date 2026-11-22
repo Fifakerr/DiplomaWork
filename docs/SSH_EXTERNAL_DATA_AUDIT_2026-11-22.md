@@ -46,6 +46,8 @@ for our episode labels. Its one success also limits the current rule check.
 
 The [CSE-CIC-IDS2018 publisher page](https://www.unb.ca/cic/datasets/ids-2018.html)
 documents a timed SSH brute-force scenario, system logs, network captures,
-and labeled network flows. We have not inspected its SSH server log files or
-mapped flow labels to authentication episodes, so it is a candidate for a
-separate future adapter, not an imported SSH benchmark today.
+and labeled network flows. A bounded check of the public 14 February objects
+is recorded in `docs/CSE_CIC_IDS2018_SSH_FEASIBILITY_2026-11-22.md`.
+It found flow-level SSH labels but no SSH authentication messages in the
+inspected victim log, and no host identifiers in the processed CSV. This is
+a candidate for a separate network case, not an imported SSH benchmark today.
