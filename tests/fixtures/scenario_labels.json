@@ -6,5 +6,7 @@
   "lab_ssh_one_failure_2026-11-17": "benign",
   "lab_ssh_two_failures_2026-11-17": "benign_unusual",
   "synthetic_benign_three_typos": "benign_unusual",
-  "synthetic_attack_two_failures": "simulated_attack"
+  "synthetic_attack_two_failures": "simulated_attack",
+  "lab_ssh_benign_three_2026-11-22": "benign_unusual",
+  "lab_ssh_attack_two_2026-11-22": "simulated_attack"
 }
