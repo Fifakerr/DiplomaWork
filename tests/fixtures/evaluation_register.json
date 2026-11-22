@@ -55,6 +55,18 @@
         "label": "simulated_attack",
         "basis": "Синтетический сценарий несанкционированного доступа: человек без разрешения совершил две неудачные попытки, затем получил действующий пароль и вошёл. Отсутствие права доступа установлено описанием сценария, а не журналом."
       }
+    },
+    {
+      "episode_id": "lab_ssh_benign_three_2026-11-22",
+      "group_id": "ssh-20261122-run01",
+      "split": "development",
+      "second_review": null
+    },
+    {
+      "episode_id": "lab_ssh_attack_two_2026-11-22",
+      "group_id": "ssh-20261122-run01",
+      "split": "development",
+      "second_review": null
     }
   ]
 }

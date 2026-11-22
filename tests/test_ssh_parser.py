@@ -127,6 +127,24 @@ class SshParserTests(unittest.TestCase):
             findings[0]["evidence_event_ids"],
         )
 
+    def test_run01_separated_episodes_have_only_the_first_finding(self):
+        events = []
+        for name in ("lab_ssh_benign_three_2026-11-22", "lab_ssh_attack_two_2026-11-22"):
+            source = f"tests/fixtures/{name}.log"
+            lines = (FIXTURE_DIR / f"{name}.log").read_text(encoding="utf-8").splitlines()
+            parsed, _ = parse_sshd_lines(
+                lines, source=source, year=2026, utc_offset="-05:00"
+            )
+            events.extend(parsed)
+
+        findings = detect_ssh_bursts(events)
+        self.assertEqual(7, len(events))
+        self.assertEqual(1, len(findings))
+        self.assertEqual(
+            [f"tests/fixtures/lab_ssh_benign_three_2026-11-22.log#L{number}" for number in (5, 6, 8, 11)],
+            findings[0]["evidence_event_ids"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

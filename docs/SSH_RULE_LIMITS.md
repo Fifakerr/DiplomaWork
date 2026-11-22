@@ -17,9 +17,11 @@ authorisation cannot be inferred from the log text; those facts are part of
 the stated simulation. Likewise, three failures do not prove malicious
 intent. The event stream alone cannot distinguish these cases reliably.
 
-Run `evaluate_rules.py` using the README command to reproduce the five-row
+Run `evaluate_rules.py` using the README command to reproduce the seven-row
 table. Its `sample_kind` column separates these synthetic checks from the
-three controlled Kali episodes. This intentionally chosen set has no valid
-precision, recall, or false-positive-rate estimate. A later evaluation needs
+five controlled Kali episodes. The newer Kali pair reproduces the same rule
+limits in a local VM; see `docs/SSH_LAB_RUN01_2026-11-22.md`. This
+intentionally chosen set has no valid precision, recall, or
+false-positive-rate estimate. A later evaluation needs
 more complete episodes with labels reviewed independently of rule output and
 a predeclared split before any tuning.

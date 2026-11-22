@@ -1,0 +1,13 @@
+Nov 22 07:24:45 lab-host-01 sshd-session[10395]: Accepted publickey for labuser from 192.0.2.50 port 50047 ssh2: ED25519 SHA256:tG0Vb7ZRiC3rU0swjcFK9bj/aykMnWesRjDNBWyT7OE
+Nov 22 07:24:45 lab-host-01 sshd-session[10395]: pam_unix(sshd:session): session opened for user labuser(uid=1000) by labuser(uid=0)
+Nov 22 07:24:45 lab-host-01 sshd-session[10395]: pam_unix(sshd:session): session closed for user labuser
+Nov 22 07:25:05 lab-host-01 sshd-session[10470]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.50  user=labuser
+Nov 22 07:25:07 lab-host-01 sshd-session[10470]: Failed password for labuser from 192.0.2.50 port 50051 ssh2
+Nov 22 07:25:22 lab-host-01 sshd-session[10470]: Failed password for labuser from 192.0.2.50 port 50051 ssh2
+Nov 22 07:25:31 lab-host-01 unix_chkpwd[10784]: password check failed for user (labuser)
+Nov 22 07:25:34 lab-host-01 sshd-session[10470]: Failed password for labuser from 192.0.2.50 port 50051 ssh2
+Nov 22 07:25:36 lab-host-01 sshd-session[10470]: Connection reset by authenticating user labuser 192.0.2.50 port 50051 [preauth]
+Nov 22 07:25:36 lab-host-01 sshd-session[10470]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.50  user=labuser
+Nov 22 07:25:57 lab-host-01 sshd-session[10873]: Accepted password for labuser from 192.0.2.50 port 64072 ssh2
+Nov 22 07:25:57 lab-host-01 sshd-session[10873]: pam_unix(sshd:session): session opened for user labuser(uid=1000) by labuser(uid=0)
+Nov 22 07:25:57 lab-host-01 sshd-session[10873]: pam_unix(sshd:session): session closed for user labuser

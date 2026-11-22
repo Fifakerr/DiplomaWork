@@ -45,6 +45,24 @@
       "utc_offset": "+00:00",
       "start_utc": "2026-11-18T13:00:00Z",
       "end_utc": "2026-11-18T13:02:00Z"
+    },
+    {
+      "episode_id": "lab_ssh_benign_three_2026-11-22",
+      "sample_kind": "controlled_lab",
+      "source": "tests/fixtures/lab_ssh_benign_three_2026-11-22.log",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-11-22T12:24:45Z",
+      "end_utc": "2026-11-22T12:26:03Z"
+    },
+    {
+      "episode_id": "lab_ssh_attack_two_2026-11-22",
+      "sample_kind": "controlled_lab",
+      "source": "tests/fixtures/lab_ssh_attack_two_2026-11-22.log",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-11-22T12:31:12Z",
+      "end_utc": "2026-11-22T12:32:18Z"
     }
   ]
 }

@@ -2,14 +2,15 @@
 
 ## Current register
 
-`tests/fixtures/episodes_manifest.json` records the five complete episode
+`tests/fixtures/episodes_manifest.json` records the seven complete episode
 bounds and source settings. `tests/fixtures/scenario_labels.json` holds the
 initial operator or author labels separately from SSH events and detector input.
 `tests/fixtures/evaluation_register.json` records capture groups, split
-assignments, and second-review records. All five current episodes are
-`development`: they were already used to design or inspect the rule. The
-three Kali episodes share one capture group; the two hand-authored
-counterexamples share another. The other normalised synthetic fixtures are
+assignments, and second-review records. All seven current episodes are
+`development`: they were used to design or inspect the rule. Three older Kali
+episodes share one capture group, the two newer Kali episodes share
+`ssh-20261122-run01`, and the two hand-authored counterexamples share
+another group. The other normalised synthetic fixtures are
 unit tests, not entries in this episode register. No current episode is a
 validation or final test observation.
 
@@ -22,11 +23,18 @@ transcribed verbatim in the register. All five labels agree with the initial
 scenario labels. This checks the documented scenario interpretation, not
 operational ground truth or detector accuracy.
 
+The two Kali episodes captured in `ssh-20261122-run01` have initial scenario
+labels from the pre-capture plan but no second review yet. Their reviewer-only
+packet is `docs/SSH_REVIEW_PACKET_RUN01.md`. The first literal label was
+committed after its replay, while its benign action was recorded before
+capture; this timing is disclosed in `docs/SSH_LAB_RUN01_2026-11-22.md`.
+
 ## Independent second review
 
-1. Give a second reviewer only `docs/SSH_REVIEW_PACKET.md` and the five
-   sanitised source logs. Hide initial labels, rule outputs, test assertions,
-   and this evaluation table until their records are submitted.
+1. Give a second reviewer only the packet for the relevant capture group
+   (`docs/SSH_REVIEW_PACKET.md` or `docs/SSH_REVIEW_PACKET_RUN01.md`) and the
+   sanitised source logs named there. Hide initial labels, rule outputs, test
+   assertions, and this evaluation table until their records are submitted.
 2. The reviewer checks that each log matches its stated action sequence and
    assigns a scenario label from the action record. They record an explanation,
    reviewer ID, and UTC time. They may choose `uncertain`; log content alone
