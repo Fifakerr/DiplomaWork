@@ -33,7 +33,7 @@ class EpisodeEvaluationTests(unittest.TestCase):
         )
         self.assertEqual(["development"] * 7, [result["split"] for result in results])
         self.assertEqual(
-            ["agreed"] * 5 + ["pending"] * 2,
+            ["agreed"] * 7,
             [result["review_status"] for result in results],
         )
         self.assertEqual([0, 0, 1, 1, 0, 1, 0], [result["finding_count"] for result in results])
@@ -125,7 +125,7 @@ class EpisodeEvaluationTests(unittest.TestCase):
             result.stdout,
         )
         self.assertIn(
-            "| lab_ssh_attack_two_2026-11-22 | controlled_lab | development | pending | simulated_attack | 3 / 9 | 0 | none |",
+            "| lab_ssh_attack_two_2026-11-22 | controlled_lab | development | agreed | simulated_attack | 3 / 9 | 0 | none |",
             result.stdout,
         )
 

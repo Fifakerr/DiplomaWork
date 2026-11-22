@@ -24,10 +24,16 @@ scenario labels. This checks the documented scenario interpretation, not
 operational ground truth or detector accuracy.
 
 The two Kali episodes captured in `ssh-20261122-run01` have initial scenario
-labels from the pre-capture plan but no second review yet. Their reviewer-only
-packet is `docs/SSH_REVIEW_PACKET_RUN01.md`. The first literal label was
-committed after its replay, while its benign action was recorded before
-capture; this timing is disclosed in `docs/SSH_LAB_RUN01_2026-11-22.md`.
+labels supported by the pre-capture plan. The user forwarded a colleague's
+two labels and written bases, confirmed that the colleague saw only the new
+reviewer packet and logs, and confirmed that `reviewer` and `2026-11-22T12:46:12Z`
+apply to both responses. The colleague's identity and packet access were not
+independently verified by this project. Both labels agree with the initial
+scenario labels; the responses are transcribed verbatim in the register.
+The reviewer-only packet is `docs/SSH_REVIEW_PACKET_RUN01.md`. The first
+literal label was committed after its replay, while its benign action was
+recorded before capture; this timing is disclosed in
+`docs/SSH_LAB_RUN01_2026-11-22.md`.
 
 ## Independent second review
 
@@ -94,4 +100,4 @@ The object above is a format example, not a completed review.
   validity, even if groups do not overlap.
 
 This protocol defines the split and review gate. It does not claim that a
-second review, validation set, held-out set, or accuracy estimate exists yet.
+validation set, held-out set, or accuracy estimate exists yet.

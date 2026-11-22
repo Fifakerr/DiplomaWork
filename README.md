@@ -53,9 +53,8 @@ and misses under the rule. Scenario labels are assigned by construction,
 independently of the detector output. See `docs/SSH_RULE_LIMITS.md` for the
 scenario assumptions. This selected set does not estimate detection accuracy
 on operational data. The table shows that every current episode is a
-development example; the original five initial labels agree with a second
-review reported by the user, while the two new Kali labels await review. The
-reviewer packets are `docs/SSH_REVIEW_PACKET.md` and
+development example; all seven initial labels agree with second reviews
+reported by the user. The reviewer packets are `docs/SSH_REVIEW_PACKET.md` and
 `docs/SSH_REVIEW_PACKET_RUN01.md`; the split method is in
 `docs/SSH_EVALUATION_PROTOCOL.md`. Use
 `split_policy.py` to calculate a new capture group's split before replay;
