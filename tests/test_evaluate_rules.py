@@ -26,19 +26,23 @@ class EpisodeEvaluationTests(unittest.TestCase):
                 "benign_unusual", "simulated_attack",
                 "benign", "simulated_attack",
                 "benign_unusual", "simulated_attack",
+                "benign_unusual", "simulated_attack",
             ],
             [result["label"] for result in results],
         )
         self.assertEqual(
-            ["controlled_lab"] * 3 + ["synthetic"] * 2 + ["controlled_lab"] * 6,
+            ["controlled_lab"] * 3 + ["synthetic"] * 2 + ["controlled_lab"] * 8,
             [result["sample_kind"] for result in results],
         )
-        self.assertEqual(["development"] * 9 + ["validation"] * 2, [result["split"] for result in results])
         self.assertEqual(
-            ["agreed"] * 11,
+            ["development"] * 9 + ["validation"] * 2 + ["development"] * 2,
+            [result["split"] for result in results],
+        )
+        self.assertEqual(
+            ["agreed"] * 11 + ["pending"] * 2,
             [result["review_status"] for result in results],
         )
-        self.assertEqual([0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0], [result["finding_count"] for result in results])
+        self.assertEqual([0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1], [result["finding_count"] for result in results])
         self.assertEqual(
             [f"tests/fixtures/lab_ssh_2026-11-17.log#L{number}" for number in (2, 4, 6, 9)],
             results[2]["evidence_event_ids"],
@@ -63,6 +67,11 @@ class EpisodeEvaluationTests(unittest.TestCase):
             results[9]["evidence_event_ids"],
         )
         self.assertEqual([], results[10]["evidence_event_ids"])
+        self.assertEqual([], results[11]["evidence_event_ids"])
+        self.assertEqual(
+            [f"tests/fixtures/lab_ssh_run04_attack_three_2026-11-22.log#L{number}" for number in (2, 6, 10, 12)],
+            results[12]["evidence_event_ids"],
+        )
         count_keys = ("line_count", "event_count", "skipped_count")
         self.assertEqual((13, 4, 9), tuple(results[5][key] for key in count_keys))
         self.assertEqual((12, 3, 9), tuple(results[6][key] for key in count_keys))
@@ -70,6 +79,8 @@ class EpisodeEvaluationTests(unittest.TestCase):
         self.assertEqual((12, 4, 8), tuple(results[8][key] for key in count_keys))
         self.assertEqual((13, 4, 9), tuple(results[9][key] for key in count_keys))
         self.assertEqual((10, 3, 7), tuple(results[10][key] for key in count_keys))
+        self.assertEqual((10, 3, 7), tuple(results[11][key] for key in count_keys))
+        self.assertEqual((14, 4, 10), tuple(results[12][key] for key in count_keys))
 
     def test_missing_label_cannot_be_treated_as_benign(self):
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
