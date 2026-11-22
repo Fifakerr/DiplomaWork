@@ -59,3 +59,10 @@ labels agree with second reviews reported by the user. The packets are
 `docs/SSH_EVALUATION_PROTOCOL.md`. Use
 `split_policy.py` to calculate a new capture group's split before replay;
 the episode report checks registered splits against that policy.
+
+For the next controlled Kali capture, use
+`docs/SSH_CAPTURE_AUTOMATION.md` and the `capture_ssh_lab.py` runner. The
+runner collects a pre-registered localhost SSH episode and its journal
+evidence; it does not add a captured episode to the evaluation register.
+The suitability check for external SSH data is in
+`docs/SSH_EXTERNAL_DATA_AUDIT_2026-11-22.md`.
