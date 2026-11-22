@@ -77,6 +77,18 @@
         "label": "simulated_attack",
         "basis": "Оператор намеренно имитировал подбор учётных данных: две неудачные попытки ввода пароля и последующая успешная авторизация. Сценарий является учебной симуляцией атаки, а не реальным взломом. Служебное подключение по publickey не учитывалось."
       }
+    },
+    {
+      "episode_id": "lab_ssh_run02_benign_one_2026-11-22",
+      "group_id": "ssh-20261122-run02",
+      "split": "development",
+      "second_review": null
+    },
+    {
+      "episode_id": "lab_ssh_run02_attack_three_2026-11-22",
+      "group_id": "ssh-20261122-run02",
+      "split": "development",
+      "second_review": null
     }
   ]
 }
