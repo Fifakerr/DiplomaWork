@@ -26,3 +26,8 @@ episodes. It does not estimate real-world precision, recall, false-positive
 rate, or detection latency. The attack sample provenance is in
 `docs/SSH_LAB_SAMPLE_2026-11-17.md`; the benign sample hashes and capture
 details are in `docs/SSH_LAB_BENIGN_SAMPLES_2026-11-17.md`.
+
+The machine-readable episode boundaries and source settings are in
+`tests/fixtures/episodes_manifest.json`. The separate scenario labels are in
+`tests/fixtures/scenario_labels.json`. Run `evaluate_rules.py` using the
+README command to regenerate the episode-level table with evidence IDs.

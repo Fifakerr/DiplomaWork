@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "episodes": [
+    {
+      "episode_id": "lab_ssh_one_failure_2026-11-17",
+      "source": "tests/fixtures/lab_ssh_one_failure_2026-11-17.log",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-11-17T18:27:07Z",
+      "end_utc": "2026-11-17T18:27:57Z"
+    },
+    {
+      "episode_id": "lab_ssh_two_failures_2026-11-17",
+      "source": "tests/fixtures/lab_ssh_two_failures_2026-11-17.log",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-11-17T18:37:37Z",
+      "end_utc": "2026-11-17T18:38:28Z"
+    },
+    {
+      "episode_id": "lab_ssh_2026-11-17",
+      "source": "tests/fixtures/lab_ssh_2026-11-17.log",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-11-17T18:07:08Z",
+      "end_utc": "2026-11-17T18:07:39Z"
+    }
+  ]
+}
