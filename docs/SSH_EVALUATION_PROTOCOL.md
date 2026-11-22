@@ -38,11 +38,16 @@ The `run02` and `run03` groups were pre-registered together in
 `docs/SSH_CAPTURE_PLAN_2026-11-22_RUN02_RUN03.md`. `run02` is development;
 `run03` is validation. The four action labels, capture bounds, and sanitised
 logs were registered before `run03` was first replayed. Its first rule result
-was inspected only after commit `6a16709`. Second review of these four
-episodes remains pending; the reviewer-only packet is
-`docs/SSH_REVIEW_PACKET_RUN02_RUN03.md`. The one validation group is too small
-and too similar to development examples for operational accuracy claims, and
-no rule change has been made from its observations.
+was inspected only after commit `6a16709`. The user forwarded four review
+labels and written bases, and confirmed that the colleague saw only
+`docs/SSH_REVIEW_PACKET_RUN02_RUN03.md`, without the assistant's hypothetical
+labels. The user confirmed that `reviewer` and `2026-11-22T13:28:08Z` apply
+to all four cases. The colleague's identity and packet access were not
+independently verified by this project. All four responses are transcribed
+verbatim in the register and agree with the initial scenario labels. The one
+validation group is too small and too similar to development examples for
+operational accuracy claims, and no rule change has been made from its
+observations.
 
 The packet uses neutral case codes so the reviewer does not see episode IDs
 containing scenario words. Transcribe returned labels using this mapping:
@@ -57,8 +62,9 @@ containing scenario words. Transcribe returned labels using this mapping:
 ## Independent second review
 
 1. Give a second reviewer only the packet for the relevant capture group
-   (`docs/SSH_REVIEW_PACKET.md` or `docs/SSH_REVIEW_PACKET_RUN01.md`) and the
-   sanitised source logs named there. Hide initial labels, rule outputs, test
+   (`docs/SSH_REVIEW_PACKET.md`, `docs/SSH_REVIEW_PACKET_RUN01.md`, or
+   `docs/SSH_REVIEW_PACKET_RUN02_RUN03.md`) and any sanitised source logs it
+   references separately. Hide initial labels, rule outputs, test
    assertions, and this evaluation table until their records are submitted.
 2. The reviewer checks that each log matches its stated action sequence and
    assigns a scenario label from the action record. They record an explanation,

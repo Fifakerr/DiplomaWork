@@ -82,25 +82,45 @@
       "episode_id": "lab_ssh_run02_benign_one_2026-11-22",
       "group_id": "ssh-20261122-run02",
       "split": "development",
-      "second_review": null
+      "second_review": {
+        "reviewer_id": "reviewer",
+        "reviewed_at_utc": "2026-11-22T13:28:08Z",
+        "label": "benign",
+        "basis": "Журнал подтверждает одну ошибку и успешный вход; запись оператора говорит, что вход был разрешён."
+      }
     },
     {
       "episode_id": "lab_ssh_run02_attack_three_2026-11-22",
       "group_id": "ssh-20261122-run02",
       "split": "development",
-      "second_review": null
+      "second_review": {
+        "reviewer_id": "reviewer",
+        "reviewed_at_utc": "2026-11-22T13:28:08Z",
+        "label": "simulated_attack",
+        "basis": "Оператор выполнил три неудачные попытки авторизации в отдельных SSH-подключениях, затем успешно вошёл. Журнал подтверждает последовательность, описанную как учебная имитация подбора учётных данных."
+      }
     },
     {
       "episode_id": "lab_ssh_run03_benign_three_2026-11-22",
       "group_id": "ssh-20261122-run03",
       "split": "validation",
-      "second_review": null
+      "second_review": {
+        "reviewer_id": "reviewer",
+        "reviewed_at_utc": "2026-11-22T13:28:08Z",
+        "label": "benign_unusual",
+        "basis": "Три ошибки выглядят подозрительно, но запись оператора подтверждает разрешённое действие."
+      }
     },
     {
       "episode_id": "lab_ssh_run03_attack_two_2026-11-22",
       "group_id": "ssh-20261122-run03",
       "split": "validation",
-      "second_review": null
+      "second_review": {
+        "reviewer_id": "reviewer",
+        "reviewed_at_utc": "2026-11-22T13:28:08Z",
+        "label": "simulated_attack",
+        "basis": "Зафиксированы две неудачные попытки ввода пароля и последующий успешный вход. Последовательность соответствует записи оператора об учебной симуляции подбора учётных данных."
+      }
     }
   ]
 }
