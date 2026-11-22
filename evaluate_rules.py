@@ -1,4 +1,4 @@
-"""Summarise rules-only findings for independently labelled SSH episodes."""
+"""Summarise rules-only findings and review status for SSH episodes."""
 
 import json
 from datetime import datetime
@@ -11,6 +11,9 @@ from ssh_rule import detect_ssh_bursts
 PROJECT_ROOT = Path(__file__).resolve().parent
 MANIFEST_PATH = PROJECT_ROOT / "tests" / "fixtures" / "episodes_manifest.json"
 LABELS_PATH = PROJECT_ROOT / "tests" / "fixtures" / "scenario_labels.json"
+REGISTER_PATH = PROJECT_ROOT / "tests" / "fixtures" / "evaluation_register.json"
+VALID_LABELS = {"benign", "benign_unusual", "simulated_attack", "uncertain"}
+VALID_SPLITS = {"development", "validation", "held_out_test"}
 
 
 def _utc_time(value):
@@ -20,10 +23,58 @@ def _utc_time(value):
     return timestamp
 
 
-def evaluate_episodes(manifest, labels, root=PROJECT_ROOT):
-    """Replay each complete episode; labels are displayed, never detector input."""
+def _register_entries(register):
+    if register["schema_version"] != 1:
+        raise ValueError("unsupported evaluation register schema_version")
+    entries = {}
+    groups = {}
+    for entry in register["episodes"]:
+        episode_id = entry["episode_id"]
+        if episode_id in entries:
+            raise ValueError(f"duplicate register episode_id: {episode_id}")
+        if (
+            entry["split"] not in VALID_SPLITS
+            or not isinstance(entry["group_id"], str)
+            or not entry["group_id"].strip()
+        ):
+            raise ValueError(f"invalid group or split: {episode_id}")
+        group_id = entry["group_id"]
+        if group_id in groups and groups[group_id] != entry["split"]:
+            raise ValueError(f"capture group crosses splits: {group_id}")
+        groups[group_id] = entry["split"]
+        entries[episode_id] = entry
+    return entries
+
+
+def _review_status(entry, initial_label):
+    review = entry["second_review"]
+    if review is None:
+        return "pending"
+    if (
+        not isinstance(review, dict)
+        or not isinstance(review.get("label"), str)
+        or review["label"] not in VALID_LABELS
+        or not isinstance(review.get("reviewer_id"), str)
+        or not review["reviewer_id"].strip()
+        or not isinstance(review.get("basis"), str)
+        or not review["basis"].strip()
+        or not isinstance(review.get("reviewed_at_utc"), str)
+    ):
+        raise ValueError(f"invalid second review: {entry['episode_id']}")
+    reviewed_at = _utc_time(review["reviewed_at_utc"])
+    if reviewed_at.utcoffset().total_seconds() != 0:
+        raise ValueError(f"second review time must be UTC: {entry['episode_id']}")
+    return "agreed" if review["label"] == initial_label else "disputed"
+
+
+def evaluate_episodes(manifest, labels, register, root=PROJECT_ROOT):
+    """Replay complete episodes; labels and reviews never enter the detector."""
     if manifest["schema_version"] != 1:
         raise ValueError("unsupported episode manifest schema_version")
+    entries = _register_entries(register)
+    manifest_ids = {episode["episode_id"] for episode in manifest["episodes"]}
+    if set(entries) != manifest_ids:
+        raise ValueError("evaluation register must cover exactly the manifest episodes")
 
     results = []
     seen_ids = set()
@@ -35,6 +86,9 @@ def evaluate_episodes(manifest, labels, root=PROJECT_ROOT):
         sample_kind = episode["sample_kind"]
         if sample_kind not in {"controlled_lab", "synthetic"}:
             raise ValueError(f"invalid sample_kind: {episode_id}")
+        register_entry = entries[episode_id]
+        if sample_kind == "synthetic" and register_entry["split"] != "development":
+            raise ValueError(f"synthetic episode must stay in development: {episode_id}")
 
         source = episode["source"]
         lines = (root / source).read_text(encoding="utf-8").splitlines()
@@ -70,12 +124,17 @@ def evaluate_episodes(manifest, labels, root=PROJECT_ROOT):
                 evidence_ids.append(ref)
 
         if episode_id not in labels:
-            raise ValueError(f"missing independent label: {episode_id}")
+            raise ValueError(f"missing initial scenario label: {episode_id}")
+        initial_label = labels[episode_id]
+        if initial_label not in VALID_LABELS:
+            raise ValueError(f"invalid initial scenario label: {episode_id}")
         results.append(
             {
                 "episode_id": episode_id,
                 "sample_kind": sample_kind,
-                "label": labels[episode_id],
+                "label": initial_label,
+                "split": register_entry["split"],
+                "review_status": _review_status(register_entry, initial_label),
                 "source": source,
                 "line_count": len(lines),
                 "event_count": len(events),
@@ -91,14 +150,16 @@ def evaluate_episodes(manifest, labels, root=PROJECT_ROOT):
 def main():
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     labels = json.loads(LABELS_PATH.read_text(encoding="utf-8"))
-    results = evaluate_episodes(manifest, labels)
+    register = json.loads(REGISTER_PATH.read_text(encoding="utf-8"))
+    results = evaluate_episodes(manifest, labels, register)
 
-    print("| Episode | Sample kind | Scenario label | Parsed / skipped | Findings | Evidence event IDs |")
-    print("|---|---|---|---:|---:|---|")
+    print("| Episode | Sample kind | Split | Second review | Initial label | Parsed / skipped | Findings | Evidence event IDs |")
+    print("|---|---|---|---|---|---:|---:|---|")
     for result in results:
         evidence = ", ".join(result["evidence_event_ids"]) or "none"
         print(
-            f"| {result['episode_id']} | {result['sample_kind']} | {result['label']} | "
+            f"| {result['episode_id']} | {result['sample_kind']} | "
+            f"{result['split']} | {result['review_status']} | {result['label']} | "
             f"{result['event_count']} / {result['skipped_count']} | "
             f"{result['finding_count']} | {evidence} |"
         )

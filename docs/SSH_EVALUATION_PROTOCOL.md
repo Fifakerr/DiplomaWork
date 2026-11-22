@@ -1,0 +1,73 @@
+# SSH episode review and data split protocol
+
+## Current register
+
+`tests/fixtures/episodes_manifest.json` records the five complete episode
+bounds and source settings. `tests/fixtures/scenario_labels.json` holds the
+initial operator or author labels separately from SSH events and detector input.
+`tests/fixtures/evaluation_register.json` records capture groups, split
+assignments, and second-review records. All five current episodes are
+`development`: they were already used to design or inspect the rule. The
+three Kali episodes share one capture group; the two hand-authored
+counterexamples share another. The other normalised synthetic fixtures are
+unit tests, not entries in this episode register. No current episode is a
+validation or final test observation. All second reviews are pending.
+
+## Independent second review
+
+1. Give a second reviewer only `docs/SSH_REVIEW_PACKET.md` and the five
+   sanitised source logs. Hide initial labels, rule outputs, test assertions,
+   and this evaluation table until their records are submitted.
+2. The reviewer checks that each log matches its stated action sequence and
+   assigns a scenario label from the action record. They record an explanation,
+   reviewer ID, and UTC time. They may choose `uncertain`; log content alone
+   cannot prove authorisation or intent.
+3. Enter the returned record under that episode's `second_review` in the
+   evaluation register, without changing the initial label. The report
+   shows `agreed` if both labels match and `disputed` otherwise. Resolve a
+   dispute with a third reviewer and a separate adjudication record before
+   using the episode for any future quantitative evaluation.
+4. Keep synthetic cases identified as synthetic. Agreement on their intended
+   labels verifies construction, not operational ground truth.
+
+The review object has this form once a real review exists:
+
+```json
+{
+  "reviewer_id": "reviewer-02",
+  "reviewed_at_utc": "2026-11-22T12:00:00Z",
+  "label": "uncertain",
+  "basis": "Example explanation; replace with the actual reviewer's words."
+}
+```
+
+The object above is a format example, not a completed review.
+
+## Predeclared split for new SSH captures
+
+- The unit is a complete episode. Record its capture start/end, source,
+  scenario basis, and `group_id` before replaying the detector. All episodes
+  from one capture run belong to one group; if two runs reuse the same raw
+  interval or are parts of one staged session, merge them into one group.
+- Name each new group `ssh-YYYYMMDD-runNN` at capture start. Assign its split
+  deterministically with `int(SHA256(group_id UTF-8), 16) % 10`: values 0–5
+  mean `development`, 6–7 `validation`, and 8–9 `held_out_test`. Record the
+  assignment before reading any detector result. Do not move a group because
+  its label mix or detector outcome is inconvenient. The five existing
+  episodes are a documented exception: all were exposed during development.
+- Use development episodes to change parsing and rule candidates. Use
+  validation episodes for candidate selection. Freeze parser, rule, threshold,
+  window, and evaluation code before opening held-out test results; run the
+  final comparison once on those episodes. Never split the lines or events of
+  one episode across sets. Synthetic examples remain development checks and
+  are excluded from held-out metrics.
+- Before reporting any rate, require independently reviewed and resolved
+  labels, nonempty positive and negative classes in the relevant set, enough
+  separate capture groups to support the claim, and the same episode units
+  for every detector being compared. If the hash assignment leaves a set or
+  class empty, collect more groups under the same rule; do not reshuffle.
+  Report that repeated scenarios and a shared Kali VM still limit external
+  validity, even if groups do not overlap.
+
+This protocol defines the split and review gate. It does not claim that a
+second review, validation set, held-out set, or accuracy estimate exists yet.

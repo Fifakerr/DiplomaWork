@@ -3,14 +3,21 @@ import subprocess
 import sys
 import unittest
 
-from evaluate_rules import LABELS_PATH, MANIFEST_PATH, PROJECT_ROOT, evaluate_episodes
+from evaluate_rules import (
+    LABELS_PATH,
+    MANIFEST_PATH,
+    PROJECT_ROOT,
+    REGISTER_PATH,
+    evaluate_episodes,
+)
 
 
 class EpisodeEvaluationTests(unittest.TestCase):
     def test_lab_and_synthetic_episodes_keep_labels_and_evidence_separate(self):
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         labels = json.loads(LABELS_PATH.read_text(encoding="utf-8"))
-        results = evaluate_episodes(manifest, labels)
+        register = json.loads(REGISTER_PATH.read_text(encoding="utf-8"))
+        results = evaluate_episodes(manifest, labels, register)
 
         self.assertEqual(
             ["benign", "benign_unusual", "simulated_attack", "benign_unusual", "simulated_attack"],
@@ -20,6 +27,8 @@ class EpisodeEvaluationTests(unittest.TestCase):
             ["controlled_lab"] * 3 + ["synthetic"] * 2,
             [result["sample_kind"] for result in results],
         )
+        self.assertEqual(["development"] * 5, [result["split"] for result in results])
+        self.assertEqual(["pending"] * 5, [result["review_status"] for result in results])
         self.assertEqual([0, 0, 1, 1, 0], [result["finding_count"] for result in results])
         self.assertEqual(
             [f"tests/fixtures/lab_ssh_2026-11-17.log#L{number}" for number in (2, 4, 6, 9)],
@@ -33,17 +42,44 @@ class EpisodeEvaluationTests(unittest.TestCase):
 
     def test_missing_label_cannot_be_treated_as_benign(self):
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        register = json.loads(REGISTER_PATH.read_text(encoding="utf-8"))
 
-        with self.assertRaisesRegex(ValueError, "missing independent label"):
-            evaluate_episodes(manifest, {})
+        with self.assertRaisesRegex(ValueError, "missing initial scenario label"):
+            evaluate_episodes(manifest, {}, register)
 
     def test_episode_bounds_must_cover_events(self):
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         labels = json.loads(LABELS_PATH.read_text(encoding="utf-8"))
+        register = json.loads(REGISTER_PATH.read_text(encoding="utf-8"))
         manifest["episodes"][0]["end_utc"] = "2026-11-17T18:27:25Z"
 
         with self.assertRaisesRegex(ValueError, "event outside episode bounds"):
-            evaluate_episodes(manifest, labels)
+            evaluate_episodes(manifest, labels, register)
+
+    def test_capture_group_cannot_cross_splits(self):
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        labels = json.loads(LABELS_PATH.read_text(encoding="utf-8"))
+        register = json.loads(REGISTER_PATH.read_text(encoding="utf-8"))
+        register["episodes"][1]["split"] = "held_out_test"
+
+        with self.assertRaisesRegex(ValueError, "capture group crosses splits"):
+            evaluate_episodes(manifest, labels, register)
+
+    def test_second_review_is_reported_without_overwriting_initial_label(self):
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        labels = json.loads(LABELS_PATH.read_text(encoding="utf-8"))
+        register = json.loads(REGISTER_PATH.read_text(encoding="utf-8"))
+        register["episodes"][0]["second_review"] = {
+            "reviewer_id": "test-reviewer",
+            "reviewed_at_utc": "2026-11-22T12:00:00Z",
+            "label": "uncertain",
+            "basis": "Test disagreement",
+        }
+
+        results = evaluate_episodes(manifest, labels, register)
+
+        self.assertEqual("benign", results[0]["label"])
+        self.assertEqual("disputed", results[0]["review_status"])
 
     def test_cli_table_displays_empty_evidence_readably(self):
         result = subprocess.run(
@@ -56,12 +92,12 @@ class EpisodeEvaluationTests(unittest.TestCase):
 
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertIn(
-            "| lab_ssh_one_failure_2026-11-17 | controlled_lab | benign | 2 / 3 | 0 | none |",
+            "| lab_ssh_one_failure_2026-11-17 | controlled_lab | development | pending | benign | 2 / 3 | 0 | none |",
             result.stdout,
         )
         self.assertIn("lab_ssh_2026-11-17.log#L9", result.stdout)
         self.assertIn(
-            "| synthetic_attack_two_failures | synthetic | simulated_attack | 3 / 0 | 0 | none |",
+            "| synthetic_attack_two_failures | synthetic | development | pending | simulated_attack | 3 / 0 | 0 | none |",
             result.stdout,
         )
 

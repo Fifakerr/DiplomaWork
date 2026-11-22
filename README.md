@@ -26,7 +26,9 @@ The replay reads a single small file and does not use scenario labels. It assume
 
 Three sanitised Kali episodes are in `tests/fixtures/`: one and two password errors followed by success, plus the three-error burst. Replay them with `--year 2026 --utc-offset=-05:00`. The bounded rules-only check is in `docs/SSH_RULES_BASELINE_2026-11-17.md`; capture details are in `docs/SSH_LAB_SAMPLE_2026-11-17.md` and `docs/SSH_LAB_BENIGN_SAMPLES_2026-11-17.md`. Use `docs/SSH_SAMPLE_PROTOCOL.md` for further samples.
 
-To reproduce the episode-level rules table from `tests/fixtures/episodes_manifest.json` and the separate `scenario_labels.json`:
+To reproduce the episode-level rules table from
+`tests/fixtures/episodes_manifest.json`, the separate `scenario_labels.json`,
+and `evaluation_register.json`:
 
 ```powershell
 & (Get-Command python,python3 -All | Where-Object { $_.Source -notlike '*\WindowsApps\*' } | Select-Object -First 1 -ExpandProperty Source) -B evaluate_rules.py
@@ -39,4 +41,7 @@ failures followed by success do not. These illustrate possible false alarms
 and misses under the rule. Scenario labels are assigned by construction,
 independently of the detector output. See `docs/SSH_RULE_LIMITS.md` for the
 scenario assumptions. This selected set does not estimate detection accuracy
-on operational data.
+on operational data. The table shows that every current episode is a
+development example and its second review is pending. The reviewer packet and
+the predeclared split method for new captures are in
+`docs/SSH_REVIEW_PACKET.md` and `docs/SSH_EVALUATION_PROTOCOL.md`.

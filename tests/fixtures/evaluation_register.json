@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "episodes": [
+    {
+      "episode_id": "lab_ssh_one_failure_2026-11-17",
+      "group_id": "kali-ssh-2026-11-17",
+      "split": "development",
+      "second_review": null
+    },
+    {
+      "episode_id": "lab_ssh_two_failures_2026-11-17",
+      "group_id": "kali-ssh-2026-11-17",
+      "split": "development",
+      "second_review": null
+    },
+    {
+      "episode_id": "lab_ssh_2026-11-17",
+      "group_id": "kali-ssh-2026-11-17",
+      "split": "development",
+      "second_review": null
+    },
+    {
+      "episode_id": "synthetic_benign_three_typos",
+      "group_id": "synthetic-counterexamples-2026-11-18",
+      "split": "development",
+      "second_review": null
+    },
+    {
+      "episode_id": "synthetic_attack_two_failures",
+      "group_id": "synthetic-counterexamples-2026-11-18",
+      "split": "development",
+      "second_review": null
+    }
+  ]
+}
