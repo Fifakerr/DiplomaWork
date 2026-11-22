@@ -1,0 +1,14 @@
+Nov 22 09:15:22 lab-host-01 sshd-session[1666]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=labuser
+Nov 22 09:15:24 lab-host-01 sshd-session[1666]: Failed password for labuser from 127.0.0.1 port 51326 ssh2
+Nov 22 09:15:24 lab-host-01 sshd-session[1666]: Connection closed by authenticating user labuser 127.0.0.1 port 51326 [preauth]
+Nov 22 09:15:24 lab-host-01 unix_chkpwd[1672]: password check failed for user (labuser)
+Nov 22 09:15:25 lab-host-01 sshd-session[1670]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=labuser
+Nov 22 09:15:27 lab-host-01 sshd-session[1670]: Failed password for labuser from 127.0.0.1 port 51334 ssh2
+Nov 22 09:15:29 lab-host-01 sshd-session[1670]: Connection closed by authenticating user labuser 127.0.0.1 port 51334 [preauth]
+Nov 22 09:15:30 lab-host-01 unix_chkpwd[1676]: password check failed for user (labuser)
+Nov 22 09:15:30 lab-host-01 sshd-session[1674]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=labuser
+Nov 22 09:15:32 lab-host-01 sshd-session[1674]: Failed password for labuser from 127.0.0.1 port 45822 ssh2
+Nov 22 09:15:34 lab-host-01 sshd-session[1674]: Connection closed by authenticating user labuser 127.0.0.1 port 45822 [preauth]
+Nov 22 09:15:34 lab-host-01 sshd-session[1678]: Accepted password for labuser from 127.0.0.1 port 45834 ssh2
+Nov 22 09:15:35 lab-host-01 sshd-session[1678]: pam_unix(sshd:session): session opened for user labuser(uid=1000) by labuser(uid=0)
+Nov 22 09:15:35 lab-host-01 sshd-session[1678]: pam_unix(sshd:session): session closed for user labuser

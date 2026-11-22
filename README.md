@@ -29,8 +29,8 @@ fixtures produce no findings; the burst fixture produces one. These synthetic
 examples are checks of behavior, not a measurement of real-world detection
 accuracy.
 
-Nine sanitised Kali episodes are in `tests/fixtures/`: three original cases
-and two cases from each of `run01`, `run02`, and `run03`. Replay them with
+Eleven sanitised Kali episodes are in `tests/fixtures/`: three original cases
+and two cases from each of `run01` through `run04`. Replay them with
 `--year 2026 --utc-offset=-05:00`. Their capture records are in
 `docs/SSH_RULES_BASELINE_2026-11-17.md` and the corresponding
 `docs/SSH_LAB_RUN0*.md` files. Use `docs/SSH_SAMPLE_PROTOCOL.md` for further
@@ -51,11 +51,13 @@ failures followed by success do not. These illustrate possible false alarms
 and misses under the rule. Scenario labels are assigned by construction,
 independently of the detector output. See `docs/SSH_RULE_LIMITS.md` for the
 scenario assumptions. This selected set does not estimate detection accuracy
-on operational data. Nine current episodes are `development` examples; the
-two `run03` episodes are one `validation` capture group. All eleven initial
-labels agree with second reviews reported by the user. The packets are
+on operational data. Eleven current episodes are `development` examples; the
+two `run03` episodes are one `validation` capture group. Eleven earlier initial
+labels agree with second reviews reported by the user; the two `run04`
+episodes await independent review. The packets are
 `docs/SSH_REVIEW_PACKET.md`, `docs/SSH_REVIEW_PACKET_RUN01.md`, and
-`docs/SSH_REVIEW_PACKET_RUN02_RUN03.md`; the split method is in
+`docs/SSH_REVIEW_PACKET_RUN02_RUN03.md`, with the pending `run04` packet in
+`docs/SSH_REVIEW_PACKET_RUN04.md`; the split method is in
 `docs/SSH_EVALUATION_PROTOCOL.md`. Use
 `split_policy.py` to calculate a new capture group's split before replay;
 the episode report checks registered splits against that policy.

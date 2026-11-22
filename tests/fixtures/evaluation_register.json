@@ -121,6 +121,18 @@
         "label": "simulated_attack",
         "basis": "Зафиксированы две неудачные попытки ввода пароля и последующий успешный вход. Последовательность соответствует записи оператора об учебной симуляции подбора учётных данных."
       }
+    },
+    {
+      "episode_id": "lab_ssh_run04_benign_two_2026-11-22",
+      "group_id": "ssh-20261122-run04",
+      "split": "development",
+      "second_review": null
+    },
+    {
+      "episode_id": "lab_ssh_run04_attack_three_2026-11-22",
+      "group_id": "ssh-20261122-run04",
+      "split": "development",
+      "second_review": null
     }
   ]
 }
