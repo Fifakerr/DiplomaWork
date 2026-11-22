@@ -7,7 +7,7 @@ laboratory episodes. Their provenance and limited checks are recorded in
 `docs/SSH_LAB_SAMPLE_2026-11-17.md`,
 `docs/SSH_LAB_BENIGN_SAMPLES_2026-11-17.md`, and
 `docs/SSH_RULES_BASELINE_2026-11-17.md`, with newer pairs in the
-`docs/SSH_LAB_RUN0*.md` records. The two `run04` episodes still await an
+`docs/SSH_LAB_RUN0*.md` records. The two `run04` episodes have a reported
 independent second review. Further samples will remain offline
 replays; they do not require Wazuh, Zeek, Docker, a database, or ML.
 

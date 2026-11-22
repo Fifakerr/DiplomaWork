@@ -54,8 +54,14 @@ The `run04` development group was pre-registered in
 first live automated capture. Its two source intervals, initial action
 labels, and split were entered before the first rule replay. Both capture
 actions completed, with source hashes and reversible pseudonymisation checked.
-Their independent second review is pending. This group repeats a controlled
-scenario on the same VM and adds no operational accuracy estimate.
+The user forwarded the colleague's two labels and written bases, and
+confirmed that the colleague saw only `docs/SSH_REVIEW_PACKET_RUN04.md`,
+without the assistant's example answers. The user reported `reviewer` and
+`2026-11-22T14:44:38Z` for both cases. The colleague's identity and packet
+access were not independently verified by this project. Both responses are
+transcribed verbatim in the register and agree with the initial labels. This
+group repeats a controlled scenario on the same VM and adds no operational
+accuracy estimate.
 
 The packet uses neutral case codes so the reviewer does not see episode IDs
 containing scenario words. Transcribe returned labels using this mapping:

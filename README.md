@@ -52,11 +52,10 @@ and misses under the rule. Scenario labels are assigned by construction,
 independently of the detector output. See `docs/SSH_RULE_LIMITS.md` for the
 scenario assumptions. This selected set does not estimate detection accuracy
 on operational data. Eleven current episodes are `development` examples; the
-two `run03` episodes are one `validation` capture group. Eleven earlier initial
-labels agree with second reviews reported by the user; the two `run04`
-episodes await independent review. The packets are
+two `run03` episodes are one `validation` capture group. All thirteen initial
+labels agree with second reviews reported by the user. The packets are
 `docs/SSH_REVIEW_PACKET.md`, `docs/SSH_REVIEW_PACKET_RUN01.md`, and
-`docs/SSH_REVIEW_PACKET_RUN02_RUN03.md`, with the pending `run04` packet in
+`docs/SSH_REVIEW_PACKET_RUN02_RUN03.md`, with the `run04` packet in
 `docs/SSH_REVIEW_PACKET_RUN04.md`; the split method is in
 `docs/SSH_EVALUATION_PROTOCOL.md`. Use
 `split_policy.py` to calculate a new capture group's split before replay;
