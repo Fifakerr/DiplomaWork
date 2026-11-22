@@ -25,19 +25,20 @@ class EpisodeEvaluationTests(unittest.TestCase):
                 "benign_unusual", "simulated_attack",
                 "benign_unusual", "simulated_attack",
                 "benign", "simulated_attack",
+                "benign_unusual", "simulated_attack",
             ],
             [result["label"] for result in results],
         )
         self.assertEqual(
-            ["controlled_lab"] * 3 + ["synthetic"] * 2 + ["controlled_lab"] * 4,
+            ["controlled_lab"] * 3 + ["synthetic"] * 2 + ["controlled_lab"] * 6,
             [result["sample_kind"] for result in results],
         )
-        self.assertEqual(["development"] * 9, [result["split"] for result in results])
+        self.assertEqual(["development"] * 9 + ["validation"] * 2, [result["split"] for result in results])
         self.assertEqual(
-            ["agreed"] * 7 + ["pending"] * 2,
+            ["agreed"] * 7 + ["pending"] * 4,
             [result["review_status"] for result in results],
         )
-        self.assertEqual([0, 0, 1, 1, 0, 1, 0, 0, 1], [result["finding_count"] for result in results])
+        self.assertEqual([0, 0, 1, 1, 0, 1, 0, 0, 1], [result["finding_count"] for result in results[:9]])
         self.assertEqual(
             [f"tests/fixtures/lab_ssh_2026-11-17.log#L{number}" for number in (2, 4, 6, 9)],
             results[2]["evidence_event_ids"],

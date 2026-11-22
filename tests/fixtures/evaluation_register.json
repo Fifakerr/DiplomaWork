@@ -89,6 +89,18 @@
       "group_id": "ssh-20261122-run02",
       "split": "development",
       "second_review": null
+    },
+    {
+      "episode_id": "lab_ssh_run03_benign_three_2026-11-22",
+      "group_id": "ssh-20261122-run03",
+      "split": "validation",
+      "second_review": null
+    },
+    {
+      "episode_id": "lab_ssh_run03_attack_two_2026-11-22",
+      "group_id": "ssh-20261122-run03",
+      "split": "validation",
+      "second_review": null
     }
   ]
 }
