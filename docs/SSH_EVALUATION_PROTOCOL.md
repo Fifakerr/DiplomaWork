@@ -58,12 +58,19 @@ The object above is a format example, not a completed review.
   scenario basis, and `group_id` before replaying the detector. All episodes
   from one capture run belong to one group; if two runs reuse the same raw
   interval or are parts of one staged session, merge them into one group.
-- Name each new group `ssh-YYYYMMDD-runNN` at capture start. Assign its split
-  deterministically with `int(SHA256(group_id UTF-8), 16) % 10`: values 0–5
-  mean `development`, 6–7 `validation`, and 8–9 `held_out_test`. Record the
+- Name each new group `ssh-YYYYMMDD-runNN` at capture start, using a valid
+  date and a two-digit sequential run number for that date. Assign its split
+  deterministically with `int(SHA256(group_id UTF-8).hexdigest(), 16) % 10`:
+  values 0–5 mean `development`, 6–7 `validation`, and 8–9 `held_out_test`. Record the
   assignment before reading any detector result. Do not move a group because
   its label mix or detector outcome is inconvenient. The five existing
   episodes are a documented exception: all were exposed during development.
+- `split_policy.py` prints the assigned split for a proposed group ID.
+  `evaluate_rules.py` validates every registered assignment against the same
+  policy and rejects malformed group IDs or wrong splits. The check cannot
+  prove that a group ID was recorded before capture, that run numbers were
+  sequential, or that all captures were included; preserve a dated capture
+  record for those claims.
 - Use development episodes to change parsing and rule candidates. Use
   validation episodes for candidate selection. Freeze parser, rule, threshold,
   window, and evaluation code before opening held-out test results; run the

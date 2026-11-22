@@ -65,6 +65,15 @@ class EpisodeEvaluationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "capture group crosses splits"):
             evaluate_episodes(manifest, labels, register)
 
+    def test_register_rejects_split_that_disagrees_with_policy(self):
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        labels = json.loads(LABELS_PATH.read_text(encoding="utf-8"))
+        register = json.loads(REGISTER_PATH.read_text(encoding="utf-8"))
+        register["episodes"][0]["group_id"] = "ssh-20261122-run03"
+
+        with self.assertRaisesRegex(ValueError, "split does not match policy"):
+            evaluate_episodes(manifest, labels, register)
+
     def test_second_review_is_reported_without_overwriting_initial_label(self):
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         labels = json.loads(LABELS_PATH.read_text(encoding="utf-8"))

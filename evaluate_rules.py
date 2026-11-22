@@ -6,6 +6,7 @@ from pathlib import Path
 
 from ssh_parser import parse_sshd_lines
 from ssh_rule import detect_ssh_bursts
+from split_policy import expected_split_for_group
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -41,6 +42,11 @@ def _register_entries(register):
         group_id = entry["group_id"]
         if group_id in groups and groups[group_id] != entry["split"]:
             raise ValueError(f"capture group crosses splits: {group_id}")
+        expected_split = expected_split_for_group(group_id)
+        if entry["split"] != expected_split:
+            raise ValueError(
+                f"split does not match policy: {group_id} must be {expected_split}"
+            )
         groups[group_id] = entry["split"]
         entries[episode_id] = entry
     return entries
