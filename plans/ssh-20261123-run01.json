@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "group_id": "ssh-20261123-run01",
+  "split": "development",
+  "prepared_at_utc": "2026-11-23T16:24:28Z",
+  "host_alias": "lab-host-01",
+  "episodes": [
+    {
+      "episode_id": "lab_ssh_paired_benign_one_2026-11-23",
+      "user": "kali",
+      "user_alias": "labuser",
+      "wrong_passwords": 1,
+      "label": "benign",
+      "action_note": "Authorised laboratory user enters one wrong password, then the correct password"
+    },
+    {
+      "episode_id": "lab_ssh_paired_attack_three_2026-11-23",
+      "user": "kali",
+      "user_alias": "labuser",
+      "wrong_passwords": 3,
+      "label": "simulated_attack",
+      "action_note": "Operator simulates credential guessing with three wrong passwords, then the correct password"
+    }
+  ]
+}
