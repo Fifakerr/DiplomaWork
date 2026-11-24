@@ -2,15 +2,18 @@
 
 ## Current register
 
-`tests/fixtures/episodes_manifest.json` records the thirteen complete episode
+`tests/fixtures/episodes_manifest.json` records the fifteen complete episode
 bounds and source settings. `tests/fixtures/scenario_labels.json` holds the
 initial operator or author labels separately from SSH events and detector input.
 `tests/fixtures/evaluation_register.json` records capture groups, split
 assignments, and second-review records. Eleven current episodes are
 `development`: three older Kali episodes share one capture group, six newer
 Kali episodes occupy `run01`, `run02`, and `run04`, and two hand-authored
-counterexamples share another group. The two `run03` Kali episodes form one
-`validation` capture group. The other normalised synthetic fixtures are unit
+counterexamples share another group. The two `run03` Kali episodes and the
+two paired 24 November episodes form two separate `validation` capture groups.
+The latter group's second review is pending and its initial pre-commit test
+execution is disclosed in `docs/SSH_NETWORK_LAB_2026-11-24.md`; it is not
+used for quantitative validation. The other normalised synthetic fixtures are unit
 tests, not entries in this episode register. No held-out test observation exists.
 
 On 22 November 2026, the user forwarded a colleague's five labels and
@@ -74,13 +77,16 @@ containing scenario words. Transcribe returned labels using this mapping:
 | `R03-B` | `lab_ssh_run03_attack_two_2026-11-22` |
 | `R04-A` | `lab_ssh_run04_benign_two_2026-11-22` |
 | `R04-B` | `lab_ssh_run04_attack_three_2026-11-22` |
+| `N01-A` | `lab_ssh_paired_benign_one_2026-11-24` |
+| `N01-B` | `lab_ssh_paired_attack_three_2026-11-24` |
 
 ## Independent second review
 
 1. Give a second reviewer only the packet for the relevant capture group
    (`docs/SSH_REVIEW_PACKET.md`, `docs/SSH_REVIEW_PACKET_RUN01.md`,
-   `docs/SSH_REVIEW_PACKET_RUN02_RUN03.md`, or
-   `docs/SSH_REVIEW_PACKET_RUN04.md`) and any sanitised source logs it
+   `docs/SSH_REVIEW_PACKET_RUN02_RUN03.md`,
+   `docs/SSH_REVIEW_PACKET_RUN04.md`, or
+   `docs/SSH_REVIEW_PACKET_NETWORK_RUN01.md`) and any sanitised source logs it
    references separately. Hide initial labels, rule outputs, test
    assertions, and this evaluation table until their records are submitted.
 2. The reviewer checks that each log matches its stated action sequence and

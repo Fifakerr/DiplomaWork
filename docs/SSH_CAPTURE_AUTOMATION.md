@@ -74,3 +74,9 @@ into `tests/fixtures/`, register complete episode bounds and the original
 scenario labels, and request the independent second review. Keep raw files
 outside Git. Freeze candidates before opening a held-out group's rule, ML,
 or hybrid results.
+
+If a registration commit must precede the first detector replay, commit the
+new source, bounds, split and labels before running the full unit-test suite:
+`tests/test_evaluate_rules.py` invokes the detector on every registered
+episode. A test run therefore counts as a replay even if its assertion fails
+before printing findings.
