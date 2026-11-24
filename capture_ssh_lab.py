@@ -24,6 +24,7 @@ from split_policy import expected_split_for_group
 
 
 MIN_GAP_SECONDS = 301
+MAX_ACTION_SECONDS = 240
 _SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*\Z")
 _SAFE_ALIAS = re.compile(r"[A-Za-z][A-Za-z0-9_-]*\Z")
 _NEW_GROUP = re.compile(r"ssh-\d{8}-run\d{2}\Z")
@@ -202,6 +203,18 @@ def _iso_utc(value):
     return value.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
+def action_timing_error(start, end, *, group_date, utc_offset):
+    """Reject an SSH sequence that cannot be one bounded local-day episode."""
+    if start.strftime("%Y%m%d") != group_date or end.strftime("%Y%m%d") != group_date:
+        return "action crossed the capture group's local date"
+    if start.strftime("%z") != utc_offset or end.strftime("%z") != utc_offset:
+        return "guest UTC offset changed during action"
+    elapsed = (end.astimezone(timezone.utc) - start.astimezone(timezone.utc)).total_seconds()
+    if elapsed < 0 or elapsed > MAX_ACTION_SECONDS:
+        return f"action duration {elapsed:.0f}s is outside 0..{MAX_ACTION_SECONDS}s"
+    return None
+
+
 def _write_receipt(path, receipt):
     path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -294,6 +307,13 @@ def capture(plan, *, plan_bytes, output_root, start_ssh=False, previous_receipt=
                     record["wrong_exit_codes"].append(code)
                     if code != 255:
                         raise RuntimeError(f"wrong-password SSH exited {code}, expected 255")
+                    timing_error = action_timing_error(
+                        started, datetime.now().astimezone(),
+                        group_date=plan["group_id"][4:12],
+                        utc_offset=receipt["local_utc_offset"],
+                    )
+                    if timing_error:
+                        raise RuntimeError(timing_error)
                 code = _ssh_attempt(episode["user"], user_passwords[episode["user"]])
                 record["success_exit_code"] = code
                 if code != 0:
@@ -303,6 +323,12 @@ def capture(plan, *, plan_bytes, output_root, start_ssh=False, previous_receipt=
             action_end = datetime.now().astimezone()
             previous_end = time.monotonic()
             record["action_end_utc"] = _iso_utc(action_end)
+            timing_error = action_timing_error(
+                started, action_end, group_date=plan["group_id"][4:12],
+                utc_offset=receipt["local_utc_offset"],
+            )
+            if timing_error:
+                error = error or timing_error
             time.sleep(3)
             interval_start = started - timedelta(seconds=1)
             interval_end = datetime.now().astimezone() + timedelta(seconds=1)

@@ -3,9 +3,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 
-from capture_ssh_lab import sanitize_log, validate_plan
+from capture_ssh_lab import action_timing_error, sanitize_log, validate_plan
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +33,16 @@ def sample_plan():
 
 
 class CapturePlanningTests(unittest.TestCase):
+    def test_action_timing_rejects_a_gap_and_midnight_crossing(self):
+        start = datetime.fromisoformat("2026-11-23T12:00:00-05:00")
+        short_end = datetime.fromisoformat("2026-11-23T12:00:30-05:00")
+        long_end = datetime.fromisoformat("2026-11-23T12:05:01-05:00")
+        midnight = datetime.fromisoformat("2026-11-24T00:00:01-05:00")
+        kwargs = {"group_date": "20261123", "utc_offset": "-0500"}
+        self.assertIsNone(action_timing_error(start, short_end, **kwargs))
+        self.assertIn("duration", action_timing_error(start, long_end, **kwargs))
+        self.assertIn("local date", action_timing_error(start, midnight, **kwargs))
+
     def test_plan_cannot_move_a_group_to_another_split(self):
         plan = sample_plan()
         plan["split"] = "held_out_test"
