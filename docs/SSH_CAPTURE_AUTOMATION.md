@@ -56,6 +56,10 @@ enforce the cross-group gap. If the previous group was captured by another
 method, verify that gap separately. The plan date must equal the guest's local
 date. Never put a password in the plan.
 
+Each action must finish within 240 seconds on the same guest local date and
+UTC offset. A longer or date-crossing action is retained as raw evidence with
+`needs_review` and must not enter the evaluation register as a valid episode.
+
 By default, output goes to `~/ssh-capture-raw/<group_id>/`, outside Git. The
 runner rejects raw output inside a Git repository. The capture directory
 contains the plan copy, raw journal files, pseudonymised copies, and

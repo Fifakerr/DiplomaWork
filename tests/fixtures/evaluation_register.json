@@ -143,6 +143,18 @@
         "label": "simulated_attack",
         "basis": "Оператор выполнил три неудачные попытки аутентификации в отдельных SSH-подключениях, затем успешно вошёл в ту же учётную запись. Журнал соответствует описанию контролируемой учебной имитации подбора учётных данных, а не реального проникновения."
       }
+    },
+    {
+      "episode_id": "lab_ssh_paired_benign_one_2026-11-24",
+      "group_id": "ssh-20261124-run01",
+      "split": "validation",
+      "second_review": null
+    },
+    {
+      "episode_id": "lab_ssh_paired_attack_three_2026-11-24",
+      "group_id": "ssh-20261124-run01",
+      "split": "validation",
+      "second_review": null
     }
   ]
 }

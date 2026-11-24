@@ -14,5 +14,7 @@
   "lab_ssh_run03_benign_three_2026-11-22": "benign_unusual",
   "lab_ssh_run03_attack_two_2026-11-22": "simulated_attack",
   "lab_ssh_run04_benign_two_2026-11-22": "benign_unusual",
-  "lab_ssh_run04_attack_three_2026-11-22": "simulated_attack"
+  "lab_ssh_run04_attack_three_2026-11-22": "simulated_attack",
+  "lab_ssh_paired_benign_one_2026-11-24": "benign",
+  "lab_ssh_paired_attack_three_2026-11-24": "simulated_attack"
 }

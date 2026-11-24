@@ -1,0 +1,38 @@
+{
+  "auth_source": "tests/fixtures/lab_ssh_paired_benign_one_2026-11-24.log",
+  "pcap_source": "lab_inbox/ssh-20261124-run01/lo-ssh.pcap",
+  "pcap_sha256": "0b4795330dedf3f22986145f05bacac3fe477f946e90fa639bee3a346c9b2dcd",
+  "matching_tolerance_seconds": {
+    "before_connection": 1,
+    "after_connection": 2
+  },
+  "parsed_auth_events": 2,
+  "skipped_auth_lines": 4,
+  "observed_tcp_streams": 6,
+  "matches": [
+    {
+      "auth_ref": "tests/fixtures/lab_ssh_paired_benign_one_2026-11-24.log#L2",
+      "auth_time_utc": "2026-11-24T10:29:27Z",
+      "auth_event_type": "password_failure",
+      "source_ip": "127.0.0.1",
+      "source_port": 55810,
+      "status": "matched",
+      "tcp_stream": 0,
+      "pcap_syn_ref": "lab_inbox/ssh-20261124-run01/lo-ssh.pcap#F1",
+      "pcap_start_utc": "2026-11-24T10:29:25.444325Z",
+      "pcap_end_utc": "2026-11-24T10:29:27.992724Z"
+    },
+    {
+      "auth_ref": "tests/fixtures/lab_ssh_paired_benign_one_2026-11-24.log#L4",
+      "auth_time_utc": "2026-11-24T10:29:28Z",
+      "auth_event_type": "login_success",
+      "source_ip": "127.0.0.1",
+      "source_port": 55816,
+      "status": "matched",
+      "tcp_stream": 1,
+      "pcap_syn_ref": "lab_inbox/ssh-20261124-run01/lo-ssh.pcap#F28",
+      "pcap_start_utc": "2026-11-24T10:29:28.015949Z",
+      "pcap_end_utc": "2026-11-24T10:29:28.739086Z"
+    }
+  ]
+}
