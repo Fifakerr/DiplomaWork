@@ -1,5 +1,6 @@
-"""Runtime checks for the first offline SSH detector and fusion contracts."""
+"""Runtime checks for offline authentication and network contracts."""
 
+import ipaddress
 import math
 from datetime import datetime, timezone
 
@@ -26,7 +27,9 @@ def validate_event(event):
         "event_time_utc", "ingest_time_utc", "host", "user",
         "event_type", "raw_ref",
     }
-    if set(event) != required or event["schema_version"] != 1:
+    case_type = event.get("case_type")
+    expected = required | ({"network"} if case_type == "network" else set())
+    if set(event) != expected or event["schema_version"] != 1:
         raise ValueError("event contract fields or version are invalid")
     if event["case_type"] not in {"authentication", "network"}:
         raise ValueError("invalid event case type")
@@ -41,9 +44,34 @@ def validate_event(event):
             raise ValueError(f"invalid {key}")
     if event["event_id"] != event["raw_ref"]:
         raise ValueError("event ID must resolve to its raw source reference")
+    if case_type == "network":
+        network = event["network"]
+        fields = {
+            "orig_ip", "orig_port", "resp_ip", "resp_port", "proto",
+            "conn_state", "zeek_uid",
+        }
+        if not isinstance(network, dict) or set(network) != fields:
+            raise ValueError("network connection fields are invalid")
+        for key in ("orig_ip", "resp_ip"):
+            if not isinstance(network[key], str):
+                raise ValueError(f"invalid {key}")
+            try:
+                ipaddress.ip_address(network[key])
+            except (ValueError, TypeError) as exc:
+                raise ValueError(f"invalid {key}") from exc
+        for key in ("orig_port", "resp_port"):
+            port = network[key]
+            if isinstance(port, bool) or not isinstance(port, int) or not 0 <= port <= 65535:
+                raise ValueError(f"invalid {key}")
+        if network["proto"] != "tcp" or not all(
+            isinstance(network[key], str) and network[key]
+            for key in ("conn_state", "zeek_uid")
+        ):
+            raise ValueError("invalid TCP connection metadata")
 
 
-def validate_detector_result(result, *, observation_id, event_ids):
+def validate_detector_result(result, *, observation_id, event_ids,
+                             case_type="authentication"):
     required = {
         "result_id", "observation_id", "case_type", "window_start_utc",
         "window_end_utc", "detector_id", "detector_version", "status",
@@ -51,7 +79,7 @@ def validate_detector_result(result, *, observation_id, event_ids):
     }
     if set(result) != required:
         raise ValueError("detector result contract fields are invalid")
-    if result["observation_id"] != observation_id or result["case_type"] != "authentication":
+    if result["observation_id"] != observation_id or result["case_type"] != case_type:
         raise ValueError("detector result belongs to another observation")
     if result["status"] not in DETECTOR_STATUSES:
         raise ValueError("invalid detector status")

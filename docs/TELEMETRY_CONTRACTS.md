@@ -18,6 +18,13 @@ not treat a rule alert as the only source of ML events.
 | `event_type` | Source-normalised type, for example `password_failure` |
 | `raw_ref` | Source line or frame reference resolving to retained evidence |
 
+For a `network` TCP connection event, the envelope also has a `network`
+object with `orig_ip`, `orig_port`, `resp_ip`, `resp_port`, `proto`,
+`conn_state`, and `zeek_uid`. The current adapter retains a Zeek row's
+line-derived event ID as its stable evidence reference; a Zeek UID is useful
+metadata but may change on replay. Invalid or non-TCP rows are reported as
+skipped references rather than silently converted to valid connections.
+
 The current `ssh_parser.py` output is a source adapter: it already supplies
 `event_id`, `event_time`, `host`, `user`, `event_type`, and `raw_ref`.
 The first prototype maps `event_time` to `event_time_utc` and sets
@@ -41,6 +48,8 @@ Each result has `observation_id`, `case_type`, a UTC window, `detector_id`,
 `score_type=boolean`; an ML candidate uses `score_type=candidate_score`.
 The ML score is not an attack probability without separate calibration.
 Labels and second-review decisions are never detector inputs.
+The first network rule result uses the same detector-result shape with
+`case_type=network` and a boolean score; no network ML result exists yet.
 
 ## Hybrid review result
 

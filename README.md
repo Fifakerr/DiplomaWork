@@ -112,3 +112,22 @@ demonstration shows no detection gain from ML. The 11 development and four
 validation episodes are repeated controlled scenarios, with no held-out test
 set. See `docs/SSH_FIRST_PROTOTYPE_RESULT_2026-11-27.md` for the exact results
 and limitations.
+
+## Network rule development sample
+
+The first separate network case is an offline Zeek `conn.log` replay from a
+controlled Kali loopback capture. Run its label-free rule output from the
+project root:
+
+```powershell
+& (Get-Command python,python3 -All | Where-Object { $_.Source -notlike '*\WindowsApps\*' } | Select-Object -First 1 -ExpandProperty Source) -B replay_network.py
+```
+
+The rule finds at least eight distinct destination ports from one origin to
+one responder within 30 seconds. It ignores 25 connections to one service
+and matches both a permitted inventory and a simulated sweep, with Zeek
+source-line evidence. The raw PCAP stays in ignored `lab_inbox`; the 57-row
+Zeek source and separate construction labels are committed fixtures. See
+`docs/NETWORK_DEV_RULE_RESULT_2026-11-27.md` for the capture provenance and
+limits. This is an engineering sample, not a trained network ML or hybrid
+detector.
