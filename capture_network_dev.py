@@ -18,9 +18,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-GROUP_ID = "network-dev-20261127-run01"
+GROUP_ID = "network-dev-20261127-run02"
 HOST = "127.0.0.1"
 GAP_SECONDS = 35
+CAPTURE_DRAIN_SECONDS = 3
 
 
 def utc_now():
@@ -49,6 +50,7 @@ def single_port_connections():
         try:
             for _ in range(25):
                 connection, _ = server.accept()
+                connection.recv(1)
                 accepted.append(1)
                 connection.close()
         finally:
@@ -57,8 +59,8 @@ def single_port_connections():
     worker = threading.Thread(target=accept_connections, daemon=True)
     worker.start()
     for _ in range(25):
-        with socket.create_connection((HOST, 28080), timeout=2):
-            pass
+        with socket.create_connection((HOST, 28080), timeout=2) as connection:
+            connection.sendall(b"x")
         time.sleep(0.04)
     worker.join(timeout=10)
     if worker.is_alive() or len(accepted) != 25:
@@ -120,6 +122,8 @@ def capture(output_dir, owner):
                 **details,
             })
             print(f"Completed {case_id}: {details['attempts']} connections", flush=True)
+        print(f"Draining capture for {CAPTURE_DRAIN_SECONDS} seconds", flush=True)
+        time.sleep(CAPTURE_DRAIN_SECONDS)
     finally:
         if process.poll() is None:
             process.send_signal(signal.SIGINT)
