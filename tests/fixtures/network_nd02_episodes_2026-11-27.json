@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "group_id": "network-dev-20261127-nd02-run01",
+  "split": "development_engineering_only",
+  "source": "tests/fixtures/network_nd02_zeek_conn_2026-11-27.jsonl",
+  "source_sha256": "3cde157de05577ab9ac9180cc22fc3afaf28f57adc4405d134a9cd9a62b73d83",
+  "pcap_sha256": "35d11d027340ea4ad8989ce3ec683d15d51fae34b913bc308bf66262cc36e992",
+  "episodes": [
+    {
+      "observation_id": "ND02-A",
+      "start_utc": "2026-11-27T12:10:44Z",
+      "end_utc": "2026-11-27T12:10:47Z"
+    },
+    {
+      "observation_id": "ND02-B",
+      "start_utc": "2026-11-27T12:11:22Z",
+      "end_utc": "2026-11-27T12:12:07Z"
+    },
+    {
+      "observation_id": "ND02-C",
+      "start_utc": "2026-11-27T12:12:42Z",
+      "end_utc": "2026-11-27T12:12:43Z"
+    },
+    {
+      "observation_id": "ND02-D",
+      "start_utc": "2026-11-27T12:13:18Z",
+      "end_utc": "2026-11-27T12:14:03Z"
+    },
+    {
+      "observation_id": "ND02-E",
+      "start_utc": "2026-11-27T12:14:38Z",
+      "end_utc": "2026-11-27T12:14:39Z"
+    }
+  ]
+}

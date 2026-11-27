@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "group_id": "network-dev-20261127-nd02-run01",
+  "label_basis": "predeclared controlled loopback actions; independent review pending",
+  "labels": {
+    "ND02-A": "benign",
+    "ND02-B": "benign_unusual",
+    "ND02-C": "benign_unusual",
+    "ND02-D": "simulated_attack",
+    "ND02-E": "simulated_attack"
+  }
+}
