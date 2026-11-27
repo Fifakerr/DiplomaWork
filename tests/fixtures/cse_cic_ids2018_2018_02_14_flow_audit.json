@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "source_file_name": "cse-cic-ids2018-2018-02-14-flows.raw.csv",
+  "source_size_bytes": 358223333,
+  "source_sha256": "acff8bc61376ee031d80878ee6099e0b1a87a1bd711d8068298421418c9f8147",
+  "header_field_count": 80,
+  "has_source_ip": false,
+  "has_destination_ip": false,
+  "has_source_port": false,
+  "total_data_rows": 1048575,
+  "malformed_rows": 0,
+  "coincides_with_excel_data_row_limit": true,
+  "label_counts": {
+    "Benign": 667626,
+    "FTP-BruteForce": 193360,
+    "SSH-Bruteforce": 187589
+  },
+  "port22_label_counts": {
+    "Benign": 322,
+    "SSH-Bruteforce": 187559
+  },
+  "ssh_label_port_protocol_counts": {
+    "21/6": 30,
+    "22/6": 187559
+  },
+  "ssh_label_hour_counts_as_published": {
+    "02": 120348,
+    "03": 67241
+  },
+  "out_of_expected_day_counts": {
+    "05/01/1970": 1,
+    "08/01/1970": 1,
+    "12/01/1970": 3
+  },
+  "first_row": {
+    "line": 2,
+    "timestamp_as_published": "14/02/2018 08:31:01",
+    "destination_port": "0",
+    "protocol": "0",
+    "label": "Benign"
+  },
+  "last_row": {
+    "line": 1048576,
+    "timestamp_as_published": "14/02/2018 10:53:28",
+    "destination_port": "443",
+    "protocol": "6",
+    "label": "Benign"
+  },
+  "first_by_label": {
+    "Benign": {
+      "line": 2,
+      "timestamp_as_published": "14/02/2018 08:31:01",
+      "destination_port": "0",
+      "protocol": "0",
+      "label": "Benign"
+    },
+    "FTP-BruteForce": {
+      "line": 96,
+      "timestamp_as_published": "14/02/2018 10:33:26",
+      "destination_port": "21",
+      "protocol": "6",
+      "label": "FTP-BruteForce"
+    },
+    "SSH-Bruteforce": {
+      "line": 179433,
+      "timestamp_as_published": "14/02/2018 02:01:50",
+      "destination_port": "22",
+      "protocol": "6",
+      "label": "SSH-Bruteforce"
+    }
+  },
+  "last_by_label": {
+    "Benign": {
+      "line": 1048576,
+      "timestamp_as_published": "14/02/2018 10:53:28",
+      "destination_port": "443",
+      "protocol": "6",
+      "label": "Benign"
+    },
+    "FTP-BruteForce": {
+      "line": 383187,
+      "timestamp_as_published": "14/02/2018 12:09:49",
+      "destination_port": "21",
+      "protocol": "6",
+      "label": "FTP-BruteForce"
+    },
+    "SSH-Bruteforce": {
+      "line": 383188,
+      "timestamp_as_published": "14/02/2018 03:22:50",
+      "destination_port": "22",
+      "protocol": "6",
+      "label": "SSH-Bruteforce"
+    }
+  }
+}

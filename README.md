@@ -84,6 +84,9 @@ PCAP and its six journal links are documented in
 `docs/ZEEK_SSH_SAMPLE_2026-11-27.md`.
 The later Kali storage expansion and independent VM clone on V: are recorded
 in `docs/KALI_STORAGE_EXPANSION_2026-11-27.md`.
+The full published CSE-CIC-IDS2018 14 February flow CSV audit is in
+`docs/CSE_CIC_IDS2018_FULL_FLOW_AUDIT_2026-11-27.md`; its raw source remains
+outside Git and is not used to fit the SSH or network model.
 
 ## First offline SSH hybrid prototype
 
