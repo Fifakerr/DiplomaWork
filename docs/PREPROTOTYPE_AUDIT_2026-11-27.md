@@ -36,3 +36,11 @@ the inspected CSE-CIC-IDS2018 SSH slice is a separate network candidate.
 See `docs/SSH_EXTERNAL_DATA_AUDIT_2026-11-22.md` and
 `docs/CSE_CIC_IDS2018_SSH_FEASIBILITY_2026-11-22.md`. None was quietly
 added to the SSH label register.
+
+## Later storage change on 27 November
+
+After this audit, an independent current-state clone of Kali was placed on
+V: and given a 60 GiB virtual disk. A separate 20 GiB ext4 data partition
+was mounted in the clone and verified after reboot. The original VM remains
+unchanged. See `KALI_STORAGE_EXPANSION_2026-11-27.md` for the exact layout.
+The host RAM and Wazuh operating-system limitations above still apply.

@@ -82,6 +82,8 @@ fallback, is `docs/PREPROTOTYPE_AUDIT_2026-11-27.md`. The data contracts are
 in `docs/TELEMETRY_CONTRACTS.md`. A real Zeek `conn.log` sample from the same
 PCAP and its six journal links are documented in
 `docs/ZEEK_SSH_SAMPLE_2026-11-27.md`.
+The later Kali storage expansion and independent VM clone on V: are recorded
+in `docs/KALI_STORAGE_EXPANSION_2026-11-27.md`.
 
 ## First offline SSH hybrid prototype
 
