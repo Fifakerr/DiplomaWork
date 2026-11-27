@@ -1,0 +1,1963 @@
+{
+  "schema_version": 1,
+  "case_type": "network",
+  "group_id": "network-dev-20261127-nd02-run01",
+  "split": "development_engineering_only",
+  "source_id": "NETSRC-3CDE157DE055",
+  "source": "tests/fixtures/network_nd02_zeek_conn_2026-11-27.jsonl",
+  "source_sha256": "3cde157de05577ab9ac9180cc22fc3afaf28f57adc4405d134a9cd9a62b73d83",
+  "pcap_sha256": "35d11d027340ea4ad8989ce3ec683d15d51fae34b913bc308bf66262cc36e992",
+  "source_line_count": 84,
+  "skipped_raw_refs": [],
+  "unassigned_event_ids": [],
+  "rule_threshold": 8,
+  "rule_window_seconds": 30,
+  "observations": [
+    {
+      "observation_id": "ND02-A",
+      "window_start_utc": "2026-11-27T12:10:44Z",
+      "window_end_utc": "2026-11-27T12:10:48Z",
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L1",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:44.183367Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L1",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52696,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "COb4iZ2TzFh4GUAl45"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L2",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:44.249384Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L2",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52700,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "C6VpxZ1PpLDUarrI4"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L3",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:44.352958Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L3",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52708,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CQ4ezm41XiD4EjKUd5"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L4",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:44.439569Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L4",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52720,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CubX9T1g011wmcWwQ3"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L5",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:44.504469Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L5",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52726,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "Co1ITX13FnZZlka9I"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L6",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:44.585945Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L6",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52732,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CvtcPM2XUf10gADEo1"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L7",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:44.679276Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L7",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52738,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CKeSMc4fqLXCOncUTf"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L8",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:44.748481Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L8",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52746,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CilS0y11Lj7HAOzFBi"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L9",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:44.806069Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L9",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52748,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CXc8GN2VZbzOMUrlB6"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L10",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:44.867241Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L10",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52764,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CKZzJkNwxxUIlGA2h"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L11",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:44.915739Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L11",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52772,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CFPj5K3A5eci2N3Ct"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L12",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:44.964867Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L12",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52780,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CkM1SO1cFYkOY9UU29"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L13",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.018623Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L13",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52796,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CNnUkFTvDmGFDeT04"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L14",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.113110Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L14",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52808,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CwjJrs23RBtAXM1Z1i"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L15",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.172094Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L15",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52812,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "C34YQJ3qIQT9aU9K5l"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L16",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.229181Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L16",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52822,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CDCaWpMROWKtCB2N6"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L17",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.271311Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L17",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52834,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CxSvsn9IPwKH7tikl"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L18",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.337201Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L18",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52844,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "COniUk2HTDnpJnQ8w"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L19",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.383218Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L19",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52854,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "C6Trsw1hl6KNx00nFg"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L20",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.452245Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L20",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52862,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CT7vZb2airQMCm8Tm3"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L21",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.494148Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L21",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52878,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "C6siOm3SkZogBieti8"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L22",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.563899Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L22",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52880,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CBUB08DQCi06QFtij"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L23",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.670708Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L23",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52896,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CDyE124esDlc0oXBb3"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L24",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.714047Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L24",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52906,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CXxyNw1sgTcU6ZoOe9"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L25",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.768166Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L25",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52910,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CQBlvTRo6VUm3V1fl"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L26",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.818485Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L26",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52926,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CVIre944EuU3jNeQM7"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L27",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.876096Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L27",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52934,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CEdXUG1GDE2qp26dq2"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L28",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.917365Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L28",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52938,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "C6Rydg48d87KsAvP3l"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L29",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:45.958263Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L29",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52946,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "C5aTFd4w1Bj601Ysdl"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L30",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:46.332756Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L30",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52948,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CKbGSg2IIIvkVPN3k2"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L31",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:46.394901Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L31",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52954,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CpqNfO1QNotBMo3J9h"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L32",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:46.435924Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L32",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52958,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "Cd5ANrmdNyjPdOGj"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L33",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:46.498049Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L33",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52966,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "ChAewa2Vo4T2E5T18h"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L34",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:46.541560Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L34",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52982,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "C0oJ7w3zbhY10g2SCh"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L35",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:46.723595Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L35",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52990,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CsTds84HYi0sjl7ud8"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L36",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:46.775584Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L36",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 53004,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "Cyj9X816XweUpenHH8"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L37",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:46.853820Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L37",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 53006,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CopgrtNvzKerNgwkc"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L38",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:46.900457Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L38",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 53016,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "Cvy8Ik2FKvOGc6OTr2"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L39",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:46.958508Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L39",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 53024,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CWceNd3PCLi83YXWx4"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L40",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:10:47.001274Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L40",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 53040,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28380,
+            "proto": "tcp",
+            "conn_state": "SF",
+            "zeek_uid": "CmQQhx1hrujxo3Nffe"
+          }
+        }
+      ],
+      "connection_count": 40,
+      "distinct_destination_port_count": 1,
+      "conn_state_counts": {
+        "SF": 40
+      },
+      "rule_result": {
+        "result_id": "ND02-A:network-rule",
+        "observation_id": "ND02-A",
+        "case_type": "network",
+        "window_start_utc": "2026-11-27T12:10:44Z",
+        "window_end_utc": "2026-11-27T12:10:48Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "rule_detail": null
+    },
+    {
+      "observation_id": "ND02-B",
+      "window_start_utc": "2026-11-27T12:11:22Z",
+      "window_end_utc": "2026-11-27T12:12:08Z",
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L41",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:11:22.071927Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L41",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 51252,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28400,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "C4zZj92h7f9IYzY2Of"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L42",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:11:26.585697Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L42",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 39298,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28401,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CALQIWiAAxjQ353Ya"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L43",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:11:31.094084Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L43",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 35374,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28402,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CkOmmm15MCm439nPr5"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L44",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:11:35.605699Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L44",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 33104,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28403,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CfQYZB3TbzmnE7WFEj"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L45",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:11:40.237344Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L45",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 50430,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28404,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "Cb80441K2HjjfBKP3c"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L46",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:11:44.747602Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L46",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 48450,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28405,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "Cdb8KCX7q91j5Jj9d"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L47",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:11:49.249118Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L47",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 48238,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28406,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CAg4Ul3EQwyUNeIkxg"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L48",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:11:53.751841Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L48",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 42486,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28407,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CttjZ43zdVuTAmc6I8"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L49",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:11:58.252892Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L49",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 54234,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28408,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "C3Fh3m1EM2QYoPqyH8"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L50",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:12:02.757030Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L50",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 33188,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28409,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CbEUgvSBJHrykPC72"
+          }
+        }
+      ],
+      "connection_count": 10,
+      "distinct_destination_port_count": 10,
+      "conn_state_counts": {
+        "REJ": 10
+      },
+      "rule_result": {
+        "result_id": "ND02-B:network-rule",
+        "observation_id": "ND02-B",
+        "case_type": "network",
+        "window_start_utc": "2026-11-27T12:11:22Z",
+        "window_end_utc": "2026-11-27T12:12:08Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "rule_detail": null
+    },
+    {
+      "observation_id": "ND02-C",
+      "window_start_utc": "2026-11-27T12:12:42Z",
+      "window_end_utc": "2026-11-27T12:12:44Z",
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L51",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:12:42.355902Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L51",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 32770,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28500,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "C9R6w61r5nvJcpUbJ9"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L52",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:12:42.422983Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L52",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 56562,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28501,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CBPuUGuXiM0FQYjKk"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L53",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:12:42.484629Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L53",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52694,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28502,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CNTXex4IgNizlJlyxe"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L54",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:12:42.581745Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L54",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 54748,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28503,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "COG4oC3EY1rMo7eBqa"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L55",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:12:42.647576Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L55",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 56608,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28504,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CqQzlB3d1Bi6eQNAl4"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L56",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:12:42.710085Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L56",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 33674,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28505,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CMHDEg3iONoJ6mVuS1"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L57",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:12:42.781550Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L57",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 38084,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28506,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CBtSph1Dj0sGddbQIc"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L58",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:12:42.847987Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L58",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 33596,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28507,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "ClXSxR1na9WOAEzZJi"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L59",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:12:42.911663Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L59",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 47360,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28508,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CHpK2wS7KdXFcPmY5"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L60",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:12:42.980747Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L60",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52560,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28509,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CHyyR02nVQx1Qj1jj5"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L61",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:12:43.053830Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L61",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 45500,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28510,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CRajf210HwcojkDsw9"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L62",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:12:43.123024Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L62",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 54334,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28511,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CV0roj3HblVXys4rM1"
+          }
+        }
+      ],
+      "connection_count": 12,
+      "distinct_destination_port_count": 12,
+      "conn_state_counts": {
+        "REJ": 12
+      },
+      "rule_result": {
+        "result_id": "ND02-C:network-rule",
+        "observation_id": "ND02-C",
+        "case_type": "network",
+        "window_start_utc": "2026-11-27T12:12:42Z",
+        "window_end_utc": "2026-11-27T12:12:44Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "NETSRC-3CDE157DE055#L51",
+          "NETSRC-3CDE157DE055#L52",
+          "NETSRC-3CDE157DE055#L53",
+          "NETSRC-3CDE157DE055#L54",
+          "NETSRC-3CDE157DE055#L55",
+          "NETSRC-3CDE157DE055#L56",
+          "NETSRC-3CDE157DE055#L57",
+          "NETSRC-3CDE157DE055#L58"
+        ]
+      },
+      "rule_detail": {
+        "rule_id": "network_distinct_destination_ports_30s",
+        "origin_ip": "127.0.0.1",
+        "responder_ip": "127.0.0.1",
+        "window_start_utc": "2026-11-27T12:12:12.847987Z",
+        "window_end_utc": "2026-11-27T12:12:42.847987Z",
+        "distinct_destination_port_count": 8,
+        "evidence_event_ids": [
+          "NETSRC-3CDE157DE055#L51",
+          "NETSRC-3CDE157DE055#L52",
+          "NETSRC-3CDE157DE055#L53",
+          "NETSRC-3CDE157DE055#L54",
+          "NETSRC-3CDE157DE055#L55",
+          "NETSRC-3CDE157DE055#L56",
+          "NETSRC-3CDE157DE055#L57",
+          "NETSRC-3CDE157DE055#L58"
+        ]
+      }
+    },
+    {
+      "observation_id": "ND02-D",
+      "window_start_utc": "2026-11-27T12:13:18Z",
+      "window_end_utc": "2026-11-27T12:14:04Z",
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L63",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:13:18.198255Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L63",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 41996,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28600,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CpiTRFgwe3Cdg1qDj"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L64",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:13:22.715409Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L64",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 37478,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28601,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CTH9Iy4Whdw7rMi5ph"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L65",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:13:27.224690Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L65",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 50960,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28602,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CI2Lci27HpVAO6fjNj"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L66",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:13:31.740916Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L66",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 33532,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28603,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CpGZGY3byClNS5BaC3"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L67",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:13:36.261221Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L67",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 52860,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28604,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CYqRN7wnh9yR2eAid"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L68",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:13:40.881841Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L68",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 38662,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28605,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "C1mD44uT3aD3TYNF6"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L69",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:13:45.395168Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L69",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 46692,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28606,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CvvoWYMgOArncYUnc"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L70",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:13:49.902766Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L70",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 34006,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28607,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "C2rRLjfQP6NhDzFwj"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L71",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:13:54.408556Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L71",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 56544,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28608,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "Ctbxw01L4gAW5UoH69"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L72",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:13:58.917339Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L72",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 37822,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28609,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "C6pULg1FmIMTXzDaP2"
+          }
+        }
+      ],
+      "connection_count": 10,
+      "distinct_destination_port_count": 10,
+      "conn_state_counts": {
+        "REJ": 10
+      },
+      "rule_result": {
+        "result_id": "ND02-D:network-rule",
+        "observation_id": "ND02-D",
+        "case_type": "network",
+        "window_start_utc": "2026-11-27T12:13:18Z",
+        "window_end_utc": "2026-11-27T12:14:04Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "rule_detail": null
+    },
+    {
+      "observation_id": "ND02-E",
+      "window_start_utc": "2026-11-27T12:14:38Z",
+      "window_end_utc": "2026-11-27T12:14:40Z",
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L73",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:14:39.231206Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L73",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 33614,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28711,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CWPBDc3jauGtVbxvjg"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L74",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:14:39.162136Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L74",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 56530,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28710,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CIAicr4FUJrg5kpSF"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L75",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:14:39.031251Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L75",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 46926,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28708,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CBNNJg0T1ZHIz9H2c"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L76",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:14:38.939342Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L76",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 58216,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28707,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CvBSpGxed0JIR9yx9"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L77",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:14:38.860308Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L77",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 37720,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28706,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CmMzBy3fN6Zx7vPUvd"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L78",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:14:38.779890Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L78",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 59680,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28705,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "C58qFU34CnapVIMs69"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L79",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:14:38.709778Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L79",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 41474,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28704,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CzLkCsh19F1JBH9Rh"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L80",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:14:38.639713Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L80",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 47384,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28703,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CLV5cg2KmcTN10ofs4"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L81",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:14:39.101213Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L81",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 39204,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28709,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CZpIRl301BuUoJYxcg"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L82",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:14:38.561476Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L82",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 38604,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28702,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CLp5yPheMscTMvgij"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L83",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:14:38.499217Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L83",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 53552,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28701,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "CChyeebY0GJeYmUde"
+          }
+        },
+        {
+          "schema_version": 1,
+          "event_id": "NETSRC-3CDE157DE055#L84",
+          "case_type": "network",
+          "source_id": "NETSRC-3CDE157DE055",
+          "event_time_utc": "2026-11-27T12:14:38.437062Z",
+          "ingest_time_utc": null,
+          "host": null,
+          "user": null,
+          "event_type": "tcp_connection",
+          "raw_ref": "NETSRC-3CDE157DE055#L84",
+          "network": {
+            "orig_ip": "127.0.0.1",
+            "orig_port": 41048,
+            "resp_ip": "127.0.0.1",
+            "resp_port": 28700,
+            "proto": "tcp",
+            "conn_state": "REJ",
+            "zeek_uid": "Cb39tSx6QoRpOnf68"
+          }
+        }
+      ],
+      "connection_count": 12,
+      "distinct_destination_port_count": 12,
+      "conn_state_counts": {
+        "REJ": 12
+      },
+      "rule_result": {
+        "result_id": "ND02-E:network-rule",
+        "observation_id": "ND02-E",
+        "case_type": "network",
+        "window_start_utc": "2026-11-27T12:14:38Z",
+        "window_end_utc": "2026-11-27T12:14:40Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "NETSRC-3CDE157DE055#L84",
+          "NETSRC-3CDE157DE055#L83",
+          "NETSRC-3CDE157DE055#L82",
+          "NETSRC-3CDE157DE055#L80",
+          "NETSRC-3CDE157DE055#L79",
+          "NETSRC-3CDE157DE055#L78",
+          "NETSRC-3CDE157DE055#L77",
+          "NETSRC-3CDE157DE055#L76"
+        ]
+      },
+      "rule_detail": {
+        "rule_id": "network_distinct_destination_ports_30s",
+        "origin_ip": "127.0.0.1",
+        "responder_ip": "127.0.0.1",
+        "window_start_utc": "2026-11-27T12:14:08.939342Z",
+        "window_end_utc": "2026-11-27T12:14:38.939342Z",
+        "distinct_destination_port_count": 8,
+        "evidence_event_ids": [
+          "NETSRC-3CDE157DE055#L84",
+          "NETSRC-3CDE157DE055#L83",
+          "NETSRC-3CDE157DE055#L82",
+          "NETSRC-3CDE157DE055#L80",
+          "NETSRC-3CDE157DE055#L79",
+          "NETSRC-3CDE157DE055#L78",
+          "NETSRC-3CDE157DE055#L77",
+          "NETSRC-3CDE157DE055#L76"
+        ]
+      }
+    }
+  ]
+}

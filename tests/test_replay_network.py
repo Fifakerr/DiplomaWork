@@ -40,6 +40,30 @@ class NetworkReplayTests(unittest.TestCase):
         self.assertNotIn("simulated_attack", json.dumps(result))
         self.assertNotIn("benign_unusual", json.dumps(result))
 
+    def test_nd02_varied_paces_keep_source_evidence_and_expected_boundary(self):
+        manifest = ROOT / "tests/fixtures/network_nd02_episodes_2026-11-27.json"
+        result = replay(manifest)
+        self.assertEqual("network-dev-20261127-nd02-run01", result["group_id"])
+        self.assertEqual(84, result["source_line_count"])
+        self.assertEqual([], result["skipped_raw_refs"])
+        self.assertEqual([], result["unassigned_event_ids"])
+        self.assertEqual(
+            [("ND02-A", 40, "no_match"),
+             ("ND02-B", 10, "no_match"),
+             ("ND02-C", 12, "matched"),
+             ("ND02-D", 10, "no_match"),
+             ("ND02-E", 12, "matched")],
+            [(row["observation_id"], row["connection_count"],
+              row["rule_result"]["status"])
+             for row in result["observations"]],
+        )
+        for row in result["observations"]:
+            event_ids = {event["event_id"] for event in row["events"]}
+            self.assertTrue(set(row["rule_result"]["evidence_event_ids"]) <= event_ids)
+            self.assertEqual(row["connection_count"], sum(row["conn_state_counts"].values()))
+        self.assertNotIn("simulated_attack", json.dumps(result))
+        self.assertNotIn("benign_unusual", json.dumps(result))
+
     def test_one_command_writes_label_free_output(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "network.json"

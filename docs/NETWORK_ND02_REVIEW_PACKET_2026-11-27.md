@@ -8,7 +8,8 @@ host was contacted. The PCAP and full Zeek source are retained separately.
 
 Zeek source SHA-256: `3cde157de05577ab9ac9180cc22fc3afaf28f57adc4405d134a9cd9a62b73d83`. PCAP SHA-256:
 `35d11d027340ea4ad8989ce3ec683d15d51fae34b913bc308bf66262cc36e992`. Each `L<number>` below is that numbered line
-in the 84-line JSONL source. Times are UTC. `SF` denotes a completed
+in the 84-line JSONL source. Rows below are sorted by UTC event time;
+line references point to the original Zeek source order. `SF` denotes a completed
 connection and `REJ` a rejected connection. The operator record gives the
 action and authorisation context; the connection rows only show network
 behaviour. Do not infer authorisation solely from port counts or pace.
@@ -139,18 +140,18 @@ Recorded action interval: `2026-11-27T12:14:38Z` through `2026-11-27T12:14:39Z`.
 
 ```text
 line  UTC time          origin port -> destination port  state
-L73   12:14:39.231      33614 -> 28711                  REJ
-L74   12:14:39.162      56530 -> 28710                  REJ
-L75   12:14:39.031      46926 -> 28708                  REJ
-L76   12:14:38.939      58216 -> 28707                  REJ
-L77   12:14:38.860      37720 -> 28706                  REJ
-L78   12:14:38.779      59680 -> 28705                  REJ
-L79   12:14:38.709      41474 -> 28704                  REJ
-L80   12:14:38.639      47384 -> 28703                  REJ
-L81   12:14:39.101      39204 -> 28709                  REJ
-L82   12:14:38.561      38604 -> 28702                  REJ
-L83   12:14:38.499      53552 -> 28701                  REJ
 L84   12:14:38.437      41048 -> 28700                  REJ
+L83   12:14:38.499      53552 -> 28701                  REJ
+L82   12:14:38.561      38604 -> 28702                  REJ
+L80   12:14:38.639      47384 -> 28703                  REJ
+L79   12:14:38.709      41474 -> 28704                  REJ
+L78   12:14:38.779      59680 -> 28705                  REJ
+L77   12:14:38.860      37720 -> 28706                  REJ
+L76   12:14:38.939      58216 -> 28707                  REJ
+L75   12:14:39.031      46926 -> 28708                  REJ
+L81   12:14:39.101      39204 -> 28709                  REJ
+L74   12:14:39.162      56530 -> 28710                  REJ
+L73   12:14:39.231      33614 -> 28711                  REJ
 ```
 
 ## Reviewer response
