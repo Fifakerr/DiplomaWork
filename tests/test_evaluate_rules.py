@@ -40,7 +40,7 @@ class EpisodeEvaluationTests(unittest.TestCase):
             [result["split"] for result in results],
         )
         self.assertEqual(
-            ["agreed"] * 13 + ["pending"] * 2,
+            ["agreed"] * 15,
             [result["review_status"] for result in results],
         )
         self.assertEqual([0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1], [result["finding_count"] for result in results])

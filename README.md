@@ -54,8 +54,8 @@ independently of the detector output. See `docs/SSH_RULE_LIMITS.md` for the
 scenario assumptions. This selected set does not estimate detection accuracy
 on operational data. Eleven current episodes are `development` examples; the
 two `run03` episodes and two paired 24 November episodes are separate
-`validation` capture groups. The first thirteen initial labels agree with
-second reviews reported by the user; review of the new pair is pending. The packets are
+`validation` capture groups. All fifteen initial labels agree with second
+reviews reported by the user. The packets are
 `docs/SSH_REVIEW_PACKET.md`, `docs/SSH_REVIEW_PACKET_RUN01.md`, and
 `docs/SSH_REVIEW_PACKET_RUN02_RUN03.md`, with the `run04` packet in
 `docs/SSH_REVIEW_PACKET_RUN04.md`, and

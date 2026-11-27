@@ -148,13 +148,23 @@
       "episode_id": "lab_ssh_paired_benign_one_2026-11-24",
       "group_id": "ssh-20261124-run01",
       "split": "validation",
-      "second_review": null
+      "second_review": {
+        "reviewer_id": "reviewer",
+        "reviewed_at_utc": "2026-11-27T10:14:21Z",
+        "label": "benign",
+        "basis": "The authorised lab user entered one incorrect password, followed by a successful login in a separate SSH connection to the same account. The journal matches the operator record."
+      }
     },
     {
       "episode_id": "lab_ssh_paired_attack_three_2026-11-24",
       "group_id": "ssh-20261124-run01",
       "split": "validation",
-      "second_review": null
+      "second_review": {
+        "reviewer_id": "reviewer",
+        "reviewed_at_utc": "2026-11-27T10:14:21Z",
+        "label": "simulated_attack",
+        "basis": "The operator performed three failed password attempts across three separate SSH connections, followed by a successful login to the same account. The journal matches the operator record describing a controlled credential-guessing simulation."
+      }
     }
   ]
 }

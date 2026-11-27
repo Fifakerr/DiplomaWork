@@ -11,7 +11,7 @@ assignments, and second-review records. Eleven current episodes are
 Kali episodes occupy `run01`, `run02`, and `run04`, and two hand-authored
 counterexamples share another group. The two `run03` Kali episodes and the
 two paired 24 November episodes form two separate `validation` capture groups.
-The latter group's second review is pending and its initial pre-commit test
+The latter group's second review is recorded, but its initial pre-commit test
 execution is disclosed in `docs/SSH_NETWORK_LAB_2026-11-24.md`; it is not
 used for quantitative validation. The other normalised synthetic fixtures are unit
 tests, not entries in this episode register. No held-out test observation exists.
@@ -65,6 +65,16 @@ access were not independently verified by this project. Both responses are
 transcribed verbatim in the register and agree with the initial labels. This
 group repeats a controlled scenario on the same VM and adds no operational
 accuracy estimate.
+
+The paired SSH and PCAP group `ssh-20261124-run01` was pre-registered as
+`validation` in `c03b49d`. The user forwarded two reviewer labels and written
+bases, confirmed that the colleague saw only the N01 packet without the
+assistant's example labels or rule results, and reported `reviewer` and
+`2026-11-27T10:14:21Z` for both cases. The colleague's identity and packet
+access were not independently verified. Both labels agree with the initial
+scenario labels. The pre-commit detector execution and other limits are
+documented in `docs/SSH_NETWORK_LAB_2026-11-24.md`; this group is not used
+for a quantitative validation claim.
 
 The packet uses neutral case codes so the reviewer does not see episode IDs
 containing scenario words. Transcribe returned labels using this mapping:

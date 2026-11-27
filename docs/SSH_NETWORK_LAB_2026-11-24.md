@@ -47,9 +47,18 @@ The SSH journal, not the encrypted packet payload, supplies the password
 outcome. The operator record, not either telemetry source, supplies the
 scenario's authorisation or simulation intent. This demonstrates a
 cross-source join on one loopback VM; it does not establish external network
-generalisation, an ML result, or operational detection accuracy. Independent
-second review is pending; the reviewer packet is
+generalisation, an ML result, or operational detection accuracy. The
+second-review packet is
 `docs/SSH_REVIEW_PACKET_NETWORK_RUN01.md`.
+
+On 27 November 2026, the user forwarded the colleague's two labels and
+written bases, and confirmed that the colleague had seen only the N01 packet,
+without the assistant's example labels or rule results. The user reported
+`reviewer` and `2026-11-27T10:14:21Z` for both cases. The colleague's identity
+and packet access were not independently verified by the project. Both
+responses are transcribed verbatim in the evaluation register and agree with
+the initial scenario labels. This confirms the stated scenario interpretation,
+not operational ground truth or detector accuracy.
 
 ## Protocol deviation
 
@@ -61,8 +70,8 @@ failed on a hard-coded list length. It did not print the new findings, but
 the detector had technically executed before the registration commit. The
 result was subsequently viewed after commit; the unchanged rule produced
 zero findings for N01-A and one for N01-B. This group retains its
-predeclared `validation` split, but its ordering deviation and pending
-second review bar it from any quantitative validation claim. No rule or
+predeclared `validation` split, but its ordering deviation and small,
+repeated lab sample bar it from any quantitative validation claim. No rule or
 threshold was changed using these observations.
 
 After copying and verifying the source data, the temporary guest public-key
