@@ -1,0 +1,45 @@
+{
+  "auth_source": "tests/fixtures/lab_ssh_paired_benign_one_2026-11-24.log",
+  "zeek_source": "tests/fixtures/zeek_ssh_conn_2026-11-24.jsonl",
+  "zeek_sha256": "6522bc92424fc2ebca1b0c49ad31bb3aa94dbb1e29fb4d609d7b15e83a36610f",
+  "matching_tolerance_seconds": {
+    "before_connection": 1,
+    "after_connection": 2
+  },
+  "parsed_auth_events": 2,
+  "skipped_auth_lines": 4,
+  "observed_ssh_connections": 6,
+  "skipped_zeek_lines": 0,
+  "matches": [
+    {
+      "auth_ref": "tests/fixtures/lab_ssh_paired_benign_one_2026-11-24.log#L2",
+      "auth_time_utc": "2026-11-24T10:29:27Z",
+      "auth_event_type": "password_failure",
+      "source_ip": "127.0.0.1",
+      "source_port": 55810,
+      "status": "matched",
+      "zeek_ref": "tests/fixtures/zeek_ssh_conn_2026-11-24.jsonl#L1",
+      "zeek_uid": "CiHIfg1tCxA2yehoX2",
+      "connection_start_utc": "2026-11-24T10:29:25.444325Z",
+      "connection_end_utc": "2026-11-24T10:29:27.992442Z",
+      "service": "ssh",
+      "conn_state": "SF",
+      "missed_bytes": 0
+    },
+    {
+      "auth_ref": "tests/fixtures/lab_ssh_paired_benign_one_2026-11-24.log#L4",
+      "auth_time_utc": "2026-11-24T10:29:28Z",
+      "auth_event_type": "login_success",
+      "source_ip": "127.0.0.1",
+      "source_port": 55816,
+      "status": "matched",
+      "zeek_ref": "tests/fixtures/zeek_ssh_conn_2026-11-24.jsonl#L2",
+      "zeek_uid": "CVpK2s1YRCSst4NoVi",
+      "connection_start_utc": "2026-11-24T10:29:28.015949Z",
+      "connection_end_utc": "2026-11-24T10:29:28.738325Z",
+      "service": "ssh",
+      "conn_state": "SF",
+      "missed_bytes": 0
+    }
+  ]
+}

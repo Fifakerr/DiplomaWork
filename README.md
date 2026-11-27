@@ -76,3 +76,9 @@ The paired SSH journal and loopback PCAP integration check is documented in
 are in `tests/fixtures/ssh_network_join_*_2026-11-24.json`; raw PCAP remains
 outside Git. The prior cross-date capture is retained only as a diagnostic
 record in `docs/SSH_NETWORK_CAPTURE_ABORTED_2026-11-23.md`.
+
+The prior-stage audit, including the Wazuh hardware/OS gap and its offline
+fallback, is `docs/PREPROTOTYPE_AUDIT_2026-11-27.md`. The data contracts are
+in `docs/TELEMETRY_CONTRACTS.md`. A real Zeek `conn.log` sample from the same
+PCAP and its six journal links are documented in
+`docs/ZEEK_SSH_SAMPLE_2026-11-27.md`.
