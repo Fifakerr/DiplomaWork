@@ -1,0 +1,1828 @@
+{
+  "schema_version": 1,
+  "case_type": "authentication",
+  "rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+  "model_id": "ssh-logreg-v0-c3b754d454d7",
+  "fusion_policy_version": "ssh-or-v1",
+  "observations": [
+    {
+      "observation_id": "OBS-DBA0A8E1AF81",
+      "case_type": "authentication",
+      "source_id": "SRC-DBA0A8E1AF81",
+      "source_sha256": "dba0a8e1af8168b53de391f1693763343926daeb38bcd5b714845767db16e0fc",
+      "capture_start_utc": "2026-11-17T18:27:07Z",
+      "capture_end_utc": "2026-11-17T18:27:57Z",
+      "observed_history_start_utc": "2026-11-17T18:27:07Z",
+      "host": "lab-host-01",
+      "user": "labuser",
+      "source_line_count": 5,
+      "skipped_raw_refs": [
+        "SRC-DBA0A8E1AF81#L1",
+        "SRC-DBA0A8E1AF81#L3",
+        "SRC-DBA0A8E1AF81#L5"
+      ],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-DBA0A8E1AF81#L2",
+          "case_type": "authentication",
+          "source_id": "SRC-DBA0A8E1AF81",
+          "event_time_utc": "2026-11-17T18:27:26Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-DBA0A8E1AF81#L2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-DBA0A8E1AF81#L4",
+          "case_type": "authentication",
+          "source_id": "SRC-DBA0A8E1AF81",
+          "event_time_utc": "2026-11-17T18:27:39Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "login_success",
+          "raw_ref": "SRC-DBA0A8E1AF81#L4"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 1,
+        "failure_span_seconds": 0.0,
+        "last_failure_gap_seconds": 13.0,
+        "distinct_connection_count_5m": 2
+      },
+      "feature_evidence_ids": [
+        "SRC-DBA0A8E1AF81#L2",
+        "SRC-DBA0A8E1AF81#L4"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-DBA0A8E1AF81",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-17T18:22:39Z",
+        "window_end_utc": "2026-11-17T18:27:39Z",
+        "result_id": "OBS-DBA0A8E1AF81:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml_result": {
+        "observation_id": "OBS-DBA0A8E1AF81",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-17T18:22:39Z",
+        "window_end_utc": "2026-11-17T18:27:39Z",
+        "result_id": "OBS-DBA0A8E1AF81:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.1550998474519284,
+        "evidence_event_ids": [
+          "SRC-DBA0A8E1AF81#L2",
+          "SRC-DBA0A8E1AF81#L4"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-DBA0A8E1AF81:ssh-or-v1",
+        "observation_id": "OBS-DBA0A8E1AF81",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-DBA0A8E1AF81:rule",
+        "ml_result_id": "OBS-DBA0A8E1AF81:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "observation_id": "OBS-DACAEB6B8D5B",
+      "case_type": "authentication",
+      "source_id": "SRC-DACAEB6B8D5B",
+      "source_sha256": "dacaeb6b8d5bd1e6f0d3d675456831b88bb1c4810ea094529433c5743afbf597",
+      "capture_start_utc": "2026-11-17T18:37:37Z",
+      "capture_end_utc": "2026-11-17T18:38:28Z",
+      "observed_history_start_utc": "2026-11-17T18:37:37Z",
+      "host": "lab-host-01",
+      "user": "labuser",
+      "source_line_count": 8,
+      "skipped_raw_refs": [
+        "SRC-DACAEB6B8D5B#L1",
+        "SRC-DACAEB6B8D5B#L3",
+        "SRC-DACAEB6B8D5B#L4",
+        "SRC-DACAEB6B8D5B#L6",
+        "SRC-DACAEB6B8D5B#L8"
+      ],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-DACAEB6B8D5B#L2",
+          "case_type": "authentication",
+          "source_id": "SRC-DACAEB6B8D5B",
+          "event_time_utc": "2026-11-17T18:37:56Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-DACAEB6B8D5B#L2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-DACAEB6B8D5B#L5",
+          "case_type": "authentication",
+          "source_id": "SRC-DACAEB6B8D5B",
+          "event_time_utc": "2026-11-17T18:38:02Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-DACAEB6B8D5B#L5"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-DACAEB6B8D5B#L7",
+          "case_type": "authentication",
+          "source_id": "SRC-DACAEB6B8D5B",
+          "event_time_utc": "2026-11-17T18:38:11Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "login_success",
+          "raw_ref": "SRC-DACAEB6B8D5B#L7"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 2,
+        "failure_span_seconds": 6.0,
+        "last_failure_gap_seconds": 9.0,
+        "distinct_connection_count_5m": 3
+      },
+      "feature_evidence_ids": [
+        "SRC-DACAEB6B8D5B#L2",
+        "SRC-DACAEB6B8D5B#L5",
+        "SRC-DACAEB6B8D5B#L7"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-DACAEB6B8D5B",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-17T18:33:11Z",
+        "window_end_utc": "2026-11-17T18:38:11Z",
+        "result_id": "OBS-DACAEB6B8D5B:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml_result": {
+        "observation_id": "OBS-DACAEB6B8D5B",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-17T18:33:11Z",
+        "window_end_utc": "2026-11-17T18:38:11Z",
+        "result_id": "OBS-DACAEB6B8D5B:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.41024599831016284,
+        "evidence_event_ids": [
+          "SRC-DACAEB6B8D5B#L2",
+          "SRC-DACAEB6B8D5B#L5",
+          "SRC-DACAEB6B8D5B#L7"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-DACAEB6B8D5B:ssh-or-v1",
+        "observation_id": "OBS-DACAEB6B8D5B",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-DACAEB6B8D5B:rule",
+        "ml_result_id": "OBS-DACAEB6B8D5B:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "observation_id": "OBS-960708A43E62",
+      "case_type": "authentication",
+      "source_id": "SRC-960708A43E62",
+      "source_sha256": "960708a43e62f5245ecfb7a6bdaa7c48946f46b6ba0702c854958470e5b5321a",
+      "capture_start_utc": "2026-11-17T18:07:08Z",
+      "capture_end_utc": "2026-11-17T18:07:39Z",
+      "observed_history_start_utc": "2026-11-17T18:07:08Z",
+      "host": "lab-host-01",
+      "user": "labuser",
+      "source_line_count": 10,
+      "skipped_raw_refs": [
+        "SRC-960708A43E62#L1",
+        "SRC-960708A43E62#L3",
+        "SRC-960708A43E62#L5",
+        "SRC-960708A43E62#L7",
+        "SRC-960708A43E62#L8",
+        "SRC-960708A43E62#L10"
+      ],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-960708A43E62#L2",
+          "case_type": "authentication",
+          "source_id": "SRC-960708A43E62",
+          "event_time_utc": "2026-11-17T18:07:10Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-960708A43E62#L2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-960708A43E62#L4",
+          "case_type": "authentication",
+          "source_id": "SRC-960708A43E62",
+          "event_time_utc": "2026-11-17T18:07:14Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-960708A43E62#L4"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-960708A43E62#L6",
+          "case_type": "authentication",
+          "source_id": "SRC-960708A43E62",
+          "event_time_utc": "2026-11-17T18:07:20Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-960708A43E62#L6"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-960708A43E62#L9",
+          "case_type": "authentication",
+          "source_id": "SRC-960708A43E62",
+          "event_time_utc": "2026-11-17T18:07:39Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "login_success",
+          "raw_ref": "SRC-960708A43E62#L9"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 3,
+        "failure_span_seconds": 10.0,
+        "last_failure_gap_seconds": 19.0,
+        "distinct_connection_count_5m": 2
+      },
+      "feature_evidence_ids": [
+        "SRC-960708A43E62#L2",
+        "SRC-960708A43E62#L4",
+        "SRC-960708A43E62#L6",
+        "SRC-960708A43E62#L9"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-960708A43E62",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-17T18:02:39Z",
+        "window_end_utc": "2026-11-17T18:07:39Z",
+        "result_id": "OBS-960708A43E62:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-960708A43E62#L2",
+          "SRC-960708A43E62#L4",
+          "SRC-960708A43E62#L6",
+          "SRC-960708A43E62#L9"
+        ]
+      },
+      "ml_result": {
+        "observation_id": "OBS-960708A43E62",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-17T18:02:39Z",
+        "window_end_utc": "2026-11-17T18:07:39Z",
+        "result_id": "OBS-960708A43E62:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.6129229667381424,
+        "evidence_event_ids": [
+          "SRC-960708A43E62#L2",
+          "SRC-960708A43E62#L4",
+          "SRC-960708A43E62#L6",
+          "SRC-960708A43E62#L9"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-960708A43E62:ssh-or-v1",
+        "observation_id": "OBS-960708A43E62",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-960708A43E62:rule",
+        "ml_result_id": "OBS-960708A43E62:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-960708A43E62#L2",
+          "SRC-960708A43E62#L4",
+          "SRC-960708A43E62#L6",
+          "SRC-960708A43E62#L9"
+        ]
+      }
+    },
+    {
+      "observation_id": "OBS-F00EF80E7343",
+      "case_type": "authentication",
+      "source_id": "SRC-F00EF80E7343",
+      "source_sha256": "f00ef80e73430ba958816acbcfa2fe7314ca1bfb072f5250aaeac044ef0fe687",
+      "capture_start_utc": "2026-11-18T12:00:00Z",
+      "capture_end_utc": "2026-11-18T12:03:00Z",
+      "observed_history_start_utc": "2026-11-18T12:00:00Z",
+      "host": "linux-01",
+      "user": "alice",
+      "source_line_count": 4,
+      "skipped_raw_refs": [],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-F00EF80E7343#L1",
+          "case_type": "authentication",
+          "source_id": "SRC-F00EF80E7343",
+          "event_time_utc": "2026-11-18T12:00:00Z",
+          "ingest_time_utc": null,
+          "host": "linux-01",
+          "user": "alice",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-F00EF80E7343#L1"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-F00EF80E7343#L2",
+          "case_type": "authentication",
+          "source_id": "SRC-F00EF80E7343",
+          "event_time_utc": "2026-11-18T12:01:00Z",
+          "ingest_time_utc": null,
+          "host": "linux-01",
+          "user": "alice",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-F00EF80E7343#L2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-F00EF80E7343#L3",
+          "case_type": "authentication",
+          "source_id": "SRC-F00EF80E7343",
+          "event_time_utc": "2026-11-18T12:02:00Z",
+          "ingest_time_utc": null,
+          "host": "linux-01",
+          "user": "alice",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-F00EF80E7343#L3"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-F00EF80E7343#L4",
+          "case_type": "authentication",
+          "source_id": "SRC-F00EF80E7343",
+          "event_time_utc": "2026-11-18T12:03:00Z",
+          "ingest_time_utc": null,
+          "host": "linux-01",
+          "user": "alice",
+          "event_type": "login_success",
+          "raw_ref": "SRC-F00EF80E7343#L4"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 3,
+        "failure_span_seconds": 120.0,
+        "last_failure_gap_seconds": 60.0,
+        "distinct_connection_count_5m": 4
+      },
+      "feature_evidence_ids": [
+        "SRC-F00EF80E7343#L1",
+        "SRC-F00EF80E7343#L2",
+        "SRC-F00EF80E7343#L3",
+        "SRC-F00EF80E7343#L4"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-F00EF80E7343",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-18T11:58:00Z",
+        "window_end_utc": "2026-11-18T12:03:00Z",
+        "result_id": "OBS-F00EF80E7343:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-F00EF80E7343#L1",
+          "SRC-F00EF80E7343#L2",
+          "SRC-F00EF80E7343#L3",
+          "SRC-F00EF80E7343#L4"
+        ]
+      },
+      "ml_result": {
+        "observation_id": "OBS-F00EF80E7343",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-18T11:58:00Z",
+        "window_end_utc": "2026-11-18T12:03:00Z",
+        "result_id": "OBS-F00EF80E7343:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.5277259136192469,
+        "evidence_event_ids": [
+          "SRC-F00EF80E7343#L1",
+          "SRC-F00EF80E7343#L2",
+          "SRC-F00EF80E7343#L3",
+          "SRC-F00EF80E7343#L4"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-F00EF80E7343:ssh-or-v1",
+        "observation_id": "OBS-F00EF80E7343",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-F00EF80E7343:rule",
+        "ml_result_id": "OBS-F00EF80E7343:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-F00EF80E7343#L1",
+          "SRC-F00EF80E7343#L2",
+          "SRC-F00EF80E7343#L3",
+          "SRC-F00EF80E7343#L4"
+        ]
+      }
+    },
+    {
+      "observation_id": "OBS-8C6FA70503F0",
+      "case_type": "authentication",
+      "source_id": "SRC-8C6FA70503F0",
+      "source_sha256": "8c6fa70503f0b8dbbc944306ac2f35df40129adb228db8475bb50cb47c7b1be6",
+      "capture_start_utc": "2026-11-18T13:00:00Z",
+      "capture_end_utc": "2026-11-18T13:02:00Z",
+      "observed_history_start_utc": "2026-11-18T13:00:00Z",
+      "host": "linux-01",
+      "user": "alice",
+      "source_line_count": 3,
+      "skipped_raw_refs": [],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-8C6FA70503F0#L1",
+          "case_type": "authentication",
+          "source_id": "SRC-8C6FA70503F0",
+          "event_time_utc": "2026-11-18T13:00:00Z",
+          "ingest_time_utc": null,
+          "host": "linux-01",
+          "user": "alice",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-8C6FA70503F0#L1"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-8C6FA70503F0#L2",
+          "case_type": "authentication",
+          "source_id": "SRC-8C6FA70503F0",
+          "event_time_utc": "2026-11-18T13:01:00Z",
+          "ingest_time_utc": null,
+          "host": "linux-01",
+          "user": "alice",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-8C6FA70503F0#L2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-8C6FA70503F0#L3",
+          "case_type": "authentication",
+          "source_id": "SRC-8C6FA70503F0",
+          "event_time_utc": "2026-11-18T13:02:00Z",
+          "ingest_time_utc": null,
+          "host": "linux-01",
+          "user": "alice",
+          "event_type": "login_success",
+          "raw_ref": "SRC-8C6FA70503F0#L3"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 2,
+        "failure_span_seconds": 60.0,
+        "last_failure_gap_seconds": 60.0,
+        "distinct_connection_count_5m": 3
+      },
+      "feature_evidence_ids": [
+        "SRC-8C6FA70503F0#L1",
+        "SRC-8C6FA70503F0#L2",
+        "SRC-8C6FA70503F0#L3"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-8C6FA70503F0",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-18T12:57:00Z",
+        "window_end_utc": "2026-11-18T13:02:00Z",
+        "result_id": "OBS-8C6FA70503F0:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml_result": {
+        "observation_id": "OBS-8C6FA70503F0",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-18T12:57:00Z",
+        "window_end_utc": "2026-11-18T13:02:00Z",
+        "result_id": "OBS-8C6FA70503F0:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.4909465192974632,
+        "evidence_event_ids": [
+          "SRC-8C6FA70503F0#L1",
+          "SRC-8C6FA70503F0#L2",
+          "SRC-8C6FA70503F0#L3"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-8C6FA70503F0:ssh-or-v1",
+        "observation_id": "OBS-8C6FA70503F0",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-8C6FA70503F0:rule",
+        "ml_result_id": "OBS-8C6FA70503F0:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "observation_id": "OBS-CA7A7E900D8A",
+      "case_type": "authentication",
+      "source_id": "SRC-CA7A7E900D8A",
+      "source_sha256": "ca7a7e900d8aa6feaeba754b7550602a6dbf84f5751f4dd4d837db6efafefde3",
+      "capture_start_utc": "2026-11-22T12:24:45Z",
+      "capture_end_utc": "2026-11-22T12:26:03Z",
+      "observed_history_start_utc": "2026-11-22T12:24:45Z",
+      "host": "lab-host-01",
+      "user": "labuser",
+      "source_line_count": 13,
+      "skipped_raw_refs": [
+        "SRC-CA7A7E900D8A#L1",
+        "SRC-CA7A7E900D8A#L2",
+        "SRC-CA7A7E900D8A#L3",
+        "SRC-CA7A7E900D8A#L4",
+        "SRC-CA7A7E900D8A#L7",
+        "SRC-CA7A7E900D8A#L9",
+        "SRC-CA7A7E900D8A#L10",
+        "SRC-CA7A7E900D8A#L12",
+        "SRC-CA7A7E900D8A#L13"
+      ],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-CA7A7E900D8A#L5",
+          "case_type": "authentication",
+          "source_id": "SRC-CA7A7E900D8A",
+          "event_time_utc": "2026-11-22T12:25:07Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-CA7A7E900D8A#L5"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-CA7A7E900D8A#L6",
+          "case_type": "authentication",
+          "source_id": "SRC-CA7A7E900D8A",
+          "event_time_utc": "2026-11-22T12:25:22Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-CA7A7E900D8A#L6"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-CA7A7E900D8A#L8",
+          "case_type": "authentication",
+          "source_id": "SRC-CA7A7E900D8A",
+          "event_time_utc": "2026-11-22T12:25:34Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-CA7A7E900D8A#L8"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-CA7A7E900D8A#L11",
+          "case_type": "authentication",
+          "source_id": "SRC-CA7A7E900D8A",
+          "event_time_utc": "2026-11-22T12:25:57Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "login_success",
+          "raw_ref": "SRC-CA7A7E900D8A#L11"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 3,
+        "failure_span_seconds": 27.0,
+        "last_failure_gap_seconds": 23.0,
+        "distinct_connection_count_5m": 2
+      },
+      "feature_evidence_ids": [
+        "SRC-CA7A7E900D8A#L5",
+        "SRC-CA7A7E900D8A#L6",
+        "SRC-CA7A7E900D8A#L8",
+        "SRC-CA7A7E900D8A#L11"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-CA7A7E900D8A",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T12:20:57Z",
+        "window_end_utc": "2026-11-22T12:25:57Z",
+        "result_id": "OBS-CA7A7E900D8A:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-CA7A7E900D8A#L5",
+          "SRC-CA7A7E900D8A#L6",
+          "SRC-CA7A7E900D8A#L8",
+          "SRC-CA7A7E900D8A#L11"
+        ]
+      },
+      "ml_result": {
+        "observation_id": "OBS-CA7A7E900D8A",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T12:20:57Z",
+        "window_end_utc": "2026-11-22T12:25:57Z",
+        "result_id": "OBS-CA7A7E900D8A:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.5435700520808141,
+        "evidence_event_ids": [
+          "SRC-CA7A7E900D8A#L5",
+          "SRC-CA7A7E900D8A#L6",
+          "SRC-CA7A7E900D8A#L8",
+          "SRC-CA7A7E900D8A#L11"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-CA7A7E900D8A:ssh-or-v1",
+        "observation_id": "OBS-CA7A7E900D8A",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-CA7A7E900D8A:rule",
+        "ml_result_id": "OBS-CA7A7E900D8A:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-CA7A7E900D8A#L5",
+          "SRC-CA7A7E900D8A#L6",
+          "SRC-CA7A7E900D8A#L8",
+          "SRC-CA7A7E900D8A#L11"
+        ]
+      }
+    },
+    {
+      "observation_id": "OBS-3787B0FC2A67",
+      "case_type": "authentication",
+      "source_id": "SRC-3787B0FC2A67",
+      "source_sha256": "3787b0fc2a67476239a27ad9179ab3f25a68c0132dc4542207fe03e5a15266f0",
+      "capture_start_utc": "2026-11-22T12:31:12Z",
+      "capture_end_utc": "2026-11-22T12:32:18Z",
+      "observed_history_start_utc": "2026-11-22T12:31:12Z",
+      "host": "lab-host-01",
+      "user": "labuser",
+      "source_line_count": 12,
+      "skipped_raw_refs": [
+        "SRC-3787B0FC2A67#L1",
+        "SRC-3787B0FC2A67#L2",
+        "SRC-3787B0FC2A67#L3",
+        "SRC-3787B0FC2A67#L4",
+        "SRC-3787B0FC2A67#L5",
+        "SRC-3787B0FC2A67#L8",
+        "SRC-3787B0FC2A67#L9",
+        "SRC-3787B0FC2A67#L11",
+        "SRC-3787B0FC2A67#L12"
+      ],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-3787B0FC2A67#L6",
+          "case_type": "authentication",
+          "source_id": "SRC-3787B0FC2A67",
+          "event_time_utc": "2026-11-22T12:31:36Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-3787B0FC2A67#L6"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-3787B0FC2A67#L7",
+          "case_type": "authentication",
+          "source_id": "SRC-3787B0FC2A67",
+          "event_time_utc": "2026-11-22T12:31:49Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-3787B0FC2A67#L7"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-3787B0FC2A67#L10",
+          "case_type": "authentication",
+          "source_id": "SRC-3787B0FC2A67",
+          "event_time_utc": "2026-11-22T12:32:10Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "login_success",
+          "raw_ref": "SRC-3787B0FC2A67#L10"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 2,
+        "failure_span_seconds": 13.0,
+        "last_failure_gap_seconds": 21.0,
+        "distinct_connection_count_5m": 2
+      },
+      "feature_evidence_ids": [
+        "SRC-3787B0FC2A67#L6",
+        "SRC-3787B0FC2A67#L7",
+        "SRC-3787B0FC2A67#L10"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-3787B0FC2A67",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T12:27:10Z",
+        "window_end_utc": "2026-11-22T12:32:10Z",
+        "result_id": "OBS-3787B0FC2A67:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml_result": {
+        "observation_id": "OBS-3787B0FC2A67",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T12:27:10Z",
+        "window_end_utc": "2026-11-22T12:32:10Z",
+        "result_id": "OBS-3787B0FC2A67:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.342638392476749,
+        "evidence_event_ids": [
+          "SRC-3787B0FC2A67#L6",
+          "SRC-3787B0FC2A67#L7",
+          "SRC-3787B0FC2A67#L10"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-3787B0FC2A67:ssh-or-v1",
+        "observation_id": "OBS-3787B0FC2A67",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-3787B0FC2A67:rule",
+        "ml_result_id": "OBS-3787B0FC2A67:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "observation_id": "OBS-949574BB8709",
+      "case_type": "authentication",
+      "source_id": "SRC-949574BB8709",
+      "source_sha256": "949574bb87099bb7546e103b72c149cda94c359a29b95e0dfa4dfe3ea4d64eab",
+      "capture_start_utc": "2026-11-22T12:56:43Z",
+      "capture_end_utc": "2026-11-22T12:56:52Z",
+      "observed_history_start_utc": "2026-11-22T12:56:43Z",
+      "host": "lab-host-01",
+      "user": "labuser",
+      "source_line_count": 7,
+      "skipped_raw_refs": [
+        "SRC-949574BB8709#L1",
+        "SRC-949574BB8709#L2",
+        "SRC-949574BB8709#L4",
+        "SRC-949574BB8709#L6",
+        "SRC-949574BB8709#L7"
+      ],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-949574BB8709#L3",
+          "case_type": "authentication",
+          "source_id": "SRC-949574BB8709",
+          "event_time_utc": "2026-11-22T12:56:46Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-949574BB8709#L3"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-949574BB8709#L5",
+          "case_type": "authentication",
+          "source_id": "SRC-949574BB8709",
+          "event_time_utc": "2026-11-22T12:56:50Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "login_success",
+          "raw_ref": "SRC-949574BB8709#L5"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 1,
+        "failure_span_seconds": 0.0,
+        "last_failure_gap_seconds": 4.0,
+        "distinct_connection_count_5m": 2
+      },
+      "feature_evidence_ids": [
+        "SRC-949574BB8709#L3",
+        "SRC-949574BB8709#L5"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-949574BB8709",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T12:51:50Z",
+        "window_end_utc": "2026-11-22T12:56:50Z",
+        "result_id": "OBS-949574BB8709:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml_result": {
+        "observation_id": "OBS-949574BB8709",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T12:51:50Z",
+        "window_end_utc": "2026-11-22T12:56:50Z",
+        "result_id": "OBS-949574BB8709:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.12082687630979709,
+        "evidence_event_ids": [
+          "SRC-949574BB8709#L3",
+          "SRC-949574BB8709#L5"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-949574BB8709:ssh-or-v1",
+        "observation_id": "OBS-949574BB8709",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-949574BB8709:rule",
+        "ml_result_id": "OBS-949574BB8709:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "observation_id": "OBS-E9515B6292FD",
+      "case_type": "authentication",
+      "source_id": "SRC-E9515B6292FD",
+      "source_sha256": "e9515b6292fd84f8aeb1436c7e7b775ee4fc991731e87b73a9e9831092de5b46",
+      "capture_start_utc": "2026-11-22T13:02:02Z",
+      "capture_end_utc": "2026-11-22T13:02:19Z",
+      "observed_history_start_utc": "2026-11-22T13:02:02Z",
+      "host": "lab-host-01",
+      "user": "labuser",
+      "source_line_count": 12,
+      "skipped_raw_refs": [
+        "SRC-E9515B6292FD#L1",
+        "SRC-E9515B6292FD#L3",
+        "SRC-E9515B6292FD#L4",
+        "SRC-E9515B6292FD#L6",
+        "SRC-E9515B6292FD#L7",
+        "SRC-E9515B6292FD#L9",
+        "SRC-E9515B6292FD#L11",
+        "SRC-E9515B6292FD#L12"
+      ],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-E9515B6292FD#L2",
+          "case_type": "authentication",
+          "source_id": "SRC-E9515B6292FD",
+          "event_time_utc": "2026-11-22T13:02:07Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-E9515B6292FD#L2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-E9515B6292FD#L5",
+          "case_type": "authentication",
+          "source_id": "SRC-E9515B6292FD",
+          "event_time_utc": "2026-11-22T13:02:11Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-E9515B6292FD#L5"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-E9515B6292FD#L8",
+          "case_type": "authentication",
+          "source_id": "SRC-E9515B6292FD",
+          "event_time_utc": "2026-11-22T13:02:16Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-E9515B6292FD#L8"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-E9515B6292FD#L10",
+          "case_type": "authentication",
+          "source_id": "SRC-E9515B6292FD",
+          "event_time_utc": "2026-11-22T13:02:17Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "login_success",
+          "raw_ref": "SRC-E9515B6292FD#L10"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 3,
+        "failure_span_seconds": 9.0,
+        "last_failure_gap_seconds": 1.0,
+        "distinct_connection_count_5m": 4
+      },
+      "feature_evidence_ids": [
+        "SRC-E9515B6292FD#L2",
+        "SRC-E9515B6292FD#L5",
+        "SRC-E9515B6292FD#L8",
+        "SRC-E9515B6292FD#L10"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-E9515B6292FD",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T12:57:17Z",
+        "window_end_utc": "2026-11-22T13:02:17Z",
+        "result_id": "OBS-E9515B6292FD:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-E9515B6292FD#L2",
+          "SRC-E9515B6292FD#L5",
+          "SRC-E9515B6292FD#L8",
+          "SRC-E9515B6292FD#L10"
+        ]
+      },
+      "ml_result": {
+        "observation_id": "OBS-E9515B6292FD",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T12:57:17Z",
+        "window_end_utc": "2026-11-22T13:02:17Z",
+        "result_id": "OBS-E9515B6292FD:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.7137314146562275,
+        "evidence_event_ids": [
+          "SRC-E9515B6292FD#L2",
+          "SRC-E9515B6292FD#L5",
+          "SRC-E9515B6292FD#L8",
+          "SRC-E9515B6292FD#L10"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-E9515B6292FD:ssh-or-v1",
+        "observation_id": "OBS-E9515B6292FD",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-E9515B6292FD:rule",
+        "ml_result_id": "OBS-E9515B6292FD:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-E9515B6292FD#L2",
+          "SRC-E9515B6292FD#L5",
+          "SRC-E9515B6292FD#L8",
+          "SRC-E9515B6292FD#L10"
+        ]
+      }
+    },
+    {
+      "observation_id": "OBS-247DDA3736F4",
+      "case_type": "authentication",
+      "source_id": "SRC-247DDA3736F4",
+      "source_sha256": "247dda3736f4cdb1d36e9e0b91df355beaef233cca9e05d617dc08d31e030f71",
+      "capture_start_utc": "2026-11-22T13:07:30Z",
+      "capture_end_utc": "2026-11-22T13:07:49Z",
+      "observed_history_start_utc": "2026-11-22T13:07:30Z",
+      "host": "lab-host-01",
+      "user": "labuser",
+      "source_line_count": 13,
+      "skipped_raw_refs": [
+        "SRC-247DDA3736F4#L1",
+        "SRC-247DDA3736F4#L2",
+        "SRC-247DDA3736F4#L4",
+        "SRC-247DDA3736F4#L5",
+        "SRC-247DDA3736F4#L7",
+        "SRC-247DDA3736F4#L8",
+        "SRC-247DDA3736F4#L10",
+        "SRC-247DDA3736F4#L12",
+        "SRC-247DDA3736F4#L13"
+      ],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-247DDA3736F4#L3",
+          "case_type": "authentication",
+          "source_id": "SRC-247DDA3736F4",
+          "event_time_utc": "2026-11-22T13:07:33Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-247DDA3736F4#L3"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-247DDA3736F4#L6",
+          "case_type": "authentication",
+          "source_id": "SRC-247DDA3736F4",
+          "event_time_utc": "2026-11-22T13:07:37Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-247DDA3736F4#L6"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-247DDA3736F4#L9",
+          "case_type": "authentication",
+          "source_id": "SRC-247DDA3736F4",
+          "event_time_utc": "2026-11-22T13:07:42Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-247DDA3736F4#L9"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-247DDA3736F4#L11",
+          "case_type": "authentication",
+          "source_id": "SRC-247DDA3736F4",
+          "event_time_utc": "2026-11-22T13:07:46Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "login_success",
+          "raw_ref": "SRC-247DDA3736F4#L11"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 3,
+        "failure_span_seconds": 9.0,
+        "last_failure_gap_seconds": 4.0,
+        "distinct_connection_count_5m": 4
+      },
+      "feature_evidence_ids": [
+        "SRC-247DDA3736F4#L3",
+        "SRC-247DDA3736F4#L6",
+        "SRC-247DDA3736F4#L9",
+        "SRC-247DDA3736F4#L11"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-247DDA3736F4",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T13:02:46Z",
+        "window_end_utc": "2026-11-22T13:07:46Z",
+        "result_id": "OBS-247DDA3736F4:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-247DDA3736F4#L3",
+          "SRC-247DDA3736F4#L6",
+          "SRC-247DDA3736F4#L9",
+          "SRC-247DDA3736F4#L11"
+        ]
+      },
+      "ml_result": {
+        "observation_id": "OBS-247DDA3736F4",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T13:02:46Z",
+        "window_end_utc": "2026-11-22T13:07:46Z",
+        "result_id": "OBS-247DDA3736F4:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.7330333550683208,
+        "evidence_event_ids": [
+          "SRC-247DDA3736F4#L3",
+          "SRC-247DDA3736F4#L6",
+          "SRC-247DDA3736F4#L9",
+          "SRC-247DDA3736F4#L11"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-247DDA3736F4:ssh-or-v1",
+        "observation_id": "OBS-247DDA3736F4",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-247DDA3736F4:rule",
+        "ml_result_id": "OBS-247DDA3736F4:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-247DDA3736F4#L3",
+          "SRC-247DDA3736F4#L6",
+          "SRC-247DDA3736F4#L9",
+          "SRC-247DDA3736F4#L11"
+        ]
+      }
+    },
+    {
+      "observation_id": "OBS-D5FDB9F89E1B",
+      "case_type": "authentication",
+      "source_id": "SRC-D5FDB9F89E1B",
+      "source_sha256": "d5fdb9f89e1bfeab547a575aa518c64fdd4de1af9e287e19a341d360f6863aab",
+      "capture_start_utc": "2026-11-22T13:13:06Z",
+      "capture_end_utc": "2026-11-22T13:13:19Z",
+      "observed_history_start_utc": "2026-11-22T13:13:06Z",
+      "host": "lab-host-01",
+      "user": "labuser",
+      "source_line_count": 10,
+      "skipped_raw_refs": [
+        "SRC-D5FDB9F89E1B#L1",
+        "SRC-D5FDB9F89E1B#L3",
+        "SRC-D5FDB9F89E1B#L4",
+        "SRC-D5FDB9F89E1B#L5",
+        "SRC-D5FDB9F89E1B#L7",
+        "SRC-D5FDB9F89E1B#L9",
+        "SRC-D5FDB9F89E1B#L10"
+      ],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-D5FDB9F89E1B#L2",
+          "case_type": "authentication",
+          "source_id": "SRC-D5FDB9F89E1B",
+          "event_time_utc": "2026-11-22T13:13:08Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-D5FDB9F89E1B#L2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-D5FDB9F89E1B#L6",
+          "case_type": "authentication",
+          "source_id": "SRC-D5FDB9F89E1B",
+          "event_time_utc": "2026-11-22T13:13:14Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-D5FDB9F89E1B#L6"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-D5FDB9F89E1B#L8",
+          "case_type": "authentication",
+          "source_id": "SRC-D5FDB9F89E1B",
+          "event_time_utc": "2026-11-22T13:13:16Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "login_success",
+          "raw_ref": "SRC-D5FDB9F89E1B#L8"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 2,
+        "failure_span_seconds": 6.0,
+        "last_failure_gap_seconds": 2.0,
+        "distinct_connection_count_5m": 3
+      },
+      "feature_evidence_ids": [
+        "SRC-D5FDB9F89E1B#L2",
+        "SRC-D5FDB9F89E1B#L6",
+        "SRC-D5FDB9F89E1B#L8"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-D5FDB9F89E1B",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T13:08:16Z",
+        "window_end_utc": "2026-11-22T13:13:16Z",
+        "result_id": "OBS-D5FDB9F89E1B:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml_result": {
+        "observation_id": "OBS-D5FDB9F89E1B",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T13:08:16Z",
+        "window_end_utc": "2026-11-22T13:13:16Z",
+        "result_id": "OBS-D5FDB9F89E1B:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.3570721261202487,
+        "evidence_event_ids": [
+          "SRC-D5FDB9F89E1B#L2",
+          "SRC-D5FDB9F89E1B#L6",
+          "SRC-D5FDB9F89E1B#L8"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-D5FDB9F89E1B:ssh-or-v1",
+        "observation_id": "OBS-D5FDB9F89E1B",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-D5FDB9F89E1B:rule",
+        "ml_result_id": "OBS-D5FDB9F89E1B:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "observation_id": "OBS-C1D3DA6832F5",
+      "case_type": "authentication",
+      "source_id": "SRC-C1D3DA6832F5",
+      "source_sha256": "c1d3da6832f505c8c2a065140abdb538b9f40977434d39830d2c3932c44b9ee8",
+      "capture_start_utc": "2026-11-22T14:10:09Z",
+      "capture_end_utc": "2026-11-22T14:10:24Z",
+      "observed_history_start_utc": "2026-11-22T14:10:09Z",
+      "host": "lab-host-01",
+      "user": "labuser",
+      "source_line_count": 10,
+      "skipped_raw_refs": [
+        "SRC-C1D3DA6832F5#L1",
+        "SRC-C1D3DA6832F5#L3",
+        "SRC-C1D3DA6832F5#L4",
+        "SRC-C1D3DA6832F5#L5",
+        "SRC-C1D3DA6832F5#L7",
+        "SRC-C1D3DA6832F5#L9",
+        "SRC-C1D3DA6832F5#L10"
+      ],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-C1D3DA6832F5#L2",
+          "case_type": "authentication",
+          "source_id": "SRC-C1D3DA6832F5",
+          "event_time_utc": "2026-11-22T14:10:13Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-C1D3DA6832F5#L2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-C1D3DA6832F5#L6",
+          "case_type": "authentication",
+          "source_id": "SRC-C1D3DA6832F5",
+          "event_time_utc": "2026-11-22T14:10:17Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-C1D3DA6832F5#L6"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-C1D3DA6832F5#L8",
+          "case_type": "authentication",
+          "source_id": "SRC-C1D3DA6832F5",
+          "event_time_utc": "2026-11-22T14:10:20Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "login_success",
+          "raw_ref": "SRC-C1D3DA6832F5#L8"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 2,
+        "failure_span_seconds": 4.0,
+        "last_failure_gap_seconds": 3.0,
+        "distinct_connection_count_5m": 3
+      },
+      "feature_evidence_ids": [
+        "SRC-C1D3DA6832F5#L2",
+        "SRC-C1D3DA6832F5#L6",
+        "SRC-C1D3DA6832F5#L8"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-C1D3DA6832F5",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T14:05:20Z",
+        "window_end_utc": "2026-11-22T14:10:20Z",
+        "result_id": "OBS-C1D3DA6832F5:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml_result": {
+        "observation_id": "OBS-C1D3DA6832F5",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T14:05:20Z",
+        "window_end_utc": "2026-11-22T14:10:20Z",
+        "result_id": "OBS-C1D3DA6832F5:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.37583174910200073,
+        "evidence_event_ids": [
+          "SRC-C1D3DA6832F5#L2",
+          "SRC-C1D3DA6832F5#L6",
+          "SRC-C1D3DA6832F5#L8"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-C1D3DA6832F5:ssh-or-v1",
+        "observation_id": "OBS-C1D3DA6832F5",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-C1D3DA6832F5:rule",
+        "ml_result_id": "OBS-C1D3DA6832F5:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "observation_id": "OBS-6BFFB55D1E6C",
+      "case_type": "authentication",
+      "source_id": "SRC-6BFFB55D1E6C",
+      "source_sha256": "6bffb55d1e6c958b0430466fba86ec262670047eeed60da389917460b2d72444",
+      "capture_start_utc": "2026-11-22T14:15:20Z",
+      "capture_end_utc": "2026-11-22T14:15:39Z",
+      "observed_history_start_utc": "2026-11-22T14:15:20Z",
+      "host": "lab-host-01",
+      "user": "labuser",
+      "source_line_count": 14,
+      "skipped_raw_refs": [
+        "SRC-6BFFB55D1E6C#L1",
+        "SRC-6BFFB55D1E6C#L3",
+        "SRC-6BFFB55D1E6C#L4",
+        "SRC-6BFFB55D1E6C#L5",
+        "SRC-6BFFB55D1E6C#L7",
+        "SRC-6BFFB55D1E6C#L8",
+        "SRC-6BFFB55D1E6C#L9",
+        "SRC-6BFFB55D1E6C#L11",
+        "SRC-6BFFB55D1E6C#L13",
+        "SRC-6BFFB55D1E6C#L14"
+      ],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-6BFFB55D1E6C#L2",
+          "case_type": "authentication",
+          "source_id": "SRC-6BFFB55D1E6C",
+          "event_time_utc": "2026-11-22T14:15:24Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-6BFFB55D1E6C#L2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-6BFFB55D1E6C#L6",
+          "case_type": "authentication",
+          "source_id": "SRC-6BFFB55D1E6C",
+          "event_time_utc": "2026-11-22T14:15:27Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-6BFFB55D1E6C#L6"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-6BFFB55D1E6C#L10",
+          "case_type": "authentication",
+          "source_id": "SRC-6BFFB55D1E6C",
+          "event_time_utc": "2026-11-22T14:15:32Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-6BFFB55D1E6C#L10"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-6BFFB55D1E6C#L12",
+          "case_type": "authentication",
+          "source_id": "SRC-6BFFB55D1E6C",
+          "event_time_utc": "2026-11-22T14:15:34Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "login_success",
+          "raw_ref": "SRC-6BFFB55D1E6C#L12"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 3,
+        "failure_span_seconds": 8.0,
+        "last_failure_gap_seconds": 2.0,
+        "distinct_connection_count_5m": 4
+      },
+      "feature_evidence_ids": [
+        "SRC-6BFFB55D1E6C#L2",
+        "SRC-6BFFB55D1E6C#L6",
+        "SRC-6BFFB55D1E6C#L10",
+        "SRC-6BFFB55D1E6C#L12"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-6BFFB55D1E6C",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T14:10:34Z",
+        "window_end_utc": "2026-11-22T14:15:34Z",
+        "result_id": "OBS-6BFFB55D1E6C:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-6BFFB55D1E6C#L2",
+          "SRC-6BFFB55D1E6C#L6",
+          "SRC-6BFFB55D1E6C#L10",
+          "SRC-6BFFB55D1E6C#L12"
+        ]
+      },
+      "ml_result": {
+        "observation_id": "OBS-6BFFB55D1E6C",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-22T14:10:34Z",
+        "window_end_utc": "2026-11-22T14:15:34Z",
+        "result_id": "OBS-6BFFB55D1E6C:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.725132710986413,
+        "evidence_event_ids": [
+          "SRC-6BFFB55D1E6C#L2",
+          "SRC-6BFFB55D1E6C#L6",
+          "SRC-6BFFB55D1E6C#L10",
+          "SRC-6BFFB55D1E6C#L12"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-6BFFB55D1E6C:ssh-or-v1",
+        "observation_id": "OBS-6BFFB55D1E6C",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-6BFFB55D1E6C:rule",
+        "ml_result_id": "OBS-6BFFB55D1E6C:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-6BFFB55D1E6C#L2",
+          "SRC-6BFFB55D1E6C#L6",
+          "SRC-6BFFB55D1E6C#L10",
+          "SRC-6BFFB55D1E6C#L12"
+        ]
+      }
+    },
+    {
+      "observation_id": "OBS-AAFB8DEE1D49",
+      "case_type": "authentication",
+      "source_id": "SRC-AAFB8DEE1D49",
+      "source_sha256": "aafb8dee1d4928c37663600e55101e709878bd53950e1ec0904818dbf071a521",
+      "capture_start_utc": "2026-11-24T10:29:24Z",
+      "capture_end_utc": "2026-11-24T10:29:33Z",
+      "observed_history_start_utc": "2026-11-24T10:29:24Z",
+      "host": "lab-host-01",
+      "user": "labuser",
+      "source_line_count": 6,
+      "skipped_raw_refs": [
+        "SRC-AAFB8DEE1D49#L1",
+        "SRC-AAFB8DEE1D49#L3",
+        "SRC-AAFB8DEE1D49#L5",
+        "SRC-AAFB8DEE1D49#L6"
+      ],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-AAFB8DEE1D49#L2",
+          "case_type": "authentication",
+          "source_id": "SRC-AAFB8DEE1D49",
+          "event_time_utc": "2026-11-24T10:29:27Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-AAFB8DEE1D49#L2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-AAFB8DEE1D49#L4",
+          "case_type": "authentication",
+          "source_id": "SRC-AAFB8DEE1D49",
+          "event_time_utc": "2026-11-24T10:29:28Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "login_success",
+          "raw_ref": "SRC-AAFB8DEE1D49#L4"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 1,
+        "failure_span_seconds": 0.0,
+        "last_failure_gap_seconds": 1.0,
+        "distinct_connection_count_5m": 2
+      },
+      "feature_evidence_ids": [
+        "SRC-AAFB8DEE1D49#L2",
+        "SRC-AAFB8DEE1D49#L4"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-AAFB8DEE1D49",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-24T10:24:28Z",
+        "window_end_utc": "2026-11-24T10:29:28Z",
+        "result_id": "OBS-AAFB8DEE1D49:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml_result": {
+        "observation_id": "OBS-AAFB8DEE1D49",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-24T10:24:28Z",
+        "window_end_utc": "2026-11-24T10:29:28Z",
+        "result_id": "OBS-AAFB8DEE1D49:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.1109460053498032,
+        "evidence_event_ids": [
+          "SRC-AAFB8DEE1D49#L2",
+          "SRC-AAFB8DEE1D49#L4"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-AAFB8DEE1D49:ssh-or-v1",
+        "observation_id": "OBS-AAFB8DEE1D49",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-AAFB8DEE1D49:rule",
+        "ml_result_id": "OBS-AAFB8DEE1D49:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "observation_id": "OBS-1A747B53F250",
+      "case_type": "authentication",
+      "source_id": "SRC-1A747B53F250",
+      "source_sha256": "1a747b53f2501a0eaf5d97c3d3d2ade1a624dfc6da7231d214fb28314ff00c9a",
+      "capture_start_utc": "2026-11-24T10:34:29Z",
+      "capture_end_utc": "2026-11-24T10:34:50Z",
+      "observed_history_start_utc": "2026-11-24T10:34:29Z",
+      "host": "lab-host-01",
+      "user": "labuser",
+      "source_line_count": 12,
+      "skipped_raw_refs": [
+        "SRC-1A747B53F250#L1",
+        "SRC-1A747B53F250#L3",
+        "SRC-1A747B53F250#L4",
+        "SRC-1A747B53F250#L6",
+        "SRC-1A747B53F250#L7",
+        "SRC-1A747B53F250#L9",
+        "SRC-1A747B53F250#L11",
+        "SRC-1A747B53F250#L12"
+      ],
+      "events": [
+        {
+          "schema_version": 1,
+          "event_id": "SRC-1A747B53F250#L2",
+          "case_type": "authentication",
+          "source_id": "SRC-1A747B53F250",
+          "event_time_utc": "2026-11-24T10:34:33Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-1A747B53F250#L2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-1A747B53F250#L5",
+          "case_type": "authentication",
+          "source_id": "SRC-1A747B53F250",
+          "event_time_utc": "2026-11-24T10:34:38Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-1A747B53F250#L5"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-1A747B53F250#L8",
+          "case_type": "authentication",
+          "source_id": "SRC-1A747B53F250",
+          "event_time_utc": "2026-11-24T10:34:43Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "password_failure",
+          "raw_ref": "SRC-1A747B53F250#L8"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "SRC-1A747B53F250#L10",
+          "case_type": "authentication",
+          "source_id": "SRC-1A747B53F250",
+          "event_time_utc": "2026-11-24T10:34:45Z",
+          "ingest_time_utc": null,
+          "host": "lab-host-01",
+          "user": "labuser",
+          "event_type": "login_success",
+          "raw_ref": "SRC-1A747B53F250#L10"
+        }
+      ],
+      "features": {
+        "failure_count_5m": 3,
+        "failure_span_seconds": 10.0,
+        "last_failure_gap_seconds": 2.0,
+        "distinct_connection_count_5m": 4
+      },
+      "feature_evidence_ids": [
+        "SRC-1A747B53F250#L2",
+        "SRC-1A747B53F250#L5",
+        "SRC-1A747B53F250#L8",
+        "SRC-1A747B53F250#L10"
+      ],
+      "rule_result": {
+        "observation_id": "OBS-1A747B53F250",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-24T10:29:45Z",
+        "window_end_utc": "2026-11-24T10:34:45Z",
+        "result_id": "OBS-1A747B53F250:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-1A747B53F250#L2",
+          "SRC-1A747B53F250#L5",
+          "SRC-1A747B53F250#L8",
+          "SRC-1A747B53F250#L10"
+        ]
+      },
+      "ml_result": {
+        "observation_id": "OBS-1A747B53F250",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-24T10:29:45Z",
+        "window_end_utc": "2026-11-24T10:34:45Z",
+        "result_id": "OBS-1A747B53F250:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.7153300660155831,
+        "evidence_event_ids": [
+          "SRC-1A747B53F250#L2",
+          "SRC-1A747B53F250#L5",
+          "SRC-1A747B53F250#L8",
+          "SRC-1A747B53F250#L10"
+        ]
+      },
+      "hybrid_result": {
+        "finding_id": "OBS-1A747B53F250:ssh-or-v1",
+        "observation_id": "OBS-1A747B53F250",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-1A747B53F250:rule",
+        "ml_result_id": "OBS-1A747B53F250:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-1A747B53F250#L2",
+          "SRC-1A747B53F250#L5",
+          "SRC-1A747B53F250#L8",
+          "SRC-1A747B53F250#L10"
+        ]
+      }
+    }
+  ]
+}

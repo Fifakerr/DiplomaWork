@@ -85,6 +85,45 @@ class FirstPrototypeUnits(unittest.TestCase):
         self.assertEqual("incomplete", incomplete["status"])
         self.assertEqual("unknown", incomplete["priority"])
 
+    def test_fusion_records_either_direction_of_disagreement(self):
+        common = {
+            "observation_id": "OBS-2", "case_type": "authentication",
+            "window_start_utc": "2026-11-24T10:00:00Z",
+            "window_end_utc": "2026-11-24T10:05:00Z",
+        }
+        rule = {
+            **common, "result_id": "OBS-2:rule", "detector_id": "ssh_rule",
+            "detector_version": "rule-v1", "status": "matched",
+            "score_type": "boolean", "score": 1,
+            "evidence_event_ids": ["SRC-2#L1", "SRC-2#L2"],
+        }
+        ml = {
+            **common, "result_id": "OBS-2:ml", "detector_id": "ssh_ml",
+            "detector_version": "model-v1", "status": "no_match",
+            "score_type": "candidate_score", "score": 0.2,
+            "evidence_event_ids": ["SRC-2#L2"],
+        }
+        event_ids = {"SRC-2#L1", "SRC-2#L2"}
+        rule_only = fuse_ssh_results("OBS-2", rule, ml, event_ids=event_ids)
+        self.assertEqual("finding", rule_only["status"])
+        self.assertEqual("medium", rule_only["priority"])
+        self.assertTrue(rule_only["disagreement"])
+        self.assertIn("ml_no_match", rule_only["reason_codes"])
+        self.assertEqual(["SRC-2#L1", "SRC-2#L2"],
+                         rule_only["evidence_event_ids"])
+
+        rule_no_match = dict(rule, status="no_match", score=0,
+                             evidence_event_ids=[])
+        ml_match = dict(ml, status="matched", score=0.8)
+        ml_only = fuse_ssh_results(
+            "OBS-2", rule_no_match, ml_match, event_ids=event_ids
+        )
+        self.assertEqual("finding", ml_only["status"])
+        self.assertEqual("medium", ml_only["priority"])
+        self.assertTrue(ml_only["disagreement"])
+        self.assertIn("rule_no_match", ml_only["reason_codes"])
+        self.assertEqual(["SRC-2#L2"], ml_only["evidence_event_ids"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "model_family": "full_batch_logistic_regression",
+  "score_type": "candidate_score_not_calibrated_probability",
+  "feature_names": [
+    "failure_count_5m",
+    "failure_span_seconds",
+    "last_failure_gap_seconds",
+    "distinct_connection_count_5m"
+  ],
+  "feature_means": [
+    2.2222222222222223,
+    8.555555555555555,
+    10.555555555555555,
+    2.6666666666666665
+  ],
+  "feature_scales": [
+    0.7856742013183862,
+    7.718824192425958,
+    8.220720583597295,
+    0.816496580927726
+  ],
+  "weights": [
+    0.8662236689033683,
+    -0.1877704628442591,
+    0.26440917037110423,
+    0.41175180912876896
+  ],
+  "intercept": -0.2981751749941409,
+  "match_threshold": 0.5,
+  "learning_rate": 0.1,
+  "steps": 1200,
+  "l2_coefficient": 1.0,
+  "training_episode_ids": [
+    "lab_ssh_2026-11-17",
+    "lab_ssh_attack_two_2026-11-22",
+    "lab_ssh_benign_three_2026-11-22",
+    "lab_ssh_one_failure_2026-11-17",
+    "lab_ssh_run02_attack_three_2026-11-22",
+    "lab_ssh_run02_benign_one_2026-11-22",
+    "lab_ssh_run04_attack_three_2026-11-22",
+    "lab_ssh_run04_benign_two_2026-11-22",
+    "lab_ssh_two_failures_2026-11-17"
+  ],
+  "training_source_sha256": {
+    "lab_ssh_2026-11-17": "960708a43e62f5245ecfb7a6bdaa7c48946f46b6ba0702c854958470e5b5321a",
+    "lab_ssh_attack_two_2026-11-22": "3787b0fc2a67476239a27ad9179ab3f25a68c0132dc4542207fe03e5a15266f0",
+    "lab_ssh_benign_three_2026-11-22": "ca7a7e900d8aa6feaeba754b7550602a6dbf84f5751f4dd4d837db6efafefde3",
+    "lab_ssh_one_failure_2026-11-17": "dba0a8e1af8168b53de391f1693763343926daeb38bcd5b714845767db16e0fc",
+    "lab_ssh_run02_attack_three_2026-11-22": "e9515b6292fd84f8aeb1436c7e7b775ee4fc991731e87b73a9e9831092de5b46",
+    "lab_ssh_run02_benign_one_2026-11-22": "949574bb87099bb7546e103b72c149cda94c359a29b95e0dfa4dfe3ea4d64eab",
+    "lab_ssh_run04_attack_three_2026-11-22": "6bffb55d1e6c958b0430466fba86ec262670047eeed60da389917460b2d72444",
+    "lab_ssh_run04_benign_two_2026-11-22": "c1d3da6832f505c8c2a065140abdb538b9f40977434d39830d2c3932c44b9ee8",
+    "lab_ssh_two_failures_2026-11-17": "dacaeb6b8d5bd1e6f0d3d675456831b88bb1c4810ea094529433c5743afbf597"
+  },
+  "training_labels_sha256": "aebd54224f48c0e9ee046afa3fb96b0877995f2d84b29ca9b4e55f1e48899916",
+  "model_id": "ssh-logreg-v0-c3b754d454d7"
+}

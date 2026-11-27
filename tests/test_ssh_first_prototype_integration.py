@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 import sys
@@ -23,6 +24,12 @@ class FirstPrototypeIntegrationTests(unittest.TestCase):
         source_by_id = {item["source_id"]: item for item in sources}
         for row in findings["observations"]:
             source = source_by_id[row["source_id"]]
+            source_path = (ROOT / source["source"]).resolve()
+            self.assertTrue(source_path.is_relative_to(ROOT / "tests" / "fixtures"))
+            source_bytes = source_path.read_bytes()
+            source_lines = source_bytes.decode("utf-8").splitlines()
+            self.assertEqual(hashlib.sha256(source_bytes).hexdigest(),
+                             source["source_sha256"])
             event_ids = {event["event_id"] for event in row["events"]}
             self.assertEqual(row["source_sha256"], source["source_sha256"])
             self.assertEqual(
@@ -33,6 +40,10 @@ class FirstPrototypeIntegrationTests(unittest.TestCase):
             for event in row["events"]:
                 self.assertIsNone(event["ingest_time_utc"])
                 self.assertTrue(event["raw_ref"].startswith(row["source_id"] + "#L"))
+                line_number = int(event["raw_ref"].rsplit("#L", 1)[1])
+                self.assertGreaterEqual(line_number, 1)
+                self.assertLessEqual(line_number, len(source_lines))
+                self.assertIn("sshd", source_lines[line_number - 1])
         analyst_json = json.dumps(findings)
         html = render_html(findings, result["internal_observations"])
         for text in (analyst_json, html):

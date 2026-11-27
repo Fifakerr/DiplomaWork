@@ -2,7 +2,7 @@
 
 ## SSH rules prototype
 
-The detector is a rules-only prototype using synthetic Linux/SSH authentication events and `sshd` log lines. A separate controlled Kali capture links SSH journal outcomes to loopback PCAP connections. The detector does not use Wazuh, Zeek, Docker, a database, or ML.
+The original rules-only baseline uses synthetic Linux/SSH authentication events and `sshd` log lines. Controlled Kali captures add reviewed SSH episodes; a separate network sample links journal outcomes to loopback PCAP connections and Zeek `conn.log` rows. The first offline hybrid prototype below adds an authentication ML candidate and fusion. Wazuh, Docker, and a database are not installed.
 
 Each normalized event has a unique `event_id`, a timezone-aware ISO 8601 `event_time`, `host`, `user`, and `event_type` (`password_failure` or `login_success`). The original normalized episodes remain in `tests/fixtures/ssh_events.json`.
 
@@ -82,3 +82,28 @@ fallback, is `docs/PREPROTOTYPE_AUDIT_2026-11-27.md`. The data contracts are
 in `docs/TELEMETRY_CONTRACTS.md`. A real Zeek `conn.log` sample from the same
 PCAP and its six journal links are documented in
 `docs/ZEEK_SSH_SAMPLE_2026-11-27.md`.
+
+## First offline SSH hybrid prototype
+
+The frozen plan is in `docs/SSH_FIRST_PROTOTYPE_PLAN_2026-11-27.md`. Run the
+complete demonstration from the project root in PowerShell:
+
+```powershell
+& (Get-Command python,python3 -All | Where-Object { $_.Source -notlike '*\WindowsApps\*' } | Select-Object -First 1 -ExpandProperty Source) -B ssh_first_prototype.py --output-dir demo/ssh_first_prototype
+```
+
+It needs only Python 3 and committed fixtures. Open
+`demo/ssh_first_prototype/report.html` locally to inspect all 15 episodes,
+rule and ML results, fusion priority, versions, and source-line evidence.
+`findings.json` is the label-free analyst output; `source_map.json` resolves
+source IDs to fixtures; `evaluation.json` holds labels and a descriptive
+comparison separately; `model.json` records the nine reviewed controlled-lab
+development episodes used for training. The model score is uncalibrated.
+
+The rule still requires at least three failures for the same user and host
+within the preceding five minutes. The ML candidate and `ssh-or-v1` fusion
+produce the same matches as the rule on this small selected set, so this
+demonstration shows no detection gain from ML. The 11 development and four
+validation episodes are repeated controlled scenarios, with no held-out test
+set. See `docs/SSH_FIRST_PROTOTYPE_RESULT_2026-11-27.md` for the exact results
+and limitations.

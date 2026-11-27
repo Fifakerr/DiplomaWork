@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "observation_id": "OBS-DBA0A8E1AF81",
+      "source_id": "SRC-DBA0A8E1AF81",
+      "episode_id": "lab_ssh_one_failure_2026-11-17",
+      "source": "tests/fixtures/lab_ssh_one_failure_2026-11-17.log",
+      "source_sha256": "dba0a8e1af8168b53de391f1693763343926daeb38bcd5b714845767db16e0fc",
+      "line_count": 5
+    },
+    {
+      "observation_id": "OBS-DACAEB6B8D5B",
+      "source_id": "SRC-DACAEB6B8D5B",
+      "episode_id": "lab_ssh_two_failures_2026-11-17",
+      "source": "tests/fixtures/lab_ssh_two_failures_2026-11-17.log",
+      "source_sha256": "dacaeb6b8d5bd1e6f0d3d675456831b88bb1c4810ea094529433c5743afbf597",
+      "line_count": 8
+    },
+    {
+      "observation_id": "OBS-960708A43E62",
+      "source_id": "SRC-960708A43E62",
+      "episode_id": "lab_ssh_2026-11-17",
+      "source": "tests/fixtures/lab_ssh_2026-11-17.log",
+      "source_sha256": "960708a43e62f5245ecfb7a6bdaa7c48946f46b6ba0702c854958470e5b5321a",
+      "line_count": 10
+    },
+    {
+      "observation_id": "OBS-F00EF80E7343",
+      "source_id": "SRC-F00EF80E7343",
+      "episode_id": "synthetic_benign_three_typos",
+      "source": "tests/fixtures/benign_three_typos_then_success.log",
+      "source_sha256": "f00ef80e73430ba958816acbcfa2fe7314ca1bfb072f5250aaeac044ef0fe687",
+      "line_count": 4
+    },
+    {
+      "observation_id": "OBS-8C6FA70503F0",
+      "source_id": "SRC-8C6FA70503F0",
+      "episode_id": "synthetic_attack_two_failures",
+      "source": "tests/fixtures/attack_two_failures_then_success.log",
+      "source_sha256": "8c6fa70503f0b8dbbc944306ac2f35df40129adb228db8475bb50cb47c7b1be6",
+      "line_count": 3
+    },
+    {
+      "observation_id": "OBS-CA7A7E900D8A",
+      "source_id": "SRC-CA7A7E900D8A",
+      "episode_id": "lab_ssh_benign_three_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_benign_three_2026-11-22.log",
+      "source_sha256": "ca7a7e900d8aa6feaeba754b7550602a6dbf84f5751f4dd4d837db6efafefde3",
+      "line_count": 13
+    },
+    {
+      "observation_id": "OBS-3787B0FC2A67",
+      "source_id": "SRC-3787B0FC2A67",
+      "episode_id": "lab_ssh_attack_two_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_attack_two_2026-11-22.log",
+      "source_sha256": "3787b0fc2a67476239a27ad9179ab3f25a68c0132dc4542207fe03e5a15266f0",
+      "line_count": 12
+    },
+    {
+      "observation_id": "OBS-949574BB8709",
+      "source_id": "SRC-949574BB8709",
+      "episode_id": "lab_ssh_run02_benign_one_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_run02_benign_one_2026-11-22.log",
+      "source_sha256": "949574bb87099bb7546e103b72c149cda94c359a29b95e0dfa4dfe3ea4d64eab",
+      "line_count": 7
+    },
+    {
+      "observation_id": "OBS-E9515B6292FD",
+      "source_id": "SRC-E9515B6292FD",
+      "episode_id": "lab_ssh_run02_attack_three_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_run02_attack_three_2026-11-22.log",
+      "source_sha256": "e9515b6292fd84f8aeb1436c7e7b775ee4fc991731e87b73a9e9831092de5b46",
+      "line_count": 12
+    },
+    {
+      "observation_id": "OBS-247DDA3736F4",
+      "source_id": "SRC-247DDA3736F4",
+      "episode_id": "lab_ssh_run03_benign_three_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_run03_benign_three_2026-11-22.log",
+      "source_sha256": "247dda3736f4cdb1d36e9e0b91df355beaef233cca9e05d617dc08d31e030f71",
+      "line_count": 13
+    },
+    {
+      "observation_id": "OBS-D5FDB9F89E1B",
+      "source_id": "SRC-D5FDB9F89E1B",
+      "episode_id": "lab_ssh_run03_attack_two_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_run03_attack_two_2026-11-22.log",
+      "source_sha256": "d5fdb9f89e1bfeab547a575aa518c64fdd4de1af9e287e19a341d360f6863aab",
+      "line_count": 10
+    },
+    {
+      "observation_id": "OBS-C1D3DA6832F5",
+      "source_id": "SRC-C1D3DA6832F5",
+      "episode_id": "lab_ssh_run04_benign_two_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_run04_benign_two_2026-11-22.log",
+      "source_sha256": "c1d3da6832f505c8c2a065140abdb538b9f40977434d39830d2c3932c44b9ee8",
+      "line_count": 10
+    },
+    {
+      "observation_id": "OBS-6BFFB55D1E6C",
+      "source_id": "SRC-6BFFB55D1E6C",
+      "episode_id": "lab_ssh_run04_attack_three_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_run04_attack_three_2026-11-22.log",
+      "source_sha256": "6bffb55d1e6c958b0430466fba86ec262670047eeed60da389917460b2d72444",
+      "line_count": 14
+    },
+    {
+      "observation_id": "OBS-AAFB8DEE1D49",
+      "source_id": "SRC-AAFB8DEE1D49",
+      "episode_id": "lab_ssh_paired_benign_one_2026-11-24",
+      "source": "tests/fixtures/lab_ssh_paired_benign_one_2026-11-24.log",
+      "source_sha256": "aafb8dee1d4928c37663600e55101e709878bd53950e1ec0904818dbf071a521",
+      "line_count": 6
+    },
+    {
+      "observation_id": "OBS-1A747B53F250",
+      "source_id": "SRC-1A747B53F250",
+      "episode_id": "lab_ssh_paired_attack_three_2026-11-24",
+      "source": "tests/fixtures/lab_ssh_paired_attack_three_2026-11-24.log",
+      "source_sha256": "1a747b53f2501a0eaf5d97c3d3d2ade1a624dfc6da7231d214fb28314ff00c9a",
+      "line_count": 12
+    }
+  ]
+}
