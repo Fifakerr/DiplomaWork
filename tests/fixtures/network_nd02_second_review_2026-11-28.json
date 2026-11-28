@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "group_id": "network-dev-20261127-nd02-run01",
+  "packet": "docs/NETWORK_ND02_REVIEW_PACKET_2026-11-27.md",
+  "provenance": "User-forwarded colleague response; user confirmed the colleague saw only the ND02 packet, without assistant example labels, construction labels, or rule outputs, and that the reviewer ID and UTC time apply to all five cases. Reviewer identity and packet access were not independently verified by the project.",
+  "reviews": [
+    {
+      "observation_id": "ND02-A",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-28T19:47:30Z",
+      "label": "benign",
+      "basis": "Разрешённые подключения к одному временному сервису; журнал подтверждает их."
+    },
+    {
+      "observation_id": "ND02-B",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-28T19:47:30Z",
+      "label": "benign_unusual",
+      "basis": "Ten rejected connections (`REJ`) targeted consecutive local ports (28400–28409), approximately 4.5 seconds apart. The pattern resembles a slow port scan, but the operator record identifies it as an authorised inventory."
+    },
+    {
+      "observation_id": "ND02-C",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-28T19:47:30Z",
+      "label": "benign_unusual",
+      "basis": "Twelve rejected connections (`REJ`) targeted consecutive local ports (28500–28511) within approximately 0.8 seconds. The rapid sequence resembles automated port scanning, but the operator confirms an authorised inventory."
+    },
+    {
+      "observation_id": "ND02-D",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-28T19:47:30Z",
+      "label": "simulated_attack",
+      "basis": "Ten rejected connections targeted consecutive local ports (28600–28609), approximately 4.5 seconds apart. The network pattern matches the operator's documented controlled simulation of an unauthorised slow port sweep."
+    },
+    {
+      "observation_id": "ND02-E",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-28T19:47:30Z",
+      "label": "simulated_attack",
+      "basis": "Twelve rejected connections targeted consecutive local ports (28700–28711) within approximately 0.8 seconds. The traffic matches the operator's documented controlled simulation of an unauthorised fast port sweep. The nonsequential source-line references do not contradict the timestamp-ordered events."
+    }
+  ]
+}

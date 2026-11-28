@@ -135,4 +135,6 @@ detector.
 The second controlled network group, ND02, adds slow and fast multiport
 activity. Its [capture and frozen-rule result](docs/NETWORK_ND02_RESULT_2026-11-27.md)
 and [independent review packet](docs/NETWORK_ND02_REVIEW_PACKET_2026-11-27.md)
-are separate; independent reviewer labels are pending.
+are separate. A user-forwarded second review of all five scenarios is
+recorded separately from the detector output; see the result document for
+the provenance and limits.

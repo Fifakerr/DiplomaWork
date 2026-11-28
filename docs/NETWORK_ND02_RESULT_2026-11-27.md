@@ -52,7 +52,23 @@ These outcomes match the predeclared expectations. They show the temporal
 boundary and the rule's inability to distinguish a permitted fast inventory
 from a simulated fast sweep. The slow simulated sweep does not trigger.
 These are five scripted scenarios on one VM, not a validation set or a
-measured detection rate. Independent reviewer labels are pending; the
-reviewer should see only the separate packet, without this result document,
-the construction-label file, or detector output. No network ML or hybrid
-network decision has been evaluated on this group.
+measured detection rate. No network ML or hybrid network decision has been
+evaluated on this group.
+
+## Independent scenario review
+
+On 29 November 2026, the user forwarded a colleague's five labels and written
+bases. The user confirmed that the colleague saw only the ND02 reviewer
+packet, without the assistant's example labels, construction labels, or rule
+outputs, and that `reviewer` and `2026-11-28T19:47:30Z` apply to all five
+cases. The responses are transcribed verbatim in
+`tests/fixtures/network_nd02_second_review_2026-11-28.json`. The colleague's
+identity and packet access were not independently verified by the project.
+
+All five second-review labels agree with the predeclared construction labels.
+The review checks the scenario interpretation against the operator records
+and Zeek evidence; it does not establish operational ground truth or a
+detection rate. Against these labels, ND02-C is an alert on an authorised
+inventory and ND02-D is a non-alert on a simulated slow sweep. The reviewer
+did not see this result document or the detector output while assigning
+labels, according to the user's confirmation.
