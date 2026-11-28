@@ -138,3 +138,16 @@ and [independent review packet](docs/NETWORK_ND02_REVIEW_PACKET_2026-11-27.md)
 are separate. A user-forwarded second review of all five scenarios is
 recorded separately from the detector output; see the result document for
 the provenance and limits.
+
+## Label-free network episode features
+
+Generate the eight ND01/ND02 feature records from the committed Zeek sources:
+
+```powershell
+& (Get-Command python,python3 -All | Where-Object { $_.Source -notlike '*\WindowsApps\*' } | Select-Object -First 1 -ExpandProperty Source) -B extract_network_features.py
+```
+
+The output is `demo/network_features.json`. Only the nested `features` object
+is a future model input; group, split, observation ID, and source references
+are provenance. See `docs/NETWORK_FEATURES_V1_2026-11-29.md` for definitions
+and limits. No network model has been fitted to these eight development cases.

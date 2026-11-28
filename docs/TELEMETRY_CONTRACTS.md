@@ -51,6 +51,16 @@ Labels and second-review decisions are never detector inputs.
 The first network rule result uses the same detector-result shape with
 `case_type=network` and a boolean score; no network ML result exists yet.
 
+## Network feature record
+
+The offline network feature extractor uses the same bounded Zeek observations
+as the rule but loads them without invoking the rule. Its output has one
+record per episode with source provenance, UTC bounds, and resolvable event
+IDs outside a numeric `features` object. The `features` object has six fields
+defined in `NETWORK_FEATURES_V1_2026-11-29.md`; it contains no labels,
+scenario identifiers, absolute endpoint or port values, rule status, or
+rule score. This is a prepared feature contract, not a network ML result.
+
 ## Hybrid review result
 
 The first comparator is a versioned `Rules OR ML` policy on the same complete
