@@ -34,7 +34,9 @@ The two committed groups yield eight vectors: three ND01 and five ND02.
 All source lines are assigned once, and no rows are skipped. Both groups are
 `development_engineering_only`, captured on the same loopback VM. ND01 has
 construction labels only; ND02 has a user-forwarded second review of its five
-scenarios. There is no network validation or held-out group.
+scenarios. A later, separately preassigned six-episode ND03 validation group
+is available only through an explicit `--manifest`; it is not included in
+the default development output. There is no held-out network group.
 
 | Case | Connections | Distinct ports | `REJ` fraction | Span, s | Median gap, s |
 |---|---:|---:|---:|---:|---:|
@@ -51,7 +53,7 @@ ND02-B and ND02-D have nearly the same six features despite opposite
 authorisation contexts; the same is true for ND02-C and ND02-E. Thus the
 available network metadata cannot establish the operator's authorisation.
 These eight selected episodes are insufficient for a meaningful network ML
-fit or accuracy estimate. The next data step is a separately captured,
-preassigned validation group with diverse permitted and simulated activity,
-reviewed without detector outputs. A future ML candidate must receive only
-the `features` object, with group boundaries kept intact for evaluation.
+fit or accuracy estimate. ND03 is likewise a small selected challenge set;
+its independent scenario review is pending. A future ML candidate must
+receive only the `features` object, with group boundaries kept intact for
+evaluation. The validation group must not be used for fitting.

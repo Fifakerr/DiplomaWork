@@ -64,6 +64,30 @@ class NetworkReplayTests(unittest.TestCase):
         self.assertNotIn("simulated_attack", json.dumps(result))
         self.assertNotIn("benign_unusual", json.dumps(result))
 
+    def test_nd03_frozen_rule_on_separate_validation_group(self):
+        manifest = ROOT / "tests/fixtures/network_nd03_episodes_2026-11-28.json"
+        result = replay(manifest)
+        self.assertEqual("validation", result["split"])
+        self.assertEqual(71, result["source_line_count"])
+        self.assertEqual([], result["skipped_raw_refs"])
+        self.assertEqual([], result["unassigned_event_ids"])
+        self.assertEqual(
+            [("ND03-A", 25, "no_match"),
+             ("ND03-B", 8, "matched"),
+             ("ND03-C", 11, "matched"),
+             ("ND03-D", 11, "matched"),
+             ("ND03-E", 9, "no_match"),
+             ("ND03-F", 7, "no_match")],
+            [(row["observation_id"], row["connection_count"],
+              row["rule_result"]["status"])
+             for row in result["observations"]],
+        )
+        for row in result["observations"]:
+            event_ids = {event["event_id"] for event in row["events"]}
+            self.assertTrue(set(row["rule_result"]["evidence_event_ids"]) <= event_ids)
+        self.assertNotIn("simulated_attack", json.dumps(result))
+        self.assertNotIn("benign_unusual", json.dumps(result))
+
     def test_one_command_writes_label_free_output(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "network.json"

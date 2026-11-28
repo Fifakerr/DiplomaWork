@@ -89,6 +89,28 @@ class NetworkFeatureTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "episode fields are invalid"):
                 build_feature_dataset([fixture_dir / manifest_name], root=root)
 
+    def test_nd03_features_require_explicit_validation_manifest(self):
+        manifest = ROOT / "tests/fixtures/network_nd03_episodes_2026-11-28.json"
+        dataset = build_feature_dataset([manifest])
+        self.assertEqual(1, len(dataset["groups"]))
+        group = dataset["groups"][0]
+        self.assertEqual("validation", group["split"])
+        self.assertEqual(71, group["source_line_count"])
+        self.assertEqual(6, len(group["observations"]))
+        self.assertEqual([], group["skipped_raw_refs"])
+        self.assertEqual([], group["unassigned_event_ids"])
+        records = {row["observation_id"]: row["features"]
+                   for row in group["observations"]}
+        self.assertEqual(2, records["ND03-A"]["distinct_destination_port_count"])
+        self.assertEqual(8, records["ND03-B"]["distinct_destination_port_count"])
+        self.assertEqual(7, records["ND03-F"]["distinct_destination_port_count"])
+        self.assertLess(abs(records["ND03-C"]["median_interarrival_seconds"]
+                            - records["ND03-D"]["median_interarrival_seconds"]), 0.01)
+        self.assertNotIn("simulated_attack", json.dumps(dataset))
+        self.assertNotIn("benign_unusual", json.dumps(dataset))
+        self.assertEqual([3, 5], [len(item["observations"])
+                                  for item in build_feature_dataset()["groups"]])
+
 
 if __name__ == "__main__":
     unittest.main()

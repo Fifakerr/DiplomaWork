@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "case_type": "network",
+  "feature_set_id": "network-episode-v1",
+  "feature_set_version": "sha256:c6267cca64f7c180972a0a60524d17e1e64d3f82b1d26967a1565af44de1dd55",
+  "feature_names": [
+    "connection_count",
+    "distinct_destination_port_count",
+    "destination_port_diversity_ratio",
+    "rej_fraction",
+    "event_span_seconds",
+    "median_interarrival_seconds"
+  ],
+  "groups": [
+    {
+      "group_id": "network-val-20261128-nd03-run01",
+      "split": "validation",
+      "source_id": "NETSRC-E7FAF7D00A8A",
+      "source": "tests/fixtures/network_nd03_zeek_conn_2026-11-28.jsonl",
+      "source_sha256": "e7faf7d00a8a4a6c0c68890d04aca39947f37d8c96443e5774d546f20a2eb7fc",
+      "pcap_sha256": "e4cd8d7265066171f041875116ac369c4ae998114a613effa357c2d47b46059c",
+      "source_line_count": 71,
+      "skipped_raw_refs": [],
+      "unassigned_event_ids": [],
+      "observations": [
+        {
+          "observation_id": "ND03-A",
+          "window_start_utc": "2026-11-28T20:04:25Z",
+          "window_end_utc": "2026-11-28T20:04:27Z",
+          "evidence_event_ids": [
+            "NETSRC-E7FAF7D00A8A#L1",
+            "NETSRC-E7FAF7D00A8A#L2",
+            "NETSRC-E7FAF7D00A8A#L3",
+            "NETSRC-E7FAF7D00A8A#L4",
+            "NETSRC-E7FAF7D00A8A#L5",
+            "NETSRC-E7FAF7D00A8A#L6",
+            "NETSRC-E7FAF7D00A8A#L7",
+            "NETSRC-E7FAF7D00A8A#L8",
+            "NETSRC-E7FAF7D00A8A#L9",
+            "NETSRC-E7FAF7D00A8A#L10",
+            "NETSRC-E7FAF7D00A8A#L11",
+            "NETSRC-E7FAF7D00A8A#L12",
+            "NETSRC-E7FAF7D00A8A#L13",
+            "NETSRC-E7FAF7D00A8A#L14",
+            "NETSRC-E7FAF7D00A8A#L15",
+            "NETSRC-E7FAF7D00A8A#L16",
+            "NETSRC-E7FAF7D00A8A#L17",
+            "NETSRC-E7FAF7D00A8A#L18",
+            "NETSRC-E7FAF7D00A8A#L19",
+            "NETSRC-E7FAF7D00A8A#L20",
+            "NETSRC-E7FAF7D00A8A#L21",
+            "NETSRC-E7FAF7D00A8A#L22",
+            "NETSRC-E7FAF7D00A8A#L23",
+            "NETSRC-E7FAF7D00A8A#L24",
+            "NETSRC-E7FAF7D00A8A#L25"
+          ],
+          "features": {
+            "connection_count": 25,
+            "distinct_destination_port_count": 2,
+            "destination_port_diversity_ratio": 0.08,
+            "rej_fraction": 0.0,
+            "event_span_seconds": 1.04197,
+            "median_interarrival_seconds": 0.042111
+          }
+        },
+        {
+          "observation_id": "ND03-B",
+          "window_start_utc": "2026-11-28T20:05:01Z",
+          "window_end_utc": "2026-11-28T20:05:03Z",
+          "evidence_event_ids": [
+            "NETSRC-E7FAF7D00A8A#L26",
+            "NETSRC-E7FAF7D00A8A#L27",
+            "NETSRC-E7FAF7D00A8A#L28",
+            "NETSRC-E7FAF7D00A8A#L29",
+            "NETSRC-E7FAF7D00A8A#L30",
+            "NETSRC-E7FAF7D00A8A#L31",
+            "NETSRC-E7FAF7D00A8A#L32",
+            "NETSRC-E7FAF7D00A8A#L33"
+          ],
+          "features": {
+            "connection_count": 8,
+            "distinct_destination_port_count": 8,
+            "destination_port_diversity_ratio": 1.0,
+            "rej_fraction": 1.0,
+            "event_span_seconds": 0.732305,
+            "median_interarrival_seconds": 0.103114
+          }
+        },
+        {
+          "observation_id": "ND03-C",
+          "window_start_utc": "2026-11-28T20:05:37Z",
+          "window_end_utc": "2026-11-28T20:06:08Z",
+          "evidence_event_ids": [
+            "NETSRC-E7FAF7D00A8A#L34",
+            "NETSRC-E7FAF7D00A8A#L35",
+            "NETSRC-E7FAF7D00A8A#L36",
+            "NETSRC-E7FAF7D00A8A#L37",
+            "NETSRC-E7FAF7D00A8A#L38",
+            "NETSRC-E7FAF7D00A8A#L39",
+            "NETSRC-E7FAF7D00A8A#L40",
+            "NETSRC-E7FAF7D00A8A#L41",
+            "NETSRC-E7FAF7D00A8A#L42",
+            "NETSRC-E7FAF7D00A8A#L43",
+            "NETSRC-E7FAF7D00A8A#L44"
+          ],
+          "features": {
+            "connection_count": 11,
+            "distinct_destination_port_count": 11,
+            "destination_port_diversity_ratio": 1.0,
+            "rej_fraction": 1.0,
+            "event_span_seconds": 27.185549,
+            "median_interarrival_seconds": 2.703109
+          }
+        },
+        {
+          "observation_id": "ND03-D",
+          "window_start_utc": "2026-11-28T20:06:42Z",
+          "window_end_utc": "2026-11-28T20:07:13Z",
+          "evidence_event_ids": [
+            "NETSRC-E7FAF7D00A8A#L45",
+            "NETSRC-E7FAF7D00A8A#L46",
+            "NETSRC-E7FAF7D00A8A#L47",
+            "NETSRC-E7FAF7D00A8A#L48",
+            "NETSRC-E7FAF7D00A8A#L49",
+            "NETSRC-E7FAF7D00A8A#L50",
+            "NETSRC-E7FAF7D00A8A#L51",
+            "NETSRC-E7FAF7D00A8A#L52",
+            "NETSRC-E7FAF7D00A8A#L53",
+            "NETSRC-E7FAF7D00A8A#L54",
+            "NETSRC-E7FAF7D00A8A#L55"
+          ],
+          "features": {
+            "connection_count": 11,
+            "distinct_destination_port_count": 11,
+            "destination_port_diversity_ratio": 1.0,
+            "rej_fraction": 1.0,
+            "event_span_seconds": 27.493646,
+            "median_interarrival_seconds": 2.702475
+          }
+        },
+        {
+          "observation_id": "ND03-E",
+          "window_start_utc": "2026-11-28T20:07:47Z",
+          "window_end_utc": "2026-11-28T20:08:34Z",
+          "evidence_event_ids": [
+            "NETSRC-E7FAF7D00A8A#L56",
+            "NETSRC-E7FAF7D00A8A#L57",
+            "NETSRC-E7FAF7D00A8A#L58",
+            "NETSRC-E7FAF7D00A8A#L59",
+            "NETSRC-E7FAF7D00A8A#L60",
+            "NETSRC-E7FAF7D00A8A#L61",
+            "NETSRC-E7FAF7D00A8A#L62",
+            "NETSRC-E7FAF7D00A8A#L63",
+            "NETSRC-E7FAF7D00A8A#L64"
+          ],
+          "features": {
+            "connection_count": 9,
+            "distinct_destination_port_count": 9,
+            "destination_port_diversity_ratio": 1.0,
+            "rej_fraction": 1.0,
+            "event_span_seconds": 40.190972,
+            "median_interarrival_seconds": 5.005367
+          }
+        },
+        {
+          "observation_id": "ND03-F",
+          "window_start_utc": "2026-11-28T20:09:08Z",
+          "window_end_utc": "2026-11-28T20:09:09Z",
+          "evidence_event_ids": [
+            "NETSRC-E7FAF7D00A8A#L65",
+            "NETSRC-E7FAF7D00A8A#L66",
+            "NETSRC-E7FAF7D00A8A#L67",
+            "NETSRC-E7FAF7D00A8A#L68",
+            "NETSRC-E7FAF7D00A8A#L69",
+            "NETSRC-E7FAF7D00A8A#L70",
+            "NETSRC-E7FAF7D00A8A#L71"
+          ],
+          "features": {
+            "connection_count": 7,
+            "distinct_destination_port_count": 7,
+            "destination_port_diversity_ratio": 1.0,
+            "rej_fraction": 1.0,
+            "event_span_seconds": 0.612643,
+            "median_interarrival_seconds": 0.10184
+          }
+        }
+      ]
+    }
+  ]
+}
