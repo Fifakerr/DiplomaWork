@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "group_id": "network-val-20261128-nd03-run01",
+  "packet": "docs/NETWORK_ND03_REVIEW_PACKET_2026-11-29.md",
+  "provenance": "User-forwarded colleague response; user confirmed the colleague saw only the ND03 packet, without assistant example labels, construction labels, rule outputs, or feature vectors, and that the reviewer ID and UTC time apply to all six cases. Reviewer identity and packet access were not independently verified by the project.",
+  "reviews": [
+    {
+      "observation_id": "ND03-A",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-28T20:19:20Z",
+      "label": "benign",
+      "basis": "25 завершённых соединений (`SF`) к двум временным сервисам соответствуют разрешённому действию оператора."
+    },
+    {
+      "observation_id": "ND03-B",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-28T20:19:20Z",
+      "label": "benign_unusual",
+      "basis": "Eight rejected connections (`REJ`) targeted consecutive local ports 29300–29307 within approximately 0.73 seconds. The pattern resembles a fast port scan, but the operator record identifies it as an authorised inventory."
+    },
+    {
+      "observation_id": "ND03-C",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-28T20:19:20Z",
+      "label": "benign_unusual",
+      "basis": "Eleven rejected connections targeted consecutive local ports 29400–29410 over approximately 27.2 seconds. The medium-paced scanning pattern matches the operator's documented authorised inventory."
+    },
+    {
+      "observation_id": "ND03-D",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-28T20:19:20Z",
+      "label": "simulated_attack",
+      "basis": "Eleven rejected connections targeted consecutive local ports 29500–29510 over approximately 27.5 seconds. The network activity matches the operator's documented controlled simulation of an unauthorised medium-paced port sweep."
+    },
+    {
+      "observation_id": "ND03-E",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-28T20:19:20Z",
+      "label": "simulated_attack",
+      "basis": "Девять отклонённых соединений подтверждают медленную учебную имитацию, описанную оператором."
+    },
+    {
+      "observation_id": "ND03-F",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-28T20:19:20Z",
+      "label": "simulated_attack",
+      "basis": "Семь быстрых отклонённых соединений подтверждают описанную оператором учебную имитацию."
+    }
+  ]
+}

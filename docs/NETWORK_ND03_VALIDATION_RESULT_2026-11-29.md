@@ -31,10 +31,28 @@ ND03-C and ND03-D have nearly identical connection count, port diversity,
 `REJ` fraction, event span, and median interarrival despite opposite
 authorisation contexts. Their network metadata does not establish intent.
 
-The table compares outcomes with **predeclared construction labels** only.
-Independent second-review labels are pending. Under those construction
-labels, ND03-B and ND03-C are alerts on permitted inventories, while ND03-E
-and ND03-F are non-alerts on simulated sweeps. ND03 is a six-episode,
-deliberately selected challenge group on the same VM as development. It is
-not a held-out test and cannot yield an operational accuracy estimate.
-Do not fit a model, tune a threshold, or revise features using ND03.
+The table compares outcomes with **predeclared construction labels**.
+Under those labels, ND03-B and ND03-C are alerts on permitted inventories,
+while ND03-E and ND03-F are non-alerts on simulated sweeps. ND03 is a
+six-episode, deliberately selected challenge group on the same VM as
+development. It is not a held-out test and cannot yield an operational
+accuracy estimate. Do not fit a model, tune a threshold, or revise features
+using ND03.
+
+## Independent scenario review
+
+On 29 November 2026, the user forwarded a colleague's six labels and written
+bases. The user confirmed that the colleague saw only the ND03 packet,
+without the assistant's example table, construction labels, rule outputs,
+or feature vectors, and that `reviewer` and `2026-11-28T20:19:20Z` apply to
+all six cases. The responses are transcribed verbatim in
+`tests/fixtures/network_nd03_second_review_2026-11-28.json`. The colleague's
+identity and actual packet access were not independently verified by the
+project.
+
+All six second-review labels agree with the predeclared construction labels.
+This checks interpretation of the controlled scenarios against operator
+records and Zeek rows. It does not establish operational ground truth or a
+detector accuracy rate. The frozen-rule contrasts above remain descriptive;
+the reviewer did not see them while assigning labels, according to the
+user's confirmation.

@@ -54,6 +54,6 @@ authorisation contexts; the same is true for ND02-C and ND02-E. Thus the
 available network metadata cannot establish the operator's authorisation.
 These eight selected episodes are insufficient for a meaningful network ML
 fit or accuracy estimate. ND03 is likewise a small selected challenge set;
-its independent scenario review is pending. A future ML candidate must
-receive only the `features` object, with group boundaries kept intact for
-evaluation. The validation group must not be used for fitting.
+its six scenario labels have a user-forwarded second review. A future ML
+candidate must receive only the `features` object, with group boundaries
+kept intact for evaluation. The validation group must not be used for fitting.

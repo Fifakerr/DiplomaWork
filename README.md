@@ -156,5 +156,5 @@ The separately preassigned ND03 validation capture is documented in
 `docs/NETWORK_ND03_CAPTURE_RESULT_2026-11-29.md`; its frozen rule and feature
 replay is in `docs/NETWORK_ND03_VALIDATION_RESULT_2026-11-29.md`. The
 reviewer-only packet is `docs/NETWORK_ND03_REVIEW_PACKET_2026-11-29.md`.
-ND03 is excluded from the default development feature command and has no
-independent second-review labels yet.
+ND03 is excluded from the default development feature command. A user-forwarded
+second review of all six scenarios is recorded separately from detector output.
