@@ -36,3 +36,11 @@ flowchart TD
 **Interfaces.** Event: ID, case, source, event/ingest time, optional entity, raw reference, schema version. Detector result: observation ID, window, detector/version, score type, status and evidence IDs. Hybrid finding: finding ID, both detector references, policy version, priority and reasons. Analyst review: finding ID, decision, timestamp and reviewer; keep separate from verified labels.
 
 **Deployment boundary.** This diagram is logical, not a claim of existing code or installed services. Start with synthetic SSH records and a small rule test; add actual telemetry, ML and application services incrementally. Use an authorised lab, minimise personal data, and verify resource requirements before selecting hosts.
+
+**Current offline interface (30 November 2026).** `unified_offline_dashboard.py`
+renders a single local HTML page from committed SSH and network detector
+snapshots. It verifies source hashes and shows source-line evidence without
+loading scenario labels. SSH has its existing OR fusion result; network shows
+the rule and ML candidate independently. This page is a read-only
+demonstration, not the API, database, analyst feedback workflow, or network
+fusion shown in the proposed diagram.

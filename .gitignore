@@ -2,3 +2,4 @@ __pycache__/
 *.py[cod]
 .venv/
 /lab_inbox/
+/demo/unified_offline_dashboard/chrome_preview_profile/

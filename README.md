@@ -179,3 +179,19 @@ the frozen rule matched seven. See
 and [the offline analyst view](demo/network_first_candidate/report.html).
 The selected single-VM data and absence of a held-out group preclude an
 operational accuracy claim.
+
+## Combined offline analyst view
+
+Regenerate one self-contained, read-only HTML screen for both cases from the
+committed detector outputs and source fixtures:
+
+```powershell
+& (Get-Command python,python3 -All | Where-Object { $_.Source -notlike '*\WindowsApps\*' } | Select-Object -First 1 -ExpandProperty Source) -B unified_offline_dashboard.py --output demo/unified_offline_dashboard/report.html
+```
+
+Open [the combined dashboard](demo/unified_offline_dashboard/report.html)
+locally. It shows all 15 SSH and 14 network episodes, separate rule and ML
+outputs, versions, disagreements, and clickable source-line evidence. SSH
+retains its existing OR fusion result. Network has no fusion policy yet.
+The view reads no evaluation-label files and starts no service. See
+[the demonstration guide](docs/UNIFIED_OFFLINE_DASHBOARD_2026-11-30.md).
