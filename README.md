@@ -193,8 +193,20 @@ At the fixed threshold 0.5, the model matched none of the 14 selected cases;
 the frozen rule matched seven. See
 [the first network ML result](docs/NETWORK_FIRST_ML_RESULT_2026-11-30.md)
 and [the offline analyst view](demo/network_first_candidate/report.html).
-The selected single-VM data and absence of a held-out group preclude an
-operational accuracy claim.
+The selected single-VM data and absence of a held-out group at the time of
+this comparison preclude an operational accuracy claim.
+
+## Prospectively declared challenge groups
+
+Four new groups, two SSH and two network, with five cases each are fixed in
+[the pre-capture plan](docs/HELDOUT_FOUR_GROUP_PLAN_2026-11-30.md). Exact
+detector-code hashes and the baseline commit are in
+`plans/heldout_freeze_2026-11-30.json`. The two raw network PCAPs and their
+receipts are already retained outside Git on V:; see
+[the source-stage record](docs/NETWORK_HOLDOUT_CAPTURE_2026-11-30.md).
+SSH source capture, Zeek extraction, independent reviews, and the one-time
+held-out comparison are separate pending steps. The new groups are excluded
+from the current model fit and existing dashboard.
 
 ## Combined offline analyst view
 
