@@ -217,7 +217,8 @@ def _write_receipt(path, receipt):
     path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def capture(plan, *, plan_bytes, output_root, start_ssh=False, previous_receipt=None):
+def capture(plan, *, plan_bytes, output_root, start_ssh=False, previous_receipt=None,
+            sudo_password=None, user_passwords=None):
     if os.name != "posix":
         raise RuntimeError("live capture must run inside Linux/Kali")
     local_now = datetime.now().astimezone()
@@ -247,11 +248,15 @@ def capture(plan, *, plan_bytes, output_root, start_ssh=False, previous_receipt=
             raise ValueError("previous receipt's last episode is incomplete")
         last_end = datetime.fromisoformat(last["action_end_utc"].replace("Z", "+00:00"))
 
-    sudo_password = getpass.getpass("Kali sudo password (not saved): ")
-    user_passwords = {
-        user: getpass.getpass(f"SSH password for {user} (not saved): ")
-        for user in dict.fromkeys(ep["user"] for ep in plan["episodes"])
-    }
+    if sudo_password is None:
+        sudo_password = getpass.getpass("Kali sudo password (not saved): ")
+    if user_passwords is None:
+        user_passwords = {
+            user: getpass.getpass(f"SSH password for {user} (not saved): ")
+            for user in dict.fromkeys(ep["user"] for ep in plan["episodes"])
+        }
+    if not all(user_passwords.get(ep["user"]) for ep in plan["episodes"]):
+        raise ValueError("password missing for a planned SSH user")
     group_dir.mkdir(parents=True, exist_ok=False)
     (group_dir / "plan.json").write_bytes(plan_bytes)
     receipt = {

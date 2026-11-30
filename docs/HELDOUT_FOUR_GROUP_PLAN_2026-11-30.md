@@ -33,6 +33,26 @@ uncertain and exclude it from labelled metrics; retain the original source.
 
 ## Capture and source freeze
 
+The host added two temporary VirtualBox shared folders to the running Kali
+VM: `DiplomaProject` (read-only, backed by `V:/DIPLOMA`) and `DiplomaInbox`
+(writable, backed by ignored `V:/DIPLOMA/lab_inbox`). After confirming their
+guest mount points, the paired runners need only two live capture commands:
+
+```sh
+sudo python3 -B /media/sf_DiplomaProject/capture_network_holdout_pair.py
+python3 -B /media/sf_DiplomaProject/capture_ssh_holdout_pair.py
+```
+
+The SSH runner asks once for the Kali sudo password and once for the SSH
+password, holds both in memory for the two groups, and writes neither to a
+file nor to process arguments. The network command uses Kali's `sudo` prompt.
+The SSH pair needs roughly 46 minutes because its ten episodes are separated
+by nine mandatory gaps of at least 301 seconds. Keep the guest on during the
+run and do not start unrelated SSH activity. After each pair, copy its two
+group directories from `/home/kali/network-capture-raw/` or
+`/home/kali/ssh-capture-raw/` to `/media/sf_DiplomaInbox/`; the host source
+files then reside on V: outside Git.
+
 1. Run each plan's dry run. Keep both raw and sanitised SSH journals and the
    raw network PCAP and receipts under `V:/DIPLOMA/lab_inbox/`, which Git
    ignores. `capture_ssh_lab.py` writes to the guest first and retains one
