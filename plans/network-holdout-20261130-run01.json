@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "group_id": "network-holdout-20261130-run01",
+  "split": "held_out_test",
+  "prepared_at_utc": "2026-11-30T13:22:27Z",
+  "episodes": [
+    {"case_id": "NH01-A", "kind": "service", "start_port": 30980, "count": 18, "pause_seconds": 0.04, "label": "benign", "action_note": "Authorised connections to two temporary local services."},
+    {"case_id": "NH01-B", "kind": "rejected", "start_port": 31000, "count": 6, "pause_seconds": 0.10, "label": "benign_unusual", "action_note": "Authorised fast inventory of six consecutive closed local ports."},
+    {"case_id": "NH01-C", "kind": "rejected", "start_port": 31100, "count": 9, "pause_seconds": 0.10, "label": "benign_unusual", "action_note": "Authorised fast inventory of nine consecutive closed local ports."},
+    {"case_id": "NH01-D", "kind": "rejected", "start_port": 31200, "count": 6, "pause_seconds": 0.10, "label": "simulated_attack", "action_note": "Controlled simulation of an unauthorised fast sweep of six closed local ports."},
+    {"case_id": "NH01-E", "kind": "rejected", "start_port": 31300, "count": 9, "pause_seconds": 0.10, "label": "simulated_attack", "action_note": "Controlled simulation of an unauthorised fast sweep of nine closed local ports."}
+  ]
+}

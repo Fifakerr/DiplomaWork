@@ -7,6 +7,10 @@ nothing. Copy it and `split_policy.py` into the same directory in Kali.
 
 Prepare a UTF-8 JSON plan before capture. Give each group the next date-based
 sequential ID and calculate its split with `python3 split_policy.py <group_id>`.
+The two explicitly predeclared held-out challenge groups in
+`HELDOUT_FOUR_GROUP_PLAN_2026-11-30.md` instead use the sequential
+`ssh-holdout-YYYYMMDD-runNN` names recorded there. This exception is fixed
+before capture and must not be used to reassign an existing group.
 Record the operator's scenario label and basis before opening a rule result.
 For example, replace every value below with the actual next group, date,
 accounts, aliases, and action records:

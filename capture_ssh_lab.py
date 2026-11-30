@@ -20,14 +20,13 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from split_policy import expected_split_for_group
+from split_policy import capture_date_for_group, expected_split_for_group
 
 
 MIN_GAP_SECONDS = 301
 MAX_ACTION_SECONDS = 240
 _SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*\Z")
 _SAFE_ALIAS = re.compile(r"[A-Za-z][A-Za-z0-9_-]*\Z")
-_NEW_GROUP = re.compile(r"ssh-\d{8}-run\d{2}\Z")
 _LABELS = {"benign", "benign_unusual", "simulated_attack", "uncertain"}
 
 
@@ -50,8 +49,7 @@ def validate_plan(plan):
     if plan.get("schema_version") != 1:
         raise ValueError("unsupported plan schema_version")
     group = plan.get("group_id")
-    if not isinstance(group, str) or not _NEW_GROUP.fullmatch(group):
-        raise ValueError("invalid group_id")
+    capture_date_for_group(group)
     expected = expected_split_for_group(group)
     if plan.get("split") != expected:
         raise ValueError(f"{group} must be assigned to {expected}")
@@ -223,7 +221,8 @@ def capture(plan, *, plan_bytes, output_root, start_ssh=False, previous_receipt=
     if os.name != "posix":
         raise RuntimeError("live capture must run inside Linux/Kali")
     local_now = datetime.now().astimezone()
-    if plan["group_id"][4:12] != local_now.strftime("%Y%m%d"):
+    group_date = capture_date_for_group(plan["group_id"])
+    if group_date != local_now.strftime("%Y%m%d"):
         raise ValueError("group_id date must equal the guest's local capture date")
     if _utc(plan["prepared_at_utc"]) >= datetime.now(timezone.utc):
         raise ValueError("plan must be prepared before capture")
@@ -280,7 +279,7 @@ def capture(plan, *, plan_bytes, output_root, start_ssh=False, previous_receipt=
         previous_end = None
         for episode in plan["episodes"]:
             now_local = datetime.now().astimezone()
-            if now_local.strftime("%Y%m%d") != plan["group_id"][4:12]:
+            if now_local.strftime("%Y%m%d") != group_date:
                 raise RuntimeError("guest local date changed during capture")
             if now_local.strftime("%z") != receipt["local_utc_offset"]:
                 raise RuntimeError("guest UTC offset changed during capture")
@@ -309,7 +308,7 @@ def capture(plan, *, plan_bytes, output_root, start_ssh=False, previous_receipt=
                         raise RuntimeError(f"wrong-password SSH exited {code}, expected 255")
                     timing_error = action_timing_error(
                         started, datetime.now().astimezone(),
-                        group_date=plan["group_id"][4:12],
+                        group_date=group_date,
                         utc_offset=receipt["local_utc_offset"],
                     )
                     if timing_error:
@@ -324,7 +323,7 @@ def capture(plan, *, plan_bytes, output_root, start_ssh=False, previous_receipt=
             previous_end = time.monotonic()
             record["action_end_utc"] = _iso_utc(action_end)
             timing_error = action_timing_error(
-                started, action_end, group_date=plan["group_id"][4:12],
+                started, action_end, group_date=group_date,
                 utc_offset=receipt["local_utc_offset"],
             )
             if timing_error:

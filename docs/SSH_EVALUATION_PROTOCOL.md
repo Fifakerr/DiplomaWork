@@ -149,6 +149,14 @@ The object above is a format example, not a completed review.
   final comparison once on those episodes. Never split the lines or events of
   one episode across sets. Synthetic examples remain development checks and
   are excluded from held-out metrics.
+- The two prospectively declared challenge groups in
+  `docs/HELDOUT_FOUR_GROUP_PLAN_2026-11-30.md` use
+  `ssh-holdout-20261130-run01` and `ssh-holdout-20261130-run02`. Their
+  `held_out_test` assignment is fixed by the explicit prefix before capture;
+  it is not selected through the hash buckets above. They must not be
+  renamed, reassigned, used for tuning, or represented as a random sample.
+  `split_policy.py` validates both naming schemes. Future ordinary captures
+  continue to use sequential `ssh-YYYYMMDD-runNN` names and hash assignment.
 - Before reporting any rate, require independently reviewed and resolved
   labels, nonempty positive and negative classes in the relevant set, enough
   separate capture groups to support the claim, and the same episode units

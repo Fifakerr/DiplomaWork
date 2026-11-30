@@ -3,7 +3,7 @@ import sys
 import unittest
 
 from evaluate_rules import PROJECT_ROOT
-from split_policy import expected_split_for_group
+from split_policy import capture_date_for_group, expected_split_for_group
 
 
 class SplitPolicyTests(unittest.TestCase):
@@ -18,8 +18,12 @@ class SplitPolicyTests(unittest.TestCase):
             "development", expected_split_for_group("synthetic-counterexamples-2026-11-18")
         )
 
+    def test_prospectively_declared_holdout_names(self):
+        self.assertEqual("held_out_test", expected_split_for_group("ssh-holdout-20261130-run01"))
+        self.assertEqual("20261130", capture_date_for_group("ssh-holdout-20261130-run02"))
+
     def test_invalid_group_names_are_rejected(self):
-        for group_id in ("ssh-20260230-run01", "ssh-20261122-run1", "another-group", None):
+        for group_id in ("ssh-20260230-run01", "ssh-holdout-20260230-run01", "ssh-20261122-run1", "another-group", None):
             with self.subTest(group_id=group_id), self.assertRaises(ValueError):
                 expected_split_for_group(group_id)
 

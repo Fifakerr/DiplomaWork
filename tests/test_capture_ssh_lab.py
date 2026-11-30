@@ -33,6 +33,12 @@ def sample_plan():
 
 
 class CapturePlanningTests(unittest.TestCase):
+    def test_declared_holdout_plan_passes_without_reassigning_hash_groups(self):
+        plan = sample_plan()
+        plan["group_id"] = "ssh-holdout-20261130-run01"
+        plan["split"] = "held_out_test"
+        self.assertEqual("held_out_test", validate_plan(plan))
+
     def test_action_timing_rejects_a_gap_and_midnight_crossing(self):
         start = datetime.fromisoformat("2026-11-23T12:00:00-05:00")
         short_end = datetime.fromisoformat("2026-11-23T12:00:30-05:00")

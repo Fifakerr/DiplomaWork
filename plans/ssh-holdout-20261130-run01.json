@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "group_id": "ssh-holdout-20261130-run01",
+  "split": "held_out_test",
+  "prepared_at_utc": "2026-11-30T13:22:27Z",
+  "host_alias": "lab-host-h01",
+  "episodes": [
+    {"episode_id": "H01-A", "user": "kali", "user_alias": "labuser", "wrong_passwords": 0, "label": "benign", "action_note": "Authorised laboratory login with no password error."},
+    {"episode_id": "H01-B", "user": "kali", "user_alias": "labuser", "wrong_passwords": 1, "label": "benign", "action_note": "Authorised laboratory user makes one password typo, then logs in."},
+    {"episode_id": "H01-C", "user": "kali", "user_alias": "labuser", "wrong_passwords": 3, "label": "benign_unusual", "action_note": "Authorised laboratory user deliberately makes three password errors, then logs in."},
+    {"episode_id": "H01-D", "user": "kali", "user_alias": "labuser", "wrong_passwords": 2, "label": "simulated_attack", "action_note": "Controlled simulation of unauthorised credential guessing: two wrong passwords, then a correct one."},
+    {"episode_id": "H01-E", "user": "kali", "user_alias": "labuser", "wrong_passwords": 3, "label": "simulated_attack", "action_note": "Controlled simulation of unauthorised credential guessing: three wrong passwords, then a correct one."}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "prepared_at_utc": "2026-11-30T13:22:27Z",
+  "baseline_commit_before_capture": "c776034f24070ea3086c6994518a6c333168b498",
+  "planned_groups": [
+    "ssh-holdout-20261130-run01",
+    "ssh-holdout-20261130-run02",
+    "network-holdout-20261130-run01",
+    "network-holdout-20261130-run02"
+  ],
+  "detector_code_sha256": {
+    "ssh_parser.py": "e81df59836ebe555cffd0a15c3db5207cb555366b04ddc642b7d832afcbf98cb",
+    "ssh_rule.py": "01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+    "ssh_auth_features.py": "c7f7ee47382416540db2662968728339eba87980b37defb550b693e231f75742",
+    "ssh_auth_ml.py": "cd5b0e588939c21d58174dd1ccf8167b16265d1802996e1cdc6966a4238fa0e4",
+    "ssh_hybrid.py": "8a9a271bf1a1c6df68c76e656c9135049c1c5fb74bef0272e64b0b51362fa4e5",
+    "network_zeek.py": "5d9706d31726a596ee65f47222a90192c2b58b44bccd3971786916571eedc665",
+    "network_source.py": "eeb48ab527fc3c912071fe9b652b81edea0535be2c4f6155fa3cbe7c44e5f68f",
+    "network_rule.py": "27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+    "network_features.py": "e744a001424fa180530fd22744c22c833d4bdc0495d323cdcb8cf24fd790bea8",
+    "network_ml.py": "f9f5411b2c1357adfb65ff5d21517f9fa6b27db4e0f7b78e4153c8410cf41b65",
+    "network_first_candidate.py": "7984d0b37a46dfabb541dd35e8021a839bf3dd273a7c25b358a78617cfae9f9e",
+    "evaluate_rules.py": "93a71fe5b9b9910ce09a7e0d5a95b4123f8da1c474d7dd2ded8aea5a107bc705"
+  },
+  "score_gate": "No held-out detector or ML replay before capture source freeze, independent review, and a single declared evaluation command."
+}
