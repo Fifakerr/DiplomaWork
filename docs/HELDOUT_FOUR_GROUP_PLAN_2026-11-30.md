@@ -23,6 +23,10 @@ These values remain frozen.
 | `network-holdout-20261130-run01` | NH01-A..E | authorised service traffic; authorised 6/9-port inventories; simulated unauthorised 6/9-port sweeps |
 | `network-holdout-20261130-run02` | NH02-A..E | authorised service traffic; authorised slow 10-port and medium 7-port inventories; simulated unauthorised medium 7-port and slow 10-port sweeps |
 
+The two SSH plans require 9 and 14 failed password events, respectively,
+and one successful password event in each of the ten episodes. The two network
+plans require 48 and 56 TCP connection rows, respectively, for 104 total.
+
 The authorisation context is an operator construction record. A journal or
 Zeek row can corroborate the action but cannot prove whether it was
 authorised. Consequently each reviewer packet must include source rows and
