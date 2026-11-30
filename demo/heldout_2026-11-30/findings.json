@@ -1,0 +1,1229 @@
+{
+  "schema_version": 1,
+  "purpose": "label-free frozen detector output for four held-out challenge groups",
+  "baseline_commit_before_capture": "c776034f24070ea3086c6994518a6c333168b498",
+  "detector_code_sha256": {
+    "ssh_parser.py": "e81df59836ebe555cffd0a15c3db5207cb555366b04ddc642b7d832afcbf98cb",
+    "ssh_rule.py": "01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+    "ssh_auth_features.py": "c7f7ee47382416540db2662968728339eba87980b37defb550b693e231f75742",
+    "ssh_auth_ml.py": "cd5b0e588939c21d58174dd1ccf8167b16265d1802996e1cdc6966a4238fa0e4",
+    "ssh_hybrid.py": "8a9a271bf1a1c6df68c76e656c9135049c1c5fb74bef0272e64b0b51362fa4e5",
+    "network_zeek.py": "5d9706d31726a596ee65f47222a90192c2b58b44bccd3971786916571eedc665",
+    "network_source.py": "eeb48ab527fc3c912071fe9b652b81edea0535be2c4f6155fa3cbe7c44e5f68f",
+    "network_rule.py": "27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+    "network_features.py": "e744a001424fa180530fd22744c22c833d4bdc0495d323cdcb8cf24fd790bea8",
+    "network_ml.py": "f9f5411b2c1357adfb65ff5d21517f9fa6b27db4e0f7b78e4153c8410cf41b65",
+    "network_first_candidate.py": "7984d0b37a46dfabb541dd35e8021a839bf3dd273a7c25b358a78617cfae9f9e",
+    "evaluate_rules.py": "93a71fe5b9b9910ce09a7e0d5a95b4123f8da1c474d7dd2ded8aea5a107bc705"
+  },
+  "ssh_model_id": "ssh-logreg-v0-c3b754d454d7",
+  "network_model_id": "network-logreg-v0-1c383ff46070",
+  "scored_at_utc": "2026-11-30T15:14:57Z",
+  "cases": [
+    {
+      "case_id": "H01-A",
+      "group_id": "ssh-holdout-20261130-run01",
+      "modality": "ssh",
+      "source": "tests/fixtures/H01-A.log",
+      "source_sha256": "5d7af6da27d9990dd7673160bdc7a5fc0c2022b63d7f02a4242a30d30ee58762",
+      "source_id": "SRC-5D7AF6DA27D9",
+      "observation_id": "OBS-5D7AF6DA27D9",
+      "event_count": 1,
+      "skipped_source_line_count": 6,
+      "features": {
+        "failure_count_5m": 0,
+        "failure_span_seconds": 0.0,
+        "last_failure_gap_seconds": 0.0,
+        "distinct_connection_count_5m": 1
+      },
+      "rule": {
+        "observation_id": "OBS-5D7AF6DA27D9",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T13:32:01Z",
+        "window_end_utc": "2026-11-30T13:37:01Z",
+        "result_id": "OBS-5D7AF6DA27D9:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "observation_id": "OBS-5D7AF6DA27D9",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T13:32:01Z",
+        "window_end_utc": "2026-11-30T13:37:01Z",
+        "result_id": "OBS-5D7AF6DA27D9:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.023658459385643277,
+        "evidence_event_ids": [
+          "SRC-5D7AF6DA27D9#L5"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-5D7AF6DA27D9:ssh-or-v1",
+        "observation_id": "OBS-5D7AF6DA27D9",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-5D7AF6DA27D9:rule",
+        "ml_result_id": "OBS-5D7AF6DA27D9:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "case_id": "H01-B",
+      "group_id": "ssh-holdout-20261130-run01",
+      "modality": "ssh",
+      "source": "tests/fixtures/H01-B.log",
+      "source_sha256": "c0e6566e90d364604805a9bbfa482012a67213bf507487ee660d34e2dcba2d5e",
+      "source_id": "SRC-C0E6566E90D3",
+      "observation_id": "OBS-C0E6566E90D3",
+      "event_count": 2,
+      "skipped_source_line_count": 5,
+      "features": {
+        "failure_count_5m": 1,
+        "failure_span_seconds": 0.0,
+        "last_failure_gap_seconds": 1.0,
+        "distinct_connection_count_5m": 2
+      },
+      "rule": {
+        "observation_id": "OBS-C0E6566E90D3",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T13:37:06Z",
+        "window_end_utc": "2026-11-30T13:42:06Z",
+        "result_id": "OBS-C0E6566E90D3:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "observation_id": "OBS-C0E6566E90D3",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T13:37:06Z",
+        "window_end_utc": "2026-11-30T13:42:06Z",
+        "result_id": "OBS-C0E6566E90D3:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.1109460053498032,
+        "evidence_event_ids": [
+          "SRC-C0E6566E90D3#L3",
+          "SRC-C0E6566E90D3#L5"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-C0E6566E90D3:ssh-or-v1",
+        "observation_id": "OBS-C0E6566E90D3",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-C0E6566E90D3:rule",
+        "ml_result_id": "OBS-C0E6566E90D3:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "case_id": "H01-C",
+      "group_id": "ssh-holdout-20261130-run01",
+      "modality": "ssh",
+      "source": "tests/fixtures/H01-C.log",
+      "source_sha256": "5b6bdfe8579f4fd8b12b028765b824a56338e95f203b5ac8ecd04718f1ffc31e",
+      "source_id": "SRC-5B6BDFE8579F",
+      "observation_id": "OBS-5B6BDFE8579F",
+      "event_count": 4,
+      "skipped_source_line_count": 11,
+      "features": {
+        "failure_count_5m": 3,
+        "failure_span_seconds": 8.0,
+        "last_failure_gap_seconds": 1.0,
+        "distinct_connection_count_5m": 4
+      },
+      "rule": {
+        "observation_id": "OBS-5B6BDFE8579F",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T13:42:19Z",
+        "window_end_utc": "2026-11-30T13:47:19Z",
+        "result_id": "OBS-5B6BDFE8579F:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-5B6BDFE8579F#L3",
+          "SRC-5B6BDFE8579F#L7",
+          "SRC-5B6BDFE8579F#L11",
+          "SRC-5B6BDFE8579F#L13"
+        ]
+      },
+      "ml": {
+        "observation_id": "OBS-5B6BDFE8579F",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T13:42:19Z",
+        "window_end_utc": "2026-11-30T13:47:19Z",
+        "result_id": "OBS-5B6BDFE8579F:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.7186757868002888,
+        "evidence_event_ids": [
+          "SRC-5B6BDFE8579F#L3",
+          "SRC-5B6BDFE8579F#L7",
+          "SRC-5B6BDFE8579F#L11",
+          "SRC-5B6BDFE8579F#L13"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-5B6BDFE8579F:ssh-or-v1",
+        "observation_id": "OBS-5B6BDFE8579F",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-5B6BDFE8579F:rule",
+        "ml_result_id": "OBS-5B6BDFE8579F:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-5B6BDFE8579F#L3",
+          "SRC-5B6BDFE8579F#L7",
+          "SRC-5B6BDFE8579F#L11",
+          "SRC-5B6BDFE8579F#L13"
+        ]
+      }
+    },
+    {
+      "case_id": "H01-D",
+      "group_id": "ssh-holdout-20261130-run01",
+      "modality": "ssh",
+      "source": "tests/fixtures/H01-D.log",
+      "source_sha256": "48b7aa2423c2e5dc34a7464255bf132dfdffe623880f5c6ffe93b7352899ec2d",
+      "source_id": "SRC-48B7AA2423C2",
+      "observation_id": "OBS-48B7AA2423C2",
+      "event_count": 3,
+      "skipped_source_line_count": 7,
+      "features": {
+        "failure_count_5m": 2,
+        "failure_span_seconds": 2.0,
+        "last_failure_gap_seconds": 1.0,
+        "distinct_connection_count_5m": 3
+      },
+      "rule": {
+        "observation_id": "OBS-48B7AA2423C2",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T13:47:26Z",
+        "window_end_utc": "2026-11-30T13:52:26Z",
+        "result_id": "OBS-48B7AA2423C2:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "observation_id": "OBS-48B7AA2423C2",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T13:47:26Z",
+        "window_end_utc": "2026-11-30T13:52:26Z",
+        "result_id": "OBS-48B7AA2423C2:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.3721619172839099,
+        "evidence_event_ids": [
+          "SRC-48B7AA2423C2#L2",
+          "SRC-48B7AA2423C2#L6",
+          "SRC-48B7AA2423C2#L8"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-48B7AA2423C2:ssh-or-v1",
+        "observation_id": "OBS-48B7AA2423C2",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-48B7AA2423C2:rule",
+        "ml_result_id": "OBS-48B7AA2423C2:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "case_id": "H01-E",
+      "group_id": "ssh-holdout-20261130-run01",
+      "modality": "ssh",
+      "source": "tests/fixtures/H01-E.log",
+      "source_sha256": "592d9132b4932d1df4857c161c3ebd2087161497d7bd4f88aa4ed030bad234cf",
+      "source_id": "SRC-592D9132B493",
+      "observation_id": "OBS-592D9132B493",
+      "event_count": 4,
+      "skipped_source_line_count": 10,
+      "features": {
+        "failure_count_5m": 3,
+        "failure_span_seconds": 5.0,
+        "last_failure_gap_seconds": 1.0,
+        "distinct_connection_count_5m": 4
+      },
+      "rule": {
+        "observation_id": "OBS-592D9132B493",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T13:52:35Z",
+        "window_end_utc": "2026-11-30T13:57:35Z",
+        "result_id": "OBS-592D9132B493:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-592D9132B493#L2",
+          "SRC-592D9132B493#L6",
+          "SRC-592D9132B493#L10",
+          "SRC-592D9132B493#L12"
+        ]
+      },
+      "ml": {
+        "observation_id": "OBS-592D9132B493",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T13:52:35Z",
+        "window_end_utc": "2026-11-30T13:57:35Z",
+        "result_id": "OBS-592D9132B493:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.7331926164328617,
+        "evidence_event_ids": [
+          "SRC-592D9132B493#L2",
+          "SRC-592D9132B493#L6",
+          "SRC-592D9132B493#L10",
+          "SRC-592D9132B493#L12"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-592D9132B493:ssh-or-v1",
+        "observation_id": "OBS-592D9132B493",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-592D9132B493:rule",
+        "ml_result_id": "OBS-592D9132B493:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-592D9132B493#L2",
+          "SRC-592D9132B493#L6",
+          "SRC-592D9132B493#L10",
+          "SRC-592D9132B493#L12"
+        ]
+      }
+    },
+    {
+      "case_id": "H02-A",
+      "group_id": "ssh-holdout-20261130-run02",
+      "modality": "ssh",
+      "source": "tests/fixtures/H02-A.log",
+      "source_sha256": "6305991daece58c095266abab796c0ebc415218a74a9306c0bca86b3615ac636",
+      "source_id": "SRC-6305991DAECE",
+      "observation_id": "OBS-6305991DAECE",
+      "event_count": 2,
+      "skipped_source_line_count": 5,
+      "features": {
+        "failure_count_5m": 0,
+        "failure_span_seconds": 0.0,
+        "last_failure_gap_seconds": 0.0,
+        "distinct_connection_count_5m": 1
+      },
+      "rule": {
+        "observation_id": "OBS-6305991DAECE",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T13:57:38Z",
+        "window_end_utc": "2026-11-30T14:02:38Z",
+        "result_id": "OBS-6305991DAECE:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "observation_id": "OBS-6305991DAECE",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T13:57:38Z",
+        "window_end_utc": "2026-11-30T14:02:38Z",
+        "result_id": "OBS-6305991DAECE:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.023658459385643277,
+        "evidence_event_ids": [
+          "SRC-6305991DAECE#L5"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-6305991DAECE:ssh-or-v1",
+        "observation_id": "OBS-6305991DAECE",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-6305991DAECE:rule",
+        "ml_result_id": "OBS-6305991DAECE:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "case_id": "H02-B",
+      "group_id": "ssh-holdout-20261130-run02",
+      "modality": "ssh",
+      "source": "tests/fixtures/H02-B.log",
+      "source_sha256": "539904086ab6f555f50645aebe4a1783090b1cd45a02306dcff32d0020b58b9f",
+      "source_id": "SRC-539904086AB6",
+      "observation_id": "OBS-539904086AB6",
+      "event_count": 3,
+      "skipped_source_line_count": 7,
+      "features": {
+        "failure_count_5m": 2,
+        "failure_span_seconds": 4.0,
+        "last_failure_gap_seconds": 1.0,
+        "distinct_connection_count_5m": 3
+      },
+      "rule": {
+        "observation_id": "OBS-539904086AB6",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T14:02:47Z",
+        "window_end_utc": "2026-11-30T14:07:47Z",
+        "result_id": "OBS-539904086AB6:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "observation_id": "OBS-539904086AB6",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T14:02:47Z",
+        "window_end_utc": "2026-11-30T14:07:47Z",
+        "result_id": "OBS-539904086AB6:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.3608663567925328,
+        "evidence_event_ids": [
+          "SRC-539904086AB6#L2",
+          "SRC-539904086AB6#L6",
+          "SRC-539904086AB6#L8"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-539904086AB6:ssh-or-v1",
+        "observation_id": "OBS-539904086AB6",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-539904086AB6:rule",
+        "ml_result_id": "OBS-539904086AB6:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "case_id": "H02-C",
+      "group_id": "ssh-holdout-20261130-run02",
+      "modality": "ssh",
+      "source": "tests/fixtures/H02-C.log",
+      "source_sha256": "fa36cc06409a5d79b483116ddb051f647853d3d336b6a49b9c9b7f4c6283ba60",
+      "source_id": "SRC-FA36CC06409A",
+      "observation_id": "OBS-FA36CC06409A",
+      "event_count": 5,
+      "skipped_source_line_count": 13,
+      "features": {
+        "failure_count_5m": 4,
+        "failure_span_seconds": 12.0,
+        "last_failure_gap_seconds": 1.0,
+        "distinct_connection_count_5m": 5
+      },
+      "rule": {
+        "observation_id": "OBS-FA36CC06409A",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T14:08:03Z",
+        "window_end_utc": "2026-11-30T14:13:03Z",
+        "result_id": "OBS-FA36CC06409A:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-FA36CC06409A#L3",
+          "SRC-FA36CC06409A#L7",
+          "SRC-FA36CC06409A#L11",
+          "SRC-FA36CC06409A#L14",
+          "SRC-FA36CC06409A#L16"
+        ]
+      },
+      "ml": {
+        "observation_id": "OBS-FA36CC06409A",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T14:08:03Z",
+        "window_end_utc": "2026-11-30T14:13:03Z",
+        "result_id": "OBS-FA36CC06409A:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.9203719146196577,
+        "evidence_event_ids": [
+          "SRC-FA36CC06409A#L3",
+          "SRC-FA36CC06409A#L7",
+          "SRC-FA36CC06409A#L11",
+          "SRC-FA36CC06409A#L14",
+          "SRC-FA36CC06409A#L16"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-FA36CC06409A:ssh-or-v1",
+        "observation_id": "OBS-FA36CC06409A",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-FA36CC06409A:rule",
+        "ml_result_id": "OBS-FA36CC06409A:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-FA36CC06409A#L3",
+          "SRC-FA36CC06409A#L7",
+          "SRC-FA36CC06409A#L11",
+          "SRC-FA36CC06409A#L14",
+          "SRC-FA36CC06409A#L16"
+        ]
+      }
+    },
+    {
+      "case_id": "H02-D",
+      "group_id": "ssh-holdout-20261130-run02",
+      "modality": "ssh",
+      "source": "tests/fixtures/H02-D.log",
+      "source_sha256": "b54984acfa6ed9b8906439e859358925549383de94a8d13b8585a8679cde6155",
+      "source_id": "SRC-B54984ACFA6E",
+      "observation_id": "OBS-B54984ACFA6E",
+      "event_count": 4,
+      "skipped_source_line_count": 11,
+      "features": {
+        "failure_count_5m": 2,
+        "failure_span_seconds": 3.0,
+        "last_failure_gap_seconds": 5.0,
+        "distinct_connection_count_5m": 3
+      },
+      "rule": {
+        "observation_id": "OBS-B54984ACFA6E",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T14:13:14Z",
+        "window_end_utc": "2026-11-30T14:18:14Z",
+        "result_id": "OBS-B54984ACFA6E:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "observation_id": "OBS-B54984ACFA6E",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T14:13:14Z",
+        "window_end_utc": "2026-11-30T14:18:14Z",
+        "result_id": "OBS-B54984ACFA6E:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.39684591779481054,
+        "evidence_event_ids": [
+          "SRC-B54984ACFA6E#L3",
+          "SRC-B54984ACFA6E#L7",
+          "SRC-B54984ACFA6E#L13"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-B54984ACFA6E:ssh-or-v1",
+        "observation_id": "OBS-B54984ACFA6E",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-B54984ACFA6E:rule",
+        "ml_result_id": "OBS-B54984ACFA6E:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      }
+    },
+    {
+      "case_id": "H02-E",
+      "group_id": "ssh-holdout-20261130-run02",
+      "modality": "ssh",
+      "source": "tests/fixtures/H02-E.log",
+      "source_sha256": "8c1b7251afb9a79835f7bb70f01df090452642193859f12329428c1c45b2096b",
+      "source_id": "SRC-8C1B7251AFB9",
+      "observation_id": "OBS-8C1B7251AFB9",
+      "event_count": 5,
+      "skipped_source_line_count": 14,
+      "features": {
+        "failure_count_5m": 4,
+        "failure_span_seconds": 10.0,
+        "last_failure_gap_seconds": 2.0,
+        "distinct_connection_count_5m": 5
+      },
+      "rule": {
+        "observation_id": "OBS-8C1B7251AFB9",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T14:18:30Z",
+        "window_end_utc": "2026-11-30T14:23:30Z",
+        "result_id": "OBS-8C1B7251AFB9:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-8C1B7251AFB9#L3",
+          "SRC-8C1B7251AFB9#L7",
+          "SRC-8C1B7251AFB9#L11",
+          "SRC-8C1B7251AFB9#L15",
+          "SRC-8C1B7251AFB9#L17"
+        ]
+      },
+      "ml": {
+        "observation_id": "OBS-8C1B7251AFB9",
+        "case_type": "authentication",
+        "window_start_utc": "2026-11-30T14:18:30Z",
+        "window_end_utc": "2026-11-30T14:23:30Z",
+        "result_id": "OBS-8C1B7251AFB9:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.9260971216223246,
+        "evidence_event_ids": [
+          "SRC-8C1B7251AFB9#L3",
+          "SRC-8C1B7251AFB9#L7",
+          "SRC-8C1B7251AFB9#L11",
+          "SRC-8C1B7251AFB9#L15",
+          "SRC-8C1B7251AFB9#L17"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-8C1B7251AFB9:ssh-or-v1",
+        "observation_id": "OBS-8C1B7251AFB9",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-8C1B7251AFB9:rule",
+        "ml_result_id": "OBS-8C1B7251AFB9:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-8C1B7251AFB9#L3",
+          "SRC-8C1B7251AFB9#L7",
+          "SRC-8C1B7251AFB9#L11",
+          "SRC-8C1B7251AFB9#L15",
+          "SRC-8C1B7251AFB9#L17"
+        ]
+      }
+    },
+    {
+      "case_id": "NH01-A",
+      "group_id": "network-holdout-20261130-run01",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-11-30_run01_zeek_conn.jsonl",
+      "source_sha256": "a430df7b526094151320d351c781f908edac223d604448323136c78f658c4eec",
+      "pcap_sha256": "6b16fc14c1aede656b44d21bea024ec07471ec3f72ea6368badb3097498b4745",
+      "source_id": "NETSRC-A430DF7B5260",
+      "observation_id": "NH01-A",
+      "event_count": 18,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 18,
+        "distinct_destination_port_count": 2,
+        "destination_port_diversity_ratio": 0.111111,
+        "rej_fraction": 0.0,
+        "event_span_seconds": 0.716272,
+        "median_interarrival_seconds": 0.04202
+      },
+      "rule": {
+        "result_id": "NH01-A:network-rule",
+        "observation_id": "NH01-A",
+        "case_type": "network",
+        "window_start_utc": "2026-11-30T13:28:16Z",
+        "window_end_utc": "2026-11-30T13:28:17Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.10132606784430047,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-A430DF7B5260#L1",
+          "NETSRC-A430DF7B5260#L2",
+          "NETSRC-A430DF7B5260#L3",
+          "NETSRC-A430DF7B5260#L4",
+          "NETSRC-A430DF7B5260#L5",
+          "NETSRC-A430DF7B5260#L6",
+          "NETSRC-A430DF7B5260#L7",
+          "NETSRC-A430DF7B5260#L8",
+          "NETSRC-A430DF7B5260#L9",
+          "NETSRC-A430DF7B5260#L10",
+          "NETSRC-A430DF7B5260#L11",
+          "NETSRC-A430DF7B5260#L12",
+          "NETSRC-A430DF7B5260#L13",
+          "NETSRC-A430DF7B5260#L14",
+          "NETSRC-A430DF7B5260#L15",
+          "NETSRC-A430DF7B5260#L16",
+          "NETSRC-A430DF7B5260#L17",
+          "NETSRC-A430DF7B5260#L18"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      }
+    },
+    {
+      "case_id": "NH01-B",
+      "group_id": "network-holdout-20261130-run01",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-11-30_run01_zeek_conn.jsonl",
+      "source_sha256": "a430df7b526094151320d351c781f908edac223d604448323136c78f658c4eec",
+      "pcap_sha256": "6b16fc14c1aede656b44d21bea024ec07471ec3f72ea6368badb3097498b4745",
+      "source_id": "NETSRC-A430DF7B5260",
+      "observation_id": "NH01-B",
+      "event_count": 6,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 6,
+        "distinct_destination_port_count": 6,
+        "destination_port_diversity_ratio": 1.0,
+        "rej_fraction": 1.0,
+        "event_span_seconds": 0.510203,
+        "median_interarrival_seconds": 0.101857
+      },
+      "rule": {
+        "result_id": "NH01-B:network-rule",
+        "observation_id": "NH01-B",
+        "case_type": "network",
+        "window_start_utc": "2026-11-30T13:28:51Z",
+        "window_end_utc": "2026-11-30T13:28:53Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.42223433959853085,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-A430DF7B5260#L19",
+          "NETSRC-A430DF7B5260#L20",
+          "NETSRC-A430DF7B5260#L21",
+          "NETSRC-A430DF7B5260#L22",
+          "NETSRC-A430DF7B5260#L23",
+          "NETSRC-A430DF7B5260#L24"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      }
+    },
+    {
+      "case_id": "NH01-C",
+      "group_id": "network-holdout-20261130-run01",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-11-30_run01_zeek_conn.jsonl",
+      "source_sha256": "a430df7b526094151320d351c781f908edac223d604448323136c78f658c4eec",
+      "pcap_sha256": "6b16fc14c1aede656b44d21bea024ec07471ec3f72ea6368badb3097498b4745",
+      "source_id": "NETSRC-A430DF7B5260",
+      "observation_id": "NH01-C",
+      "event_count": 9,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 9,
+        "distinct_destination_port_count": 9,
+        "destination_port_diversity_ratio": 1.0,
+        "rej_fraction": 1.0,
+        "event_span_seconds": 0.820883,
+        "median_interarrival_seconds": 0.101267
+      },
+      "rule": {
+        "result_id": "NH01-C:network-rule",
+        "observation_id": "NH01-C",
+        "case_type": "network",
+        "window_start_utc": "2026-11-30T13:29:27Z",
+        "window_end_utc": "2026-11-30T13:29:29Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "NETSRC-A430DF7B5260#L25",
+          "NETSRC-A430DF7B5260#L26",
+          "NETSRC-A430DF7B5260#L27",
+          "NETSRC-A430DF7B5260#L28",
+          "NETSRC-A430DF7B5260#L29",
+          "NETSRC-A430DF7B5260#L30",
+          "NETSRC-A430DF7B5260#L31",
+          "NETSRC-A430DF7B5260#L32"
+        ]
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.44075539736531194,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-A430DF7B5260#L25",
+          "NETSRC-A430DF7B5260#L26",
+          "NETSRC-A430DF7B5260#L27",
+          "NETSRC-A430DF7B5260#L28",
+          "NETSRC-A430DF7B5260#L29",
+          "NETSRC-A430DF7B5260#L30",
+          "NETSRC-A430DF7B5260#L31",
+          "NETSRC-A430DF7B5260#L32",
+          "NETSRC-A430DF7B5260#L33"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      }
+    },
+    {
+      "case_id": "NH01-D",
+      "group_id": "network-holdout-20261130-run01",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-11-30_run01_zeek_conn.jsonl",
+      "source_sha256": "a430df7b526094151320d351c781f908edac223d604448323136c78f658c4eec",
+      "pcap_sha256": "6b16fc14c1aede656b44d21bea024ec07471ec3f72ea6368badb3097498b4745",
+      "source_id": "NETSRC-A430DF7B5260",
+      "observation_id": "NH01-D",
+      "event_count": 6,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 6,
+        "distinct_destination_port_count": 6,
+        "destination_port_diversity_ratio": 1.0,
+        "rej_fraction": 1.0,
+        "event_span_seconds": 0.509707,
+        "median_interarrival_seconds": 0.10183
+      },
+      "rule": {
+        "result_id": "NH01-D:network-rule",
+        "observation_id": "NH01-D",
+        "case_type": "network",
+        "window_start_utc": "2026-11-30T13:30:03Z",
+        "window_end_utc": "2026-11-30T13:30:05Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.4222339522255652,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-A430DF7B5260#L34",
+          "NETSRC-A430DF7B5260#L35",
+          "NETSRC-A430DF7B5260#L36",
+          "NETSRC-A430DF7B5260#L37",
+          "NETSRC-A430DF7B5260#L38",
+          "NETSRC-A430DF7B5260#L39"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      }
+    },
+    {
+      "case_id": "NH01-E",
+      "group_id": "network-holdout-20261130-run01",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-11-30_run01_zeek_conn.jsonl",
+      "source_sha256": "a430df7b526094151320d351c781f908edac223d604448323136c78f658c4eec",
+      "pcap_sha256": "6b16fc14c1aede656b44d21bea024ec07471ec3f72ea6368badb3097498b4745",
+      "source_id": "NETSRC-A430DF7B5260",
+      "observation_id": "NH01-E",
+      "event_count": 9,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 9,
+        "distinct_destination_port_count": 9,
+        "destination_port_diversity_ratio": 1.0,
+        "rej_fraction": 1.0,
+        "event_span_seconds": 0.819483,
+        "median_interarrival_seconds": 0.1014
+      },
+      "rule": {
+        "result_id": "NH01-E:network-rule",
+        "observation_id": "NH01-E",
+        "case_type": "network",
+        "window_start_utc": "2026-11-30T13:30:39Z",
+        "window_end_utc": "2026-11-30T13:30:41Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "NETSRC-A430DF7B5260#L48",
+          "NETSRC-A430DF7B5260#L47",
+          "NETSRC-A430DF7B5260#L46",
+          "NETSRC-A430DF7B5260#L45",
+          "NETSRC-A430DF7B5260#L44",
+          "NETSRC-A430DF7B5260#L43",
+          "NETSRC-A430DF7B5260#L42",
+          "NETSRC-A430DF7B5260#L41"
+        ]
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.44075545142319017,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-A430DF7B5260#L40",
+          "NETSRC-A430DF7B5260#L41",
+          "NETSRC-A430DF7B5260#L42",
+          "NETSRC-A430DF7B5260#L43",
+          "NETSRC-A430DF7B5260#L44",
+          "NETSRC-A430DF7B5260#L45",
+          "NETSRC-A430DF7B5260#L46",
+          "NETSRC-A430DF7B5260#L47",
+          "NETSRC-A430DF7B5260#L48"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      }
+    },
+    {
+      "case_id": "NH02-A",
+      "group_id": "network-holdout-20261130-run02",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-11-30_run02_zeek_conn.jsonl",
+      "source_sha256": "fecbe5e7c2a0dfaf43b6620cceb6ceafc95f5ac8c67c3b9667a3c1a3ddb59a48",
+      "pcap_sha256": "9852875d91d00e00a2e294f72cf652c50d38a99fb1890746497115380e523ccc",
+      "source_id": "NETSRC-FECBE5E7C2A0",
+      "observation_id": "NH02-A",
+      "event_count": 22,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 22,
+        "distinct_destination_port_count": 2,
+        "destination_port_diversity_ratio": 0.090909,
+        "rej_fraction": 0.0,
+        "event_span_seconds": 0.877796,
+        "median_interarrival_seconds": 0.041263
+      },
+      "rule": {
+        "result_id": "NH02-A:network-rule",
+        "observation_id": "NH02-A",
+        "case_type": "network",
+        "window_start_utc": "2026-11-30T13:31:17Z",
+        "window_end_utc": "2026-11-30T13:31:18Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.09097083305501223,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-FECBE5E7C2A0#L1",
+          "NETSRC-FECBE5E7C2A0#L2",
+          "NETSRC-FECBE5E7C2A0#L3",
+          "NETSRC-FECBE5E7C2A0#L4",
+          "NETSRC-FECBE5E7C2A0#L5",
+          "NETSRC-FECBE5E7C2A0#L6",
+          "NETSRC-FECBE5E7C2A0#L7",
+          "NETSRC-FECBE5E7C2A0#L8",
+          "NETSRC-FECBE5E7C2A0#L9",
+          "NETSRC-FECBE5E7C2A0#L10",
+          "NETSRC-FECBE5E7C2A0#L11",
+          "NETSRC-FECBE5E7C2A0#L12",
+          "NETSRC-FECBE5E7C2A0#L13",
+          "NETSRC-FECBE5E7C2A0#L14",
+          "NETSRC-FECBE5E7C2A0#L15",
+          "NETSRC-FECBE5E7C2A0#L16",
+          "NETSRC-FECBE5E7C2A0#L17",
+          "NETSRC-FECBE5E7C2A0#L18",
+          "NETSRC-FECBE5E7C2A0#L19",
+          "NETSRC-FECBE5E7C2A0#L20",
+          "NETSRC-FECBE5E7C2A0#L21",
+          "NETSRC-FECBE5E7C2A0#L22"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      }
+    },
+    {
+      "case_id": "NH02-B",
+      "group_id": "network-holdout-20261130-run02",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-11-30_run02_zeek_conn.jsonl",
+      "source_sha256": "fecbe5e7c2a0dfaf43b6620cceb6ceafc95f5ac8c67c3b9667a3c1a3ddb59a48",
+      "pcap_sha256": "9852875d91d00e00a2e294f72cf652c50d38a99fb1890746497115380e523ccc",
+      "source_id": "NETSRC-FECBE5E7C2A0",
+      "observation_id": "NH02-B",
+      "event_count": 10,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 10,
+        "distinct_destination_port_count": 10,
+        "destination_port_diversity_ratio": 1.0,
+        "rej_fraction": 1.0,
+        "event_span_seconds": 36.011956,
+        "median_interarrival_seconds": 4.001434
+      },
+      "rule": {
+        "result_id": "NH02-B:network-rule",
+        "observation_id": "NH02-B",
+        "case_type": "network",
+        "window_start_utc": "2026-11-30T13:31:52Z",
+        "window_end_utc": "2026-11-30T13:32:33Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "NETSRC-FECBE5E7C2A0#L23",
+          "NETSRC-FECBE5E7C2A0#L24",
+          "NETSRC-FECBE5E7C2A0#L25",
+          "NETSRC-FECBE5E7C2A0#L26",
+          "NETSRC-FECBE5E7C2A0#L27",
+          "NETSRC-FECBE5E7C2A0#L28",
+          "NETSRC-FECBE5E7C2A0#L29",
+          "NETSRC-FECBE5E7C2A0#L30"
+        ]
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.48603612494617254,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-FECBE5E7C2A0#L23",
+          "NETSRC-FECBE5E7C2A0#L24",
+          "NETSRC-FECBE5E7C2A0#L25",
+          "NETSRC-FECBE5E7C2A0#L26",
+          "NETSRC-FECBE5E7C2A0#L27",
+          "NETSRC-FECBE5E7C2A0#L28",
+          "NETSRC-FECBE5E7C2A0#L29",
+          "NETSRC-FECBE5E7C2A0#L30",
+          "NETSRC-FECBE5E7C2A0#L31",
+          "NETSRC-FECBE5E7C2A0#L32"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      }
+    },
+    {
+      "case_id": "NH02-C",
+      "group_id": "network-holdout-20261130-run02",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-11-30_run02_zeek_conn.jsonl",
+      "source_sha256": "fecbe5e7c2a0dfaf43b6620cceb6ceafc95f5ac8c67c3b9667a3c1a3ddb59a48",
+      "pcap_sha256": "9852875d91d00e00a2e294f72cf652c50d38a99fb1890746497115380e523ccc",
+      "source_id": "NETSRC-FECBE5E7C2A0",
+      "observation_id": "NH02-C",
+      "event_count": 7,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 7,
+        "distinct_destination_port_count": 7,
+        "destination_port_diversity_ratio": 1.0,
+        "rej_fraction": 1.0,
+        "event_span_seconds": 16.210208,
+        "median_interarrival_seconds": 2.701747
+      },
+      "rule": {
+        "result_id": "NH02-C:network-rule",
+        "observation_id": "NH02-C",
+        "case_type": "network",
+        "window_start_utc": "2026-11-30T13:33:07Z",
+        "window_end_utc": "2026-11-30T13:33:27Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.45037468645417095,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-FECBE5E7C2A0#L33",
+          "NETSRC-FECBE5E7C2A0#L34",
+          "NETSRC-FECBE5E7C2A0#L35",
+          "NETSRC-FECBE5E7C2A0#L36",
+          "NETSRC-FECBE5E7C2A0#L37",
+          "NETSRC-FECBE5E7C2A0#L38",
+          "NETSRC-FECBE5E7C2A0#L39"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      }
+    },
+    {
+      "case_id": "NH02-D",
+      "group_id": "network-holdout-20261130-run02",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-11-30_run02_zeek_conn.jsonl",
+      "source_sha256": "fecbe5e7c2a0dfaf43b6620cceb6ceafc95f5ac8c67c3b9667a3c1a3ddb59a48",
+      "pcap_sha256": "9852875d91d00e00a2e294f72cf652c50d38a99fb1890746497115380e523ccc",
+      "source_id": "NETSRC-FECBE5E7C2A0",
+      "observation_id": "NH02-D",
+      "event_count": 7,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 7,
+        "distinct_destination_port_count": 7,
+        "destination_port_diversity_ratio": 1.0,
+        "rej_fraction": 1.0,
+        "event_span_seconds": 16.216366,
+        "median_interarrival_seconds": 2.701504
+      },
+      "rule": {
+        "result_id": "NH02-D:network-rule",
+        "observation_id": "NH02-D",
+        "case_type": "network",
+        "window_start_utc": "2026-11-30T13:34:01Z",
+        "window_end_utc": "2026-11-30T13:34:21Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.4503763501261737,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-FECBE5E7C2A0#L40",
+          "NETSRC-FECBE5E7C2A0#L41",
+          "NETSRC-FECBE5E7C2A0#L42",
+          "NETSRC-FECBE5E7C2A0#L43",
+          "NETSRC-FECBE5E7C2A0#L44",
+          "NETSRC-FECBE5E7C2A0#L45",
+          "NETSRC-FECBE5E7C2A0#L46"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      }
+    },
+    {
+      "case_id": "NH02-E",
+      "group_id": "network-holdout-20261130-run02",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-11-30_run02_zeek_conn.jsonl",
+      "source_sha256": "fecbe5e7c2a0dfaf43b6620cceb6ceafc95f5ac8c67c3b9667a3c1a3ddb59a48",
+      "pcap_sha256": "9852875d91d00e00a2e294f72cf652c50d38a99fb1890746497115380e523ccc",
+      "source_id": "NETSRC-FECBE5E7C2A0",
+      "observation_id": "NH02-E",
+      "event_count": 10,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 10,
+        "distinct_destination_port_count": 10,
+        "destination_port_diversity_ratio": 1.0,
+        "rej_fraction": 1.0,
+        "event_span_seconds": 36.015212,
+        "median_interarrival_seconds": 4.001324
+      },
+      "rule": {
+        "result_id": "NH02-E:network-rule",
+        "observation_id": "NH02-E",
+        "case_type": "network",
+        "window_start_utc": "2026-11-30T13:34:55Z",
+        "window_end_utc": "2026-11-30T13:35:36Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "NETSRC-FECBE5E7C2A0#L47",
+          "NETSRC-FECBE5E7C2A0#L48",
+          "NETSRC-FECBE5E7C2A0#L49",
+          "NETSRC-FECBE5E7C2A0#L50",
+          "NETSRC-FECBE5E7C2A0#L51",
+          "NETSRC-FECBE5E7C2A0#L52",
+          "NETSRC-FECBE5E7C2A0#L53",
+          "NETSRC-FECBE5E7C2A0#L54"
+        ]
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.4860371164234402,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-FECBE5E7C2A0#L47",
+          "NETSRC-FECBE5E7C2A0#L48",
+          "NETSRC-FECBE5E7C2A0#L49",
+          "NETSRC-FECBE5E7C2A0#L50",
+          "NETSRC-FECBE5E7C2A0#L51",
+          "NETSRC-FECBE5E7C2A0#L52",
+          "NETSRC-FECBE5E7C2A0#L53",
+          "NETSRC-FECBE5E7C2A0#L54",
+          "NETSRC-FECBE5E7C2A0#L55",
+          "NETSRC-FECBE5E7C2A0#L56"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      }
+    }
+  ]
+}

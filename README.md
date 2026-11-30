@@ -212,8 +212,17 @@ their 48 and 56 audited connection rows and reviewer packets are committed.
 The [independent review cover](docs/HELDOUT_REVIEW_COVER_2026-11-30.md)
 and four source packets are available as a five-file archive under ignored
 `lab_inbox/heldout-review-2026-11-30.zip` for forwarding to a reviewer.
-Independent reviews and the one-time held-out comparison remain pending.
-The new groups are excluded from the current model fit and existing dashboard.
+The user-forwarded review and one-time comparison are now recorded in
+[the held-out result](docs/HELDOUT_RESULT_2026-11-30.md). The first 18 review
+bases match an earlier assistant example verbatim, so the report qualifies
+the review's independence. The frozen SSH rule, ML, and OR fusion each yielded
+2 TP, 2 FP, 4 TN, and 2 FN on ten selected SSH cases. The network rule yielded
+the same counts on ten selected network cases; network ML matched none.
+These groups remain excluded from model fitting and the existing dashboard.
+The committed outputs are
+[`findings.json`](demo/heldout_2026-11-30/findings.json) and
+[`comparison.json`](demo/heldout_2026-11-30/comparison.json). The 20 opened
+cases are no longer untouched test data for future model revisions.
 
 ## Combined offline analyst view
 

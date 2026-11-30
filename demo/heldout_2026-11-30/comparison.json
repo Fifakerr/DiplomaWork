@@ -1,0 +1,639 @@
+{
+  "schema_version": 1,
+  "purpose": "descriptive selected-case comparison, not an operational accuracy estimate",
+  "review_provenance": "User-forwarded colleague response. User confirmed the colleague saw only the packet, without assistant example, construction labels, or detector results, and that reviewer ID and UTC time apply to all 20 cases. The project cannot independently verify identity or packet access. The first 18 basis strings exactly match an example the assistant gave the user before the user forwarded this response; this unexplained overlap limits the strength of the independence claim.",
+  "review_sha256": "8781860c1b5f7445083ff6ab34dbcd52ca161b44e49dbd34b98acc57e03c01de",
+  "summary": {
+    "ssh": {
+      "included": 10,
+      "excluded": 0,
+      "review_label_counts": {
+        "benign": 3,
+        "benign_unusual": 3,
+        "simulated_attack": 4
+      },
+      "detectors": {
+        "rule": {
+          "TP": 2,
+          "FP": 2,
+          "TN": 4,
+          "FN": 2
+        },
+        "ml": {
+          "TP": 2,
+          "FP": 2,
+          "TN": 4,
+          "FN": 2
+        },
+        "hybrid": {
+          "TP": 2,
+          "FP": 2,
+          "TN": 4,
+          "FN": 2
+        }
+      },
+      "rule_ml_disagreements": 0
+    },
+    "network": {
+      "included": 10,
+      "excluded": 0,
+      "review_label_counts": {
+        "benign": 2,
+        "benign_unusual": 4,
+        "simulated_attack": 4
+      },
+      "detectors": {
+        "rule": {
+          "TP": 2,
+          "FP": 2,
+          "TN": 4,
+          "FN": 2
+        },
+        "ml": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 6,
+          "FN": 4
+        }
+      },
+      "rule_ml_disagreements": 4
+    }
+  },
+  "cases": [
+    {
+      "case_id": "H01-A",
+      "group_id": "ssh-holdout-20261130-run01",
+      "modality": "ssh",
+      "review_label": "benign",
+      "construction_label": "benign",
+      "review_agrees_with_construction": true,
+      "review_basis": "Разрешённый вход без ошибок.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "no_match",
+      "rule_evidence_event_ids": [],
+      "ml_status": "no_match",
+      "ml_score": 0.023658459385643277,
+      "ml_evidence_event_ids": [
+        "SRC-5D7AF6DA27D9#L5"
+      ],
+      "hybrid_status": "no_finding",
+      "hybrid_evidence_event_ids": []
+    },
+    {
+      "case_id": "H01-B",
+      "group_id": "ssh-holdout-20261130-run01",
+      "modality": "ssh",
+      "review_label": "benign",
+      "construction_label": "benign",
+      "review_agrees_with_construction": true,
+      "review_basis": "Одна ошибка, затем разрешённый вход.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "no_match",
+      "rule_evidence_event_ids": [],
+      "ml_status": "no_match",
+      "ml_score": 0.1109460053498032,
+      "ml_evidence_event_ids": [
+        "SRC-C0E6566E90D3#L3",
+        "SRC-C0E6566E90D3#L5"
+      ],
+      "hybrid_status": "no_finding",
+      "hybrid_evidence_event_ids": []
+    },
+    {
+      "case_id": "H01-C",
+      "group_id": "ssh-holdout-20261130-run01",
+      "modality": "ssh",
+      "review_label": "benign_unusual",
+      "construction_label": "benign_unusual",
+      "review_agrees_with_construction": true,
+      "review_basis": "Три ошибки похожи на подбор, но действие разрешено.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "matched",
+      "rule_evidence_event_ids": [
+        "SRC-5B6BDFE8579F#L3",
+        "SRC-5B6BDFE8579F#L7",
+        "SRC-5B6BDFE8579F#L11",
+        "SRC-5B6BDFE8579F#L13"
+      ],
+      "ml_status": "matched",
+      "ml_score": 0.7186757868002888,
+      "ml_evidence_event_ids": [
+        "SRC-5B6BDFE8579F#L3",
+        "SRC-5B6BDFE8579F#L7",
+        "SRC-5B6BDFE8579F#L11",
+        "SRC-5B6BDFE8579F#L13"
+      ],
+      "hybrid_status": "finding",
+      "hybrid_evidence_event_ids": [
+        "SRC-5B6BDFE8579F#L3",
+        "SRC-5B6BDFE8579F#L7",
+        "SRC-5B6BDFE8579F#L11",
+        "SRC-5B6BDFE8579F#L13"
+      ]
+    },
+    {
+      "case_id": "H01-D",
+      "group_id": "ssh-holdout-20261130-run01",
+      "modality": "ssh",
+      "review_label": "simulated_attack",
+      "construction_label": "simulated_attack",
+      "review_agrees_with_construction": true,
+      "review_basis": "Две ошибки и вход в рамках имитации неразрешённого подбора.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "no_match",
+      "rule_evidence_event_ids": [],
+      "ml_status": "no_match",
+      "ml_score": 0.3721619172839099,
+      "ml_evidence_event_ids": [
+        "SRC-48B7AA2423C2#L2",
+        "SRC-48B7AA2423C2#L6",
+        "SRC-48B7AA2423C2#L8"
+      ],
+      "hybrid_status": "no_finding",
+      "hybrid_evidence_event_ids": []
+    },
+    {
+      "case_id": "H01-E",
+      "group_id": "ssh-holdout-20261130-run01",
+      "modality": "ssh",
+      "review_label": "simulated_attack",
+      "construction_label": "simulated_attack",
+      "review_agrees_with_construction": true,
+      "review_basis": "Та же имитация с тремя ошибками.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "matched",
+      "rule_evidence_event_ids": [
+        "SRC-592D9132B493#L2",
+        "SRC-592D9132B493#L6",
+        "SRC-592D9132B493#L10",
+        "SRC-592D9132B493#L12"
+      ],
+      "ml_status": "matched",
+      "ml_score": 0.7331926164328617,
+      "ml_evidence_event_ids": [
+        "SRC-592D9132B493#L2",
+        "SRC-592D9132B493#L6",
+        "SRC-592D9132B493#L10",
+        "SRC-592D9132B493#L12"
+      ],
+      "hybrid_status": "finding",
+      "hybrid_evidence_event_ids": [
+        "SRC-592D9132B493#L2",
+        "SRC-592D9132B493#L6",
+        "SRC-592D9132B493#L10",
+        "SRC-592D9132B493#L12"
+      ]
+    },
+    {
+      "case_id": "H02-A",
+      "group_id": "ssh-holdout-20261130-run02",
+      "modality": "ssh",
+      "review_label": "benign",
+      "construction_label": "benign",
+      "review_agrees_with_construction": true,
+      "review_basis": "Одна ошибка в отдельном подключении, затем разрешённый вход.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "no_match",
+      "rule_evidence_event_ids": [],
+      "ml_status": "no_match",
+      "ml_score": 0.023658459385643277,
+      "ml_evidence_event_ids": [
+        "SRC-6305991DAECE#L5"
+      ],
+      "hybrid_status": "no_finding",
+      "hybrid_evidence_event_ids": []
+    },
+    {
+      "case_id": "H02-B",
+      "group_id": "ssh-holdout-20261130-run02",
+      "modality": "ssh",
+      "review_label": "benign_unusual",
+      "construction_label": "benign_unusual",
+      "review_agrees_with_construction": true,
+      "review_basis": "Две намеренные ошибки разрешённого пользователя.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "no_match",
+      "rule_evidence_event_ids": [],
+      "ml_status": "no_match",
+      "ml_score": 0.3608663567925328,
+      "ml_evidence_event_ids": [
+        "SRC-539904086AB6#L2",
+        "SRC-539904086AB6#L6",
+        "SRC-539904086AB6#L8"
+      ],
+      "hybrid_status": "no_finding",
+      "hybrid_evidence_event_ids": []
+    },
+    {
+      "case_id": "H02-C",
+      "group_id": "ssh-holdout-20261130-run02",
+      "modality": "ssh",
+      "review_label": "benign_unusual",
+      "construction_label": "benign_unusual",
+      "review_agrees_with_construction": true,
+      "review_basis": "Четыре ошибки выглядят подозрительно, но действие разрешено.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "matched",
+      "rule_evidence_event_ids": [
+        "SRC-FA36CC06409A#L3",
+        "SRC-FA36CC06409A#L7",
+        "SRC-FA36CC06409A#L11",
+        "SRC-FA36CC06409A#L14",
+        "SRC-FA36CC06409A#L16"
+      ],
+      "ml_status": "matched",
+      "ml_score": 0.9203719146196577,
+      "ml_evidence_event_ids": [
+        "SRC-FA36CC06409A#L3",
+        "SRC-FA36CC06409A#L7",
+        "SRC-FA36CC06409A#L11",
+        "SRC-FA36CC06409A#L14",
+        "SRC-FA36CC06409A#L16"
+      ],
+      "hybrid_status": "finding",
+      "hybrid_evidence_event_ids": [
+        "SRC-FA36CC06409A#L3",
+        "SRC-FA36CC06409A#L7",
+        "SRC-FA36CC06409A#L11",
+        "SRC-FA36CC06409A#L14",
+        "SRC-FA36CC06409A#L16"
+      ]
+    },
+    {
+      "case_id": "H02-D",
+      "group_id": "ssh-holdout-20261130-run02",
+      "modality": "ssh",
+      "review_label": "simulated_attack",
+      "construction_label": "simulated_attack",
+      "review_agrees_with_construction": true,
+      "review_basis": "Три ошибки и вход в рамках учебной имитации подбора.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "no_match",
+      "rule_evidence_event_ids": [],
+      "ml_status": "no_match",
+      "ml_score": 0.39684591779481054,
+      "ml_evidence_event_ids": [
+        "SRC-B54984ACFA6E#L3",
+        "SRC-B54984ACFA6E#L7",
+        "SRC-B54984ACFA6E#L13"
+      ],
+      "hybrid_status": "no_finding",
+      "hybrid_evidence_event_ids": []
+    },
+    {
+      "case_id": "H02-E",
+      "group_id": "ssh-holdout-20261130-run02",
+      "modality": "ssh",
+      "review_label": "simulated_attack",
+      "construction_label": "simulated_attack",
+      "review_agrees_with_construction": true,
+      "review_basis": "Та же имитация с четырьмя ошибками.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "matched",
+      "rule_evidence_event_ids": [
+        "SRC-8C1B7251AFB9#L3",
+        "SRC-8C1B7251AFB9#L7",
+        "SRC-8C1B7251AFB9#L11",
+        "SRC-8C1B7251AFB9#L15",
+        "SRC-8C1B7251AFB9#L17"
+      ],
+      "ml_status": "matched",
+      "ml_score": 0.9260971216223246,
+      "ml_evidence_event_ids": [
+        "SRC-8C1B7251AFB9#L3",
+        "SRC-8C1B7251AFB9#L7",
+        "SRC-8C1B7251AFB9#L11",
+        "SRC-8C1B7251AFB9#L15",
+        "SRC-8C1B7251AFB9#L17"
+      ],
+      "hybrid_status": "finding",
+      "hybrid_evidence_event_ids": [
+        "SRC-8C1B7251AFB9#L3",
+        "SRC-8C1B7251AFB9#L7",
+        "SRC-8C1B7251AFB9#L11",
+        "SRC-8C1B7251AFB9#L15",
+        "SRC-8C1B7251AFB9#L17"
+      ]
+    },
+    {
+      "case_id": "NH01-A",
+      "group_id": "network-holdout-20261130-run01",
+      "modality": "network",
+      "review_label": "benign",
+      "construction_label": "benign",
+      "review_agrees_with_construction": true,
+      "review_basis": "Разрешённые соединения с двумя временными сервисами.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "no_match",
+      "rule_evidence_event_ids": [],
+      "ml_status": "no_match",
+      "ml_score": 0.10132606784430047,
+      "ml_evidence_event_ids": [
+        "NETSRC-A430DF7B5260#L1",
+        "NETSRC-A430DF7B5260#L2",
+        "NETSRC-A430DF7B5260#L3",
+        "NETSRC-A430DF7B5260#L4",
+        "NETSRC-A430DF7B5260#L5",
+        "NETSRC-A430DF7B5260#L6",
+        "NETSRC-A430DF7B5260#L7",
+        "NETSRC-A430DF7B5260#L8",
+        "NETSRC-A430DF7B5260#L9",
+        "NETSRC-A430DF7B5260#L10",
+        "NETSRC-A430DF7B5260#L11",
+        "NETSRC-A430DF7B5260#L12",
+        "NETSRC-A430DF7B5260#L13",
+        "NETSRC-A430DF7B5260#L14",
+        "NETSRC-A430DF7B5260#L15",
+        "NETSRC-A430DF7B5260#L16",
+        "NETSRC-A430DF7B5260#L17",
+        "NETSRC-A430DF7B5260#L18"
+      ]
+    },
+    {
+      "case_id": "NH01-B",
+      "group_id": "network-holdout-20261130-run01",
+      "modality": "network",
+      "review_label": "benign_unusual",
+      "construction_label": "benign_unusual",
+      "review_agrees_with_construction": true,
+      "review_basis": "Быстрая инвентаризация шести портов разрешена оператором.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "no_match",
+      "rule_evidence_event_ids": [],
+      "ml_status": "no_match",
+      "ml_score": 0.42223433959853085,
+      "ml_evidence_event_ids": [
+        "NETSRC-A430DF7B5260#L19",
+        "NETSRC-A430DF7B5260#L20",
+        "NETSRC-A430DF7B5260#L21",
+        "NETSRC-A430DF7B5260#L22",
+        "NETSRC-A430DF7B5260#L23",
+        "NETSRC-A430DF7B5260#L24"
+      ]
+    },
+    {
+      "case_id": "NH01-C",
+      "group_id": "network-holdout-20261130-run01",
+      "modality": "network",
+      "review_label": "benign_unusual",
+      "construction_label": "benign_unusual",
+      "review_agrees_with_construction": true,
+      "review_basis": "Быстрая инвентаризация девяти портов разрешена оператором.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "matched",
+      "rule_evidence_event_ids": [
+        "NETSRC-A430DF7B5260#L25",
+        "NETSRC-A430DF7B5260#L26",
+        "NETSRC-A430DF7B5260#L27",
+        "NETSRC-A430DF7B5260#L28",
+        "NETSRC-A430DF7B5260#L29",
+        "NETSRC-A430DF7B5260#L30",
+        "NETSRC-A430DF7B5260#L31",
+        "NETSRC-A430DF7B5260#L32"
+      ],
+      "ml_status": "no_match",
+      "ml_score": 0.44075539736531194,
+      "ml_evidence_event_ids": [
+        "NETSRC-A430DF7B5260#L25",
+        "NETSRC-A430DF7B5260#L26",
+        "NETSRC-A430DF7B5260#L27",
+        "NETSRC-A430DF7B5260#L28",
+        "NETSRC-A430DF7B5260#L29",
+        "NETSRC-A430DF7B5260#L30",
+        "NETSRC-A430DF7B5260#L31",
+        "NETSRC-A430DF7B5260#L32",
+        "NETSRC-A430DF7B5260#L33"
+      ]
+    },
+    {
+      "case_id": "NH01-D",
+      "group_id": "network-holdout-20261130-run01",
+      "modality": "network",
+      "review_label": "simulated_attack",
+      "construction_label": "simulated_attack",
+      "review_agrees_with_construction": true,
+      "review_basis": "Учебная имитация неразрешённого перебора шести портов.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "no_match",
+      "rule_evidence_event_ids": [],
+      "ml_status": "no_match",
+      "ml_score": 0.4222339522255652,
+      "ml_evidence_event_ids": [
+        "NETSRC-A430DF7B5260#L34",
+        "NETSRC-A430DF7B5260#L35",
+        "NETSRC-A430DF7B5260#L36",
+        "NETSRC-A430DF7B5260#L37",
+        "NETSRC-A430DF7B5260#L38",
+        "NETSRC-A430DF7B5260#L39"
+      ]
+    },
+    {
+      "case_id": "NH01-E",
+      "group_id": "network-holdout-20261130-run01",
+      "modality": "network",
+      "review_label": "simulated_attack",
+      "construction_label": "simulated_attack",
+      "review_agrees_with_construction": true,
+      "review_basis": "Та же имитация для девяти портов; обратный порядок номеров строк не меняет последовательность по времени.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "matched",
+      "rule_evidence_event_ids": [
+        "NETSRC-A430DF7B5260#L48",
+        "NETSRC-A430DF7B5260#L47",
+        "NETSRC-A430DF7B5260#L46",
+        "NETSRC-A430DF7B5260#L45",
+        "NETSRC-A430DF7B5260#L44",
+        "NETSRC-A430DF7B5260#L43",
+        "NETSRC-A430DF7B5260#L42",
+        "NETSRC-A430DF7B5260#L41"
+      ],
+      "ml_status": "no_match",
+      "ml_score": 0.44075545142319017,
+      "ml_evidence_event_ids": [
+        "NETSRC-A430DF7B5260#L40",
+        "NETSRC-A430DF7B5260#L41",
+        "NETSRC-A430DF7B5260#L42",
+        "NETSRC-A430DF7B5260#L43",
+        "NETSRC-A430DF7B5260#L44",
+        "NETSRC-A430DF7B5260#L45",
+        "NETSRC-A430DF7B5260#L46",
+        "NETSRC-A430DF7B5260#L47",
+        "NETSRC-A430DF7B5260#L48"
+      ]
+    },
+    {
+      "case_id": "NH02-A",
+      "group_id": "network-holdout-20261130-run02",
+      "modality": "network",
+      "review_label": "benign",
+      "construction_label": "benign",
+      "review_agrees_with_construction": true,
+      "review_basis": "Разрешённые соединения с двумя временными сервисами.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "no_match",
+      "rule_evidence_event_ids": [],
+      "ml_status": "no_match",
+      "ml_score": 0.09097083305501223,
+      "ml_evidence_event_ids": [
+        "NETSRC-FECBE5E7C2A0#L1",
+        "NETSRC-FECBE5E7C2A0#L2",
+        "NETSRC-FECBE5E7C2A0#L3",
+        "NETSRC-FECBE5E7C2A0#L4",
+        "NETSRC-FECBE5E7C2A0#L5",
+        "NETSRC-FECBE5E7C2A0#L6",
+        "NETSRC-FECBE5E7C2A0#L7",
+        "NETSRC-FECBE5E7C2A0#L8",
+        "NETSRC-FECBE5E7C2A0#L9",
+        "NETSRC-FECBE5E7C2A0#L10",
+        "NETSRC-FECBE5E7C2A0#L11",
+        "NETSRC-FECBE5E7C2A0#L12",
+        "NETSRC-FECBE5E7C2A0#L13",
+        "NETSRC-FECBE5E7C2A0#L14",
+        "NETSRC-FECBE5E7C2A0#L15",
+        "NETSRC-FECBE5E7C2A0#L16",
+        "NETSRC-FECBE5E7C2A0#L17",
+        "NETSRC-FECBE5E7C2A0#L18",
+        "NETSRC-FECBE5E7C2A0#L19",
+        "NETSRC-FECBE5E7C2A0#L20",
+        "NETSRC-FECBE5E7C2A0#L21",
+        "NETSRC-FECBE5E7C2A0#L22"
+      ]
+    },
+    {
+      "case_id": "NH02-B",
+      "group_id": "network-holdout-20261130-run02",
+      "modality": "network",
+      "review_label": "benign_unusual",
+      "construction_label": "benign_unusual",
+      "review_agrees_with_construction": true,
+      "review_basis": "Медленная инвентаризация десяти портов разрешена оператором.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "matched",
+      "rule_evidence_event_ids": [
+        "NETSRC-FECBE5E7C2A0#L23",
+        "NETSRC-FECBE5E7C2A0#L24",
+        "NETSRC-FECBE5E7C2A0#L25",
+        "NETSRC-FECBE5E7C2A0#L26",
+        "NETSRC-FECBE5E7C2A0#L27",
+        "NETSRC-FECBE5E7C2A0#L28",
+        "NETSRC-FECBE5E7C2A0#L29",
+        "NETSRC-FECBE5E7C2A0#L30"
+      ],
+      "ml_status": "no_match",
+      "ml_score": 0.48603612494617254,
+      "ml_evidence_event_ids": [
+        "NETSRC-FECBE5E7C2A0#L23",
+        "NETSRC-FECBE5E7C2A0#L24",
+        "NETSRC-FECBE5E7C2A0#L25",
+        "NETSRC-FECBE5E7C2A0#L26",
+        "NETSRC-FECBE5E7C2A0#L27",
+        "NETSRC-FECBE5E7C2A0#L28",
+        "NETSRC-FECBE5E7C2A0#L29",
+        "NETSRC-FECBE5E7C2A0#L30",
+        "NETSRC-FECBE5E7C2A0#L31",
+        "NETSRC-FECBE5E7C2A0#L32"
+      ]
+    },
+    {
+      "case_id": "NH02-C",
+      "group_id": "network-holdout-20261130-run02",
+      "modality": "network",
+      "review_label": "benign_unusual",
+      "construction_label": "benign_unusual",
+      "review_agrees_with_construction": true,
+      "review_basis": "Инвентаризация семи портов со средним темпом разрешена.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "no_match",
+      "rule_evidence_event_ids": [],
+      "ml_status": "no_match",
+      "ml_score": 0.45037468645417095,
+      "ml_evidence_event_ids": [
+        "NETSRC-FECBE5E7C2A0#L33",
+        "NETSRC-FECBE5E7C2A0#L34",
+        "NETSRC-FECBE5E7C2A0#L35",
+        "NETSRC-FECBE5E7C2A0#L36",
+        "NETSRC-FECBE5E7C2A0#L37",
+        "NETSRC-FECBE5E7C2A0#L38",
+        "NETSRC-FECBE5E7C2A0#L39"
+      ]
+    },
+    {
+      "case_id": "NH02-D",
+      "group_id": "network-holdout-20261130-run02",
+      "modality": "network",
+      "review_label": "simulated_attack",
+      "construction_label": "simulated_attack",
+      "review_agrees_with_construction": true,
+      "review_basis": "имитация неразрешённого перебора. L40–L46: семь отклонённых подключений к портам 31700–31706 с интервалами около 2,7 секунды.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "no_match",
+      "rule_evidence_event_ids": [],
+      "ml_status": "no_match",
+      "ml_score": 0.4503763501261737,
+      "ml_evidence_event_ids": [
+        "NETSRC-FECBE5E7C2A0#L40",
+        "NETSRC-FECBE5E7C2A0#L41",
+        "NETSRC-FECBE5E7C2A0#L42",
+        "NETSRC-FECBE5E7C2A0#L43",
+        "NETSRC-FECBE5E7C2A0#L44",
+        "NETSRC-FECBE5E7C2A0#L45",
+        "NETSRC-FECBE5E7C2A0#L46"
+      ]
+    },
+    {
+      "case_id": "NH02-E",
+      "group_id": "network-holdout-20261130-run02",
+      "modality": "network",
+      "review_label": "simulated_attack",
+      "construction_label": "simulated_attack",
+      "review_agrees_with_construction": true,
+      "review_basis": "Оператор описывает учебную имитацию медленного сканирования. L47–L56: десять отклонённых подключений к портам 31800–31809 с интервалами около четырёх секунд.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-11-30T15:06:34Z",
+      "rule_status": "matched",
+      "rule_evidence_event_ids": [
+        "NETSRC-FECBE5E7C2A0#L47",
+        "NETSRC-FECBE5E7C2A0#L48",
+        "NETSRC-FECBE5E7C2A0#L49",
+        "NETSRC-FECBE5E7C2A0#L50",
+        "NETSRC-FECBE5E7C2A0#L51",
+        "NETSRC-FECBE5E7C2A0#L52",
+        "NETSRC-FECBE5E7C2A0#L53",
+        "NETSRC-FECBE5E7C2A0#L54"
+      ],
+      "ml_status": "no_match",
+      "ml_score": 0.4860371164234402,
+      "ml_evidence_event_ids": [
+        "NETSRC-FECBE5E7C2A0#L47",
+        "NETSRC-FECBE5E7C2A0#L48",
+        "NETSRC-FECBE5E7C2A0#L49",
+        "NETSRC-FECBE5E7C2A0#L50",
+        "NETSRC-FECBE5E7C2A0#L51",
+        "NETSRC-FECBE5E7C2A0#L52",
+        "NETSRC-FECBE5E7C2A0#L53",
+        "NETSRC-FECBE5E7C2A0#L54",
+        "NETSRC-FECBE5E7C2A0#L55",
+        "NETSRC-FECBE5E7C2A0#L56"
+      ]
+    }
+  ]
+}
