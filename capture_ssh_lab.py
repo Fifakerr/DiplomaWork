@@ -263,6 +263,7 @@ def capture(plan, *, plan_bytes, output_root, start_ssh=False, previous_receipt=
         "group_id": plan["group_id"],
         "split": plan["split"],
         "plan_sha256": hashlib.sha256(plan_bytes).hexdigest(),
+        "capture_script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "source": "journalctl -u ssh --no-pager -o short",
         "host": socket.gethostname(),
         "local_utc_offset": local_now.strftime("%z"),
