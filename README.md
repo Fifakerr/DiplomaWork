@@ -207,9 +207,10 @@ receipts are retained outside Git on V:; see
 Both SSH groups were captured and verified; their ten pseudonymised journals
 and reviewer packets are committed. See
 [the SSH source record](docs/SSH_HOLDOUT_CAPTURE_2026-11-30.md).
-Network Zeek extraction, independent reviews, and the one-time held-out
-comparison are separate pending steps. The new groups are excluded from the
-current model fit and existing dashboard.
+Both network PCAPs were also replayed offline with the frozen Zeek 9.0.1;
+their 48 and 56 audited connection rows and reviewer packets are committed.
+Independent reviews and the one-time held-out comparison remain pending.
+The new groups are excluded from the current model fit and existing dashboard.
 
 ## Combined offline analyst view
 

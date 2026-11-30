@@ -19,7 +19,29 @@ construction labels, and at least 35 seconds between all adjacent actions,
 including the cross-group gap. The first group ran 13:28:16–13:30:40 UTC;
 the second ran 13:31:17–13:35:35 UTC.
 
-PCAP receipt checks do not yet prove 48 and 56 attributable Zeek connections.
-Offline Zeek extraction, row-level source audit, reviewer packets, independent
-review and the one-time held-out detector comparison remain pending. These
-PCAPs are retained as raw evidence, not a measured detection result.
+The frozen Zeek 9.0.1 binary previously extracted under the Kali clone's
+home directory was used for offline `-C -r` replay with JSON logging. The
+source-only replay script was updated and committed as `9afd399` before use.
+It sets the same `ZEEKPATH` and `ZEEK_PLUGIN_PATH` directories documented in
+`ZEEK_SSH_SAMPLE_2026-11-27.md`. The raw Zeek outputs are retained beside the
+PCAPs in `lab_inbox`; the approved JSONL sources and reviewer packets were
+committed as `5c3eb54` before any held-out detector replay.
+
+| Group | Zeek TCP rows | Zeek source SHA-256 | Skipped / unassigned rows |
+|---|---:|---|---:|
+| `network-holdout-20261130-run01` | 48 | `a430df7b526094151320d351c781f908edac223d604448323136c78f658c4eec` | 0 / 0 |
+| `network-holdout-20261130-run02` | 56 | `fecbe5e7c2a0dfaf43b6620cceb6ceafc95f5ac8c67c3b9667a3c1a3ddb59a48` | 0 / 0 |
+
+Every row has TCP, loopback endpoints, zero `missed_bytes`, a unique Zeek UID,
+the planned destination port and `SF` or `REJ` state, and exactly one declared
+action interval. The complete per-case row counts are 18/6/9/6/9 and
+22/10/7/7/10. The frozen source loader accepted both committed manifests
+without skipped or unassigned rows. These are source-quality checks, not a
+detection result.
+
+The clone's first resume from an old saved state froze, and a 2 GB cold boot
+also did not complete. A fresh 4 GB cold boot completed; the existing Zeek
+9.0.1 package was used without a new installation. The crash and boot attempts
+occurred after both PCAPs and receipts were already copied to V: and did not
+alter those hashes. Independent review and the one-time held-out comparison
+remain pending.
