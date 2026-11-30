@@ -209,6 +209,9 @@ and reviewer packets are committed. See
 [the SSH source record](docs/SSH_HOLDOUT_CAPTURE_2026-11-30.md).
 Both network PCAPs were also replayed offline with the frozen Zeek 9.0.1;
 their 48 and 56 audited connection rows and reviewer packets are committed.
+The [independent review cover](docs/HELDOUT_REVIEW_COVER_2026-11-30.md)
+and four source packets are available as a five-file archive under ignored
+`lab_inbox/heldout-review-2026-11-30.zip` for forwarding to a reviewer.
 Independent reviews and the one-time held-out comparison remain pending.
 The new groups are excluded from the current model fit and existing dashboard.
 
