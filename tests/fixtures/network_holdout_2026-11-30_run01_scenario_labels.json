@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "group_id": "network-holdout-20261130-run01",
+  "label_basis": "predeclared controlled loopback actions; independent review pending",
+  "labels": {
+    "NH01-A": "benign",
+    "NH01-B": "benign_unusual",
+    "NH01-C": "benign_unusual",
+    "NH01-D": "simulated_attack",
+    "NH01-E": "simulated_attack"
+  }
+}

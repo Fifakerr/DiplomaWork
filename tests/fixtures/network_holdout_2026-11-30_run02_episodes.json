@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "group_id": "network-holdout-20261130-run02",
+  "split": "held_out_test",
+  "source": "tests/fixtures/network_holdout_2026-11-30_run02_zeek_conn.jsonl",
+  "source_sha256": "fecbe5e7c2a0dfaf43b6620cceb6ceafc95f5ac8c67c3b9667a3c1a3ddb59a48",
+  "pcap_sha256": "9852875d91d00e00a2e294f72cf652c50d38a99fb1890746497115380e523ccc",
+  "episodes": [
+    {
+      "observation_id": "NH02-A",
+      "start_utc": "2026-11-30T13:31:17Z",
+      "end_utc": "2026-11-30T13:31:17Z"
+    },
+    {
+      "observation_id": "NH02-B",
+      "start_utc": "2026-11-30T13:31:52Z",
+      "end_utc": "2026-11-30T13:32:32Z"
+    },
+    {
+      "observation_id": "NH02-C",
+      "start_utc": "2026-11-30T13:33:07Z",
+      "end_utc": "2026-11-30T13:33:26Z"
+    },
+    {
+      "observation_id": "NH02-D",
+      "start_utc": "2026-11-30T13:34:01Z",
+      "end_utc": "2026-11-30T13:34:20Z"
+    },
+    {
+      "observation_id": "NH02-E",
+      "start_utc": "2026-11-30T13:34:55Z",
+      "end_utc": "2026-11-30T13:35:35Z"
+    }
+  ]
+}
