@@ -5,7 +5,7 @@ This is source extraction only; it does not invoke the detection rule or ML.
 
 import argparse
 import hashlib
-import shutil
+import os
 import subprocess
 from pathlib import Path
 
@@ -20,12 +20,25 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inbox", type=Path, default=Path("/media/sf_DiplomaInbox"))
     parser.add_argument("--work-root", type=Path, default=Path.home() / "zeek-holdout-raw")
+    parser.add_argument(
+        "--zeek-prefix", type=Path,
+        default=Path.home() / "zeek-offline-20261127/package/opt/zeek",
+    )
     args = parser.parse_args(argv)
-    zeek = shutil.which("zeek") or "/opt/zeek/bin/zeek"
-    if not Path(zeek).is_file():
-        raise RuntimeError("Zeek is not installed in this guest")
-    version = subprocess.run([zeek, "--version"], capture_output=True, text=True, check=True)
-    print((version.stdout or version.stderr).strip(), flush=True)
+    zeek = args.zeek_prefix / "bin/zeek"
+    if not zeek.is_file():
+        raise FileNotFoundError(f"extracted Zeek binary is absent: {zeek}")
+    env = os.environ.copy()
+    env["ZEEKPATH"] = ":".join(str(path) for path in (
+        args.zeek_prefix / "share/zeek",
+        args.zeek_prefix / "share/zeek/builtin-plugins",
+    ))
+    env["ZEEK_PLUGIN_PATH"] = str(args.zeek_prefix / "lib/zeek/plugins")
+    version = subprocess.run([str(zeek), "--version"], capture_output=True, text=True, check=True, env=env)
+    version_text = (version.stdout or version.stderr).strip()
+    if "9.0.1" not in version_text:
+        raise RuntimeError(f"expected the frozen Zeek 9.0.1, found {version_text}")
+    print(version_text, flush=True)
     for group_id in GROUPS:
         pcap = (args.inbox / group_id / "loopback-network.pcap").resolve()
         if not pcap.is_file():
@@ -34,8 +47,8 @@ def main(argv=None):
         if work.exists():
             raise FileExistsError(work)
         work.mkdir(parents=True)
-        command = [zeek, "-C", "-r", str(pcap), "LogAscii::use_json=T"]
-        subprocess.run(command, cwd=work, check=True, capture_output=True, text=True)
+        command = [str(zeek), "-C", "-r", str(pcap), "LogAscii::use_json=T"]
+        subprocess.run(command, cwd=work, check=True, capture_output=True, text=True, env=env)
         source = work / "conn.log"
         data = source.read_bytes()
         if not data or not data.lstrip().startswith(b"{"):
