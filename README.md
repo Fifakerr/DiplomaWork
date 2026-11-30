@@ -158,3 +158,19 @@ replay is in `docs/NETWORK_ND03_VALIDATION_RESULT_2026-11-29.md`. The
 reviewer-only packet is `docs/NETWORK_ND03_REVIEW_PACKET_2026-11-29.md`.
 ND03 is excluded from the default development feature command. A user-forwarded
 second review of all six scenarios is recorded separately from detector output.
+
+## First offline network ML candidate
+
+The [frozen experiment plan](docs/NETWORK_FIRST_ML_PLAN_2026-11-30.md)
+uses a standard-library logistic candidate trained on the eight ND01/ND02
+development episodes. Run the offline comparison from the project root:
+
+```powershell
+& (Get-Command python,python3 -All | Where-Object { $_.Source -notlike '*\WindowsApps\*' } | Select-Object -First 1 -ExpandProperty Source) -B network_first_candidate.py --output-dir demo/network_first_candidate
+```
+
+The command writes a versioned model, label-free analyst findings and HTML,
+and a separate descriptive evaluation JSON. ND03 is scored only after the
+implementation is frozen; its six episodes never fit the model or scaler.
+The selected single-VM data and absence of a held-out group preclude an
+operational accuracy claim.
