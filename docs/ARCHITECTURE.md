@@ -39,8 +39,11 @@ flowchart TD
 
 **Current offline interface (30 November 2026).** `unified_offline_dashboard.py`
 renders a single local HTML page from committed SSH and network detector
-snapshots. It verifies source hashes and shows source-line evidence without
-loading scenario labels. SSH has its existing OR fusion result; network shows
-the rule and ML candidate independently. This page is a read-only
+snapshots plus the label-free Wazuh SSH logtest snapshot. It verifies source
+hashes and shows source-line evidence without loading scenario labels. Wazuh
+alerts are displayed for original SSH lines and marked unavailable for network;
+they are not converted into episode-level attack decisions or fused with ML.
+SSH has its existing OR fusion result; network shows the rule and ML candidate
+independently. This page is a read-only
 demonstration, not the API, database, analyst feedback workflow, or network
 fusion shown in the proposed diagram.

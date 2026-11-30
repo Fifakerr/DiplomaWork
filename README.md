@@ -2,7 +2,7 @@
 
 ## SSH rules prototype
 
-The original rules-only baseline uses synthetic Linux/SSH authentication events and `sshd` log lines. Controlled Kali captures add reviewed SSH episodes; a separate network sample links journal outcomes to loopback PCAP connections and Zeek `conn.log` rows. The first offline hybrid prototype below adds an authentication ML candidate and fusion. Wazuh, Docker, and a database are not installed.
+The original rules-only baseline uses synthetic Linux/SSH authentication events and `sshd` log lines. Controlled Kali captures add reviewed SSH episodes; a separate network sample links journal outcomes to loopback PCAP connections and Zeek `conn.log` rows. The first offline hybrid prototype below adds an authentication ML candidate and fusion. An optional, isolated Wazuh manager VM is documented in `docs/WAZUH_MANAGER_LAB_2026-11-30.md`; the offline prototype does not depend on it. The Wazuh indexer, dashboard, Filebeat, Docker, and a separate database server are not installed for this project.
 
 Each normalized event has a unique `event_id`, a timezone-aware ISO 8601 `event_time`, `host`, `user`, and `event_type` (`password_failure` or `login_success`). The original normalized episodes remain in `tests/fixtures/ssh_events.json`.
 
@@ -113,6 +113,22 @@ validation episodes are repeated controlled scenarios, with no held-out test
 set. See `docs/SSH_FIRST_PROTOTYPE_RESULT_2026-11-27.md` for the exact results
 and limitations.
 
+## Optional Wazuh SSH baseline comparison
+
+The separate [Wazuh comparison report](demo/wazuh_ssh_baseline/report.html)
+shows all 15 registered SSH episodes, the Python rule result, independently
+reviewed scenario label, Wazuh 4.14.11 per-line alerts, and links to the
+original log lines. Wazuh's alerts are not an episode-level attack decision.
+The comparison is descriptive; it does not change the existing detector,
+training data, or review labels. Re-render the committed snapshot offline:
+
+```powershell
+& (Get-Command python,python3 -All | Where-Object { $_.Source -notlike '*\WindowsApps\*' } | Select-Object -First 1 -ExpandProperty Source) -B compare_wazuh_ssh.py
+```
+
+To recapture Wazuh output from the local VM, use the commands and source
+checks in `docs/WAZUH_MANAGER_LAB_2026-11-30.md`.
+
 ## Network rule development sample
 
 The first separate network case is an offline Zeek `conn.log` replay from a
@@ -191,7 +207,10 @@ committed detector outputs and source fixtures:
 
 Open [the combined dashboard](demo/unified_offline_dashboard/report.html)
 locally. It shows all 15 SSH and 14 network episodes, separate rule and ML
-outputs, versions, disagreements, and clickable source-line evidence. SSH
-retains its existing OR fusion result. Network has no fusion policy yet.
-The view reads no evaluation-label files and starts no service. See
+outputs, versions, disagreements, and clickable source-line evidence. The
+SSH rows also show Wazuh 4.14.11 logtest alerts for every original SSH line;
+network Wazuh output is marked unavailable. Wazuh alerts remain per-line
+observations, not episode attack decisions. SSH retains its existing OR fusion
+result. Network has no fusion policy yet. The view reads no evaluation-label
+files and starts no service. See
 [the demonstration guide](docs/UNIFIED_OFFLINE_DASHBOARD_2026-11-30.md).

@@ -57,20 +57,50 @@ def _check_results(row, case_type, rule_version, model_id):
             raise ValueError("dashboard detector version differs from snapshot")
 
 
+def _wazuh_source_lines(snapshot_row, source, lines):
+    """Resolve every Wazuh record to exactly one verified SSH source line."""
+    for field in ("source_id", "source_sha256", "line_count"):
+        if snapshot_row[field] != source[field]:
+            raise ValueError(f"Wazuh {field} differs from SSH source mapping")
+    records = snapshot_row["records"]
+    if len(records) != len(lines):
+        raise ValueError("Wazuh snapshot does not cover all SSH source lines")
+    resolved = []
+    for number, (record, raw_line) in enumerate(zip(records, lines), 1):
+        expected_ref = f"{source['source_id']}#L{number}"
+        if record["raw_ref"] != expected_ref:
+            raise ValueError(f"Wazuh source reference differs: {expected_ref}")
+        if not isinstance(record["alert_generated"], bool):
+            raise ValueError(f"invalid Wazuh alert flag: {expected_ref}")
+        if record["rule_id"] is None:
+            if record["rule_level"] is not None or record["alert_generated"]:
+                raise ValueError(f"incomplete Wazuh rule: {expected_ref}")
+        elif not isinstance(record["rule_id"], str) or not isinstance(record["rule_level"], int):
+            raise ValueError(f"invalid Wazuh rule: {expected_ref}")
+        resolved.append({"record": record, "raw_line": raw_line, "line_number": number})
+    return resolved
+
+
 def build_dashboard(root=ROOT):
     """Read committed detector snapshots and source lines, never evaluation labels."""
     root = Path(root).resolve()
     ssh = _read_json(root / "demo/ssh_first_prototype/findings.json")
     source_map = _read_json(root / "demo/ssh_first_prototype/source_map.json")
+    wazuh = _read_json(root / "demo/wazuh_ssh_baseline/logtest_snapshot.json")
     network = _read_json(root / "demo/network_first_candidate/findings.json")
     if (ssh["case_type"], network["case_type"]) != ("authentication", "network"):
         raise ValueError("dashboard case snapshots changed")
+    if wazuh["schema_version"] != 1 or not isinstance(wazuh["wazuh_version"], str):
+        raise ValueError("unsupported Wazuh snapshot")
     sources = {item["observation_id"]: item for item in source_map["sources"]}
     if len(sources) != len(source_map["sources"]):
         raise ValueError("duplicate SSH source mapping")
     ssh_ids = {row["observation_id"] for row in ssh["observations"]}
     if set(sources) != ssh_ids or len(ssh_ids) != len(ssh["observations"]):
         raise ValueError("SSH source mapping is incomplete")
+    wazuh_sources = {item["observation_id"]: item for item in wazuh["observations"]}
+    if len(wazuh_sources) != len(wazuh["observations"]) or set(wazuh_sources) != ssh_ids:
+        raise ValueError("Wazuh snapshot does not cover exactly the SSH episodes")
     rows = []
     for row in ssh["observations"]:
         observation_id = row["observation_id"]
@@ -81,6 +111,7 @@ def build_dashboard(root=ROOT):
         lines = _source_lines(root, source["source"], row["source_sha256"])
         if len(lines) != source["line_count"] or len(lines) != row["source_line_count"]:
             raise ValueError("SSH source line count differs from finding")
+        wazuh_lines = _wazuh_source_lines(wazuh_sources[observation_id], source, lines)
         _check_results(row, "authentication", ssh["rule_version"], ssh["model_id"])
         validate_fusion_result(row["hybrid_result"], observation_id=observation_id,
                                event_ids=[event["event_id"] for event in row["events"]])
@@ -101,6 +132,12 @@ def build_dashboard(root=ROOT):
             "hybrid_result": row["hybrid_result"],
             "disagreement": row["hybrid_result"]["disagreement"],
             "events": events,
+            "wazuh_result": {
+                "version": wazuh["wazuh_version"],
+                "method": wazuh["method"],
+                "alert_count": sum(item["record"]["alert_generated"] for item in wazuh_lines),
+                "lines": wazuh_lines,
+            },
         })
     network_ids = [row["observation_id"] for row in network["observations"]]
     if len(set(network_ids)) != len(network_ids) or ssh_ids.intersection(network_ids):
@@ -125,6 +162,7 @@ def build_dashboard(root=ROOT):
             "rule_result": row["rule_result"], "ml_result": row["ml_result"],
             "hybrid_result": None, "disagreement": row["disagreement"],
             "events": events,
+            "wazuh_result": None,
         })
     return rows
 
@@ -139,10 +177,19 @@ def render_html(rows):
         observation_id = row["observation_id"]
         rule, ml, fusion = (row["rule_result"], row["ml_result"],
                             row["hybrid_result"])
+        wazuh = row["wazuh_result"]
         finding = fusion["status"] if fusion else "not defined for network"
         score_short = f'{ml["score"]:.3f}' if ml["score"] is not None else "—"
         score_full = f'{ml["score"]:.6f}' if ml["score"] is not None else "unavailable"
-        search = " ".join((observation_id, row["entity"], row["source_id"]))
+        wazuh_rule_ids = (
+            " ".join(item["record"]["rule_id"] or "" for item in wazuh["lines"])
+            if wazuh else ""
+        )
+        search = " ".join((observation_id, row["entity"], row["source_id"], wazuh_rule_ids))
+        wazuh_summary = (
+            f'{wazuh["alert_count"]} alerts / {len(wazuh["lines"])} lines'
+            if wazuh else "unavailable"
+        )
         attributes = (f'data-case="{h(case)}" data-rule="{h(rule["status"])}" '
                       f'data-ml="{h(ml["status"])}" '
                       f'data-disagreement="{str(row["disagreement"]).lower()}" '
@@ -152,7 +199,8 @@ def render_html(rows):
             f'<td>{"SSH" if case == "authentication" else "Network"}</td>'
             f'<td>{h(row["activity"])}</td><td>{h(rule["status"])}</td>'
             f'<td>{h(ml["status"])} · {h(score_short)}</td>'
-            f'<td>{h(finding)}</td><td>{"yes" if row["disagreement"] else "no"}</td></tr>'
+            f'<td>{h(finding)}</td><td>{h(wazuh_summary)}</td>'
+            f'<td>{"yes" if row["disagreement"] else "no"}</td></tr>'
         )
         evidence = set(rule["evidence_event_ids"])
         if fusion:
@@ -182,6 +230,38 @@ def render_html(rows):
             f'<br>Reasons: {h(", ".join(fusion["reason_codes"]))}</p>'
             if fusion else '<p>Network fusion: not defined. Rule and ML remain separate.</p>'
         )
+        if wazuh:
+            normalized = {item["event"]["raw_ref"]: item["event"]["event_id"]
+                          for item in row["events"]}
+            wazuh_rows = []
+            for item in wazuh["lines"]:
+                record = item["record"]
+                raw_ref = record["raw_ref"]
+                normalized_link = (
+                    f' · <a href="#event-{h(observation_id)}-{h(normalized[raw_ref])}">'
+                    'normalized SSH event</a>' if raw_ref in normalized else ''
+                )
+                rule_detail = (
+                    f'rule {record["rule_id"]} (level {record["rule_level"]}): '
+                    f'{record["rule_description"]}' if record["rule_id"] else 'no rule'
+                )
+                wazuh_rows.append(
+                    f'<li id="wazuh-{h(observation_id)}-{item["line_number"]}">'
+                    f'<code>{h(raw_ref)}</code>{normalized_link}'
+                    f'<pre>{h(item["raw_line"])}</pre>'
+                    f'<small>Decoder: {h(record["decoder"] or "none")} · '
+                    f'{h(rule_detail)} · alert: {"yes" if record["alert_generated"] else "no"}</small>'
+                    '</li>'
+                )
+            wazuh_details = (
+                f'<p>Wazuh logtest v{h(wazuh["version"])}: '
+                f'<b>{wazuh["alert_count"]} per-line alerts</b> across '
+                f'{len(wazuh["lines"])} source lines. This is not an episode-level attack decision.</p>'
+                f'<details><summary>Wazuh source-line results ({len(wazuh_rows)})</summary>'
+                f'<ol>{"".join(wazuh_rows)}</ol></details>'
+            )
+        else:
+            wazuh_details = '<p>Wazuh logtest: unavailable for network observations.</p>'
         cards.append(
             f'<article id="case-{h(observation_id)}" {attributes}>'
             f'<h3>{h(observation_id)} · {"SSH" if case == "authentication" else "Network"}</h3>'
@@ -198,7 +278,8 @@ def render_html(rows):
             f'<p>Source ID <code>{h(row["source_id"])}</code> · SHA-256 '
             f'<code>{h(row["source_sha256"])}</code></p>'
             f'<details><summary>Source events ({len(source_rows)})</summary>'
-            f'<ol>{"".join(source_rows)}</ol></details></article>'
+            f'<ol>{"".join(source_rows)}</ol></details>'
+            + wazuh_details + '</article>'
         )
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -218,7 +299,8 @@ def render_html(rows):
         '<header><h1>Offline SOC evidence dashboard</h1>'
         '<p>SSH authentication and network episodes · read-only selected lab replay</p></header>'
         '<main><p class="note">Rule and ML outputs are shown separately. SSH has an OR fusion policy; '
-        'network fusion is not defined. Candidate scores are uncalibrated, not attack probabilities. '
+        'network fusion is not defined. Wazuh logtest outputs are per-line SSH alerts, not attack decisions; '
+        'network Wazuh output is unavailable. Candidate scores are uncalibrated, not attack probabilities. '
         'Scenario labels are excluded. This view is not an operational accuracy estimate.</p>'
         f'<p id="count">{len(rows)} observations</p>'
         '<div class="controls"><label>Case<select id="case-filter"><option value="all">All</option>'
@@ -227,9 +309,9 @@ def render_html(rows):
         '<option value="rule">Rule matched</option><option value="ml">ML matched</option>'
         '<option value="disagreement">Disagreement</option>'
         '<option value="finding">SSH finding</option></select></label>'
-        '<label>Search ID / entity / source<input id="search" type="search"></label></div>'
+        '<label>Search ID / entity / source / Wazuh rule<input id="search" type="search"></label></div>'
         '<div class="table-wrap"><table><thead><tr><th>Observation</th><th>Case</th>'
-        '<th>Activity</th><th>Rule</th><th>ML score and status</th><th>Fusion</th>'
+        '<th>Activity</th><th>Rule</th><th>ML score and status</th><th>Fusion</th><th>Wazuh logtest</th>'
         '<th>Disagree</th></tr></thead><tbody>' + ''.join(summaries) +
         '</tbody></table></div><h2>Evidence and versions</h2>' + ''.join(cards) +
         '<script>const c=document.querySelector("#case-filter"),r=document.querySelector("#result-filter"),'

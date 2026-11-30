@@ -1,0 +1,1644 @@
+{
+  "schema_version": 1,
+  "purpose": "descriptive selected-case comparison, not an operational accuracy estimate",
+  "wazuh_version": "4.14.11",
+  "wazuh_method": "wazuh-logtest; separate session per episode; original source lines in file order",
+  "wazuh_brute_force_rule_ids": [
+    "5712",
+    "5720"
+  ],
+  "wazuh_episode_decision": "undefined; default logtest alerts are per source line",
+  "episodes": [
+    {
+      "observation_id": "OBS-DBA0A8E1AF81",
+      "episode_id": "lab_ssh_one_failure_2026-11-17",
+      "source": "tests/fixtures/lab_ssh_one_failure_2026-11-17.log",
+      "source_id": "SRC-DBA0A8E1AF81",
+      "source_sha256": "dba0a8e1af8168b53de391f1693763343926daeb38bcd5b714845767db16e0fc",
+      "line_count": 5,
+      "group_id": "kali-ssh-2026-11-17",
+      "split": "development",
+      "sample_kind": "controlled_lab",
+      "reviewed_label": "benign",
+      "python_rule_status": "no_match",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [],
+      "python_error": "none",
+      "wazuh_alert_count": 4,
+      "wazuh_high_level_count": 0,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5503",
+        "5760",
+        "5722",
+        "5715",
+        "5501"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-DBA0A8E1AF81#L1",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-DBA0A8E1AF81#L2",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-DBA0A8E1AF81#L3",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-DBA0A8E1AF81#L4",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-DBA0A8E1AF81#L5",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-DACAEB6B8D5B",
+      "episode_id": "lab_ssh_two_failures_2026-11-17",
+      "source": "tests/fixtures/lab_ssh_two_failures_2026-11-17.log",
+      "source_id": "SRC-DACAEB6B8D5B",
+      "source_sha256": "dacaeb6b8d5bd1e6f0d3d675456831b88bb1c4810ea094529433c5743afbf597",
+      "line_count": 8,
+      "group_id": "kali-ssh-2026-11-17",
+      "split": "development",
+      "sample_kind": "controlled_lab",
+      "reviewed_label": "benign_unusual",
+      "python_rule_status": "no_match",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [],
+      "python_error": "none",
+      "wazuh_alert_count": 6,
+      "wazuh_high_level_count": 0,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5503",
+        "5760",
+        "5722",
+        "5503",
+        "5760",
+        "5722",
+        "5715",
+        "5501"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-DACAEB6B8D5B#L1",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-DACAEB6B8D5B#L2",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-DACAEB6B8D5B#L3",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-DACAEB6B8D5B#L4",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-DACAEB6B8D5B#L5",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-DACAEB6B8D5B#L6",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-DACAEB6B8D5B#L7",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-DACAEB6B8D5B#L8",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-960708A43E62",
+      "episode_id": "lab_ssh_2026-11-17",
+      "source": "tests/fixtures/lab_ssh_2026-11-17.log",
+      "source_id": "SRC-960708A43E62",
+      "source_sha256": "960708a43e62f5245ecfb7a6bdaa7c48946f46b6ba0702c854958470e5b5321a",
+      "line_count": 10,
+      "group_id": "kali-ssh-2026-11-17",
+      "split": "development",
+      "sample_kind": "controlled_lab",
+      "reviewed_label": "simulated_attack",
+      "python_rule_status": "matched",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [
+        "SRC-960708A43E62#L2",
+        "SRC-960708A43E62#L4",
+        "SRC-960708A43E62#L6",
+        "SRC-960708A43E62#L9"
+      ],
+      "python_error": "none",
+      "wazuh_alert_count": 9,
+      "wazuh_high_level_count": 1,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5503",
+        "5760",
+        "5557",
+        "5760",
+        "5557",
+        "5760",
+        "5722",
+        "2502",
+        "5715",
+        "5501"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-960708A43E62#L1",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-960708A43E62#L2",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-960708A43E62#L3",
+          "decoder": "unix_chkpwd",
+          "rule_id": "5557",
+          "rule_level": 5,
+          "rule_description": "unix_chkpwd: Password check failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-960708A43E62#L4",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-960708A43E62#L5",
+          "decoder": "unix_chkpwd",
+          "rule_id": "5557",
+          "rule_level": 5,
+          "rule_description": "unix_chkpwd: Password check failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-960708A43E62#L6",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-960708A43E62#L7",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-960708A43E62#L8",
+          "decoder": "sshd",
+          "rule_id": "2502",
+          "rule_level": 10,
+          "rule_description": "syslog: User missed the password more than one time",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-960708A43E62#L9",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-960708A43E62#L10",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-F00EF80E7343",
+      "episode_id": "synthetic_benign_three_typos",
+      "source": "tests/fixtures/benign_three_typos_then_success.log",
+      "source_id": "SRC-F00EF80E7343",
+      "source_sha256": "f00ef80e73430ba958816acbcfa2fe7314ca1bfb072f5250aaeac044ef0fe687",
+      "line_count": 4,
+      "group_id": "synthetic-counterexamples-2026-11-18",
+      "split": "development",
+      "sample_kind": "synthetic",
+      "reviewed_label": "benign_unusual",
+      "python_rule_status": "matched",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [
+        "SRC-F00EF80E7343#L1",
+        "SRC-F00EF80E7343#L2",
+        "SRC-F00EF80E7343#L3",
+        "SRC-F00EF80E7343#L4"
+      ],
+      "python_error": "false_alarm",
+      "wazuh_alert_count": 4,
+      "wazuh_high_level_count": 0,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5760",
+        "5760",
+        "5760",
+        "5715"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-F00EF80E7343#L1",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-F00EF80E7343#L2",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-F00EF80E7343#L3",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-F00EF80E7343#L4",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-8C6FA70503F0",
+      "episode_id": "synthetic_attack_two_failures",
+      "source": "tests/fixtures/attack_two_failures_then_success.log",
+      "source_id": "SRC-8C6FA70503F0",
+      "source_sha256": "8c6fa70503f0b8dbbc944306ac2f35df40129adb228db8475bb50cb47c7b1be6",
+      "line_count": 3,
+      "group_id": "synthetic-counterexamples-2026-11-18",
+      "split": "development",
+      "sample_kind": "synthetic",
+      "reviewed_label": "simulated_attack",
+      "python_rule_status": "no_match",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [],
+      "python_error": "miss",
+      "wazuh_alert_count": 3,
+      "wazuh_high_level_count": 0,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5760",
+        "5760",
+        "5715"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-8C6FA70503F0#L1",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-8C6FA70503F0#L2",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-8C6FA70503F0#L3",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-CA7A7E900D8A",
+      "episode_id": "lab_ssh_benign_three_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_benign_three_2026-11-22.log",
+      "source_id": "SRC-CA7A7E900D8A",
+      "source_sha256": "ca7a7e900d8aa6feaeba754b7550602a6dbf84f5751f4dd4d837db6efafefde3",
+      "line_count": 13,
+      "group_id": "ssh-20261122-run01",
+      "split": "development",
+      "sample_kind": "controlled_lab",
+      "reviewed_label": "benign_unusual",
+      "python_rule_status": "matched",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [
+        "SRC-CA7A7E900D8A#L5",
+        "SRC-CA7A7E900D8A#L6",
+        "SRC-CA7A7E900D8A#L8",
+        "SRC-CA7A7E900D8A#L11"
+      ],
+      "python_error": "false_alarm",
+      "wazuh_alert_count": 13,
+      "wazuh_high_level_count": 1,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5715",
+        "5501",
+        "5502",
+        "5503",
+        "5760",
+        "5760",
+        "5557",
+        "5760",
+        "5762",
+        "2502",
+        "5715",
+        "5501",
+        "5502"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-CA7A7E900D8A#L1",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-CA7A7E900D8A#L2",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-CA7A7E900D8A#L3",
+          "decoder": "pam",
+          "rule_id": "5502",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session closed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-CA7A7E900D8A#L4",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-CA7A7E900D8A#L5",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-CA7A7E900D8A#L6",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-CA7A7E900D8A#L7",
+          "decoder": "unix_chkpwd",
+          "rule_id": "5557",
+          "rule_level": 5,
+          "rule_description": "unix_chkpwd: Password check failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-CA7A7E900D8A#L8",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-CA7A7E900D8A#L9",
+          "decoder": "sshd",
+          "rule_id": "5762",
+          "rule_level": 4,
+          "rule_description": "sshd: connection reset",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-CA7A7E900D8A#L10",
+          "decoder": "sshd",
+          "rule_id": "2502",
+          "rule_level": 10,
+          "rule_description": "syslog: User missed the password more than one time",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-CA7A7E900D8A#L11",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-CA7A7E900D8A#L12",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-CA7A7E900D8A#L13",
+          "decoder": "pam",
+          "rule_id": "5502",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session closed.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-3787B0FC2A67",
+      "episode_id": "lab_ssh_attack_two_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_attack_two_2026-11-22.log",
+      "source_id": "SRC-3787B0FC2A67",
+      "source_sha256": "3787b0fc2a67476239a27ad9179ab3f25a68c0132dc4542207fe03e5a15266f0",
+      "line_count": 12,
+      "group_id": "ssh-20261122-run01",
+      "split": "development",
+      "sample_kind": "controlled_lab",
+      "reviewed_label": "simulated_attack",
+      "python_rule_status": "no_match",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [],
+      "python_error": "miss",
+      "wazuh_alert_count": 11,
+      "wazuh_high_level_count": 0,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5715",
+        "5501",
+        "5502",
+        "5557",
+        "5503",
+        "5760",
+        "5760",
+        "5762",
+        "5711",
+        "5715",
+        "5501",
+        "5502"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-3787B0FC2A67#L1",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-3787B0FC2A67#L2",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-3787B0FC2A67#L3",
+          "decoder": "pam",
+          "rule_id": "5502",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session closed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-3787B0FC2A67#L4",
+          "decoder": "unix_chkpwd",
+          "rule_id": "5557",
+          "rule_level": 5,
+          "rule_description": "unix_chkpwd: Password check failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-3787B0FC2A67#L5",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-3787B0FC2A67#L6",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-3787B0FC2A67#L7",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-3787B0FC2A67#L8",
+          "decoder": "sshd",
+          "rule_id": "5762",
+          "rule_level": 4,
+          "rule_description": "sshd: connection reset",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-3787B0FC2A67#L9",
+          "decoder": "sshd",
+          "rule_id": "5711",
+          "rule_level": 0,
+          "rule_description": "sshd: Useless/Duplicated SSHD message without a user/ip.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-3787B0FC2A67#L10",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-3787B0FC2A67#L11",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-3787B0FC2A67#L12",
+          "decoder": "pam",
+          "rule_id": "5502",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session closed.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-949574BB8709",
+      "episode_id": "lab_ssh_run02_benign_one_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_run02_benign_one_2026-11-22.log",
+      "source_id": "SRC-949574BB8709",
+      "source_sha256": "949574bb87099bb7546e103b72c149cda94c359a29b95e0dfa4dfe3ea4d64eab",
+      "line_count": 7,
+      "group_id": "ssh-20261122-run02",
+      "split": "development",
+      "sample_kind": "controlled_lab",
+      "reviewed_label": "benign",
+      "python_rule_status": "no_match",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [],
+      "python_error": "none",
+      "wazuh_alert_count": 6,
+      "wazuh_high_level_count": 0,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5557",
+        "5503",
+        "5760",
+        "5722",
+        "5715",
+        "5501",
+        "5502"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-949574BB8709#L1",
+          "decoder": "unix_chkpwd",
+          "rule_id": "5557",
+          "rule_level": 5,
+          "rule_description": "unix_chkpwd: Password check failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-949574BB8709#L2",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-949574BB8709#L3",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-949574BB8709#L4",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-949574BB8709#L5",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-949574BB8709#L6",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-949574BB8709#L7",
+          "decoder": "pam",
+          "rule_id": "5502",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session closed.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-E9515B6292FD",
+      "episode_id": "lab_ssh_run02_attack_three_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_run02_attack_three_2026-11-22.log",
+      "source_id": "SRC-E9515B6292FD",
+      "source_sha256": "e9515b6292fd84f8aeb1436c7e7b775ee4fc991731e87b73a9e9831092de5b46",
+      "line_count": 12,
+      "group_id": "ssh-20261122-run02",
+      "split": "development",
+      "sample_kind": "controlled_lab",
+      "reviewed_label": "simulated_attack",
+      "python_rule_status": "matched",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [
+        "SRC-E9515B6292FD#L2",
+        "SRC-E9515B6292FD#L5",
+        "SRC-E9515B6292FD#L8",
+        "SRC-E9515B6292FD#L10"
+      ],
+      "python_error": "none",
+      "wazuh_alert_count": 9,
+      "wazuh_high_level_count": 0,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5503",
+        "5760",
+        "5722",
+        "5503",
+        "5760",
+        "5722",
+        "5503",
+        "5760",
+        "5722",
+        "5715",
+        "5501",
+        "5502"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-E9515B6292FD#L1",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-E9515B6292FD#L2",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-E9515B6292FD#L3",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-E9515B6292FD#L4",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-E9515B6292FD#L5",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-E9515B6292FD#L6",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-E9515B6292FD#L7",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-E9515B6292FD#L8",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-E9515B6292FD#L9",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-E9515B6292FD#L10",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-E9515B6292FD#L11",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-E9515B6292FD#L12",
+          "decoder": "pam",
+          "rule_id": "5502",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session closed.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-247DDA3736F4",
+      "episode_id": "lab_ssh_run03_benign_three_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_run03_benign_three_2026-11-22.log",
+      "source_id": "SRC-247DDA3736F4",
+      "source_sha256": "247dda3736f4cdb1d36e9e0b91df355beaef233cca9e05d617dc08d31e030f71",
+      "line_count": 13,
+      "group_id": "ssh-20261122-run03",
+      "split": "validation",
+      "sample_kind": "controlled_lab",
+      "reviewed_label": "benign_unusual",
+      "python_rule_status": "matched",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [
+        "SRC-247DDA3736F4#L3",
+        "SRC-247DDA3736F4#L6",
+        "SRC-247DDA3736F4#L9",
+        "SRC-247DDA3736F4#L11"
+      ],
+      "python_error": "false_alarm",
+      "wazuh_alert_count": 10,
+      "wazuh_high_level_count": 0,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5557",
+        "5503",
+        "5760",
+        "5722",
+        "5503",
+        "5760",
+        "5722",
+        "5503",
+        "5760",
+        "5722",
+        "5715",
+        "5501",
+        "5502"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-247DDA3736F4#L1",
+          "decoder": "unix_chkpwd",
+          "rule_id": "5557",
+          "rule_level": 5,
+          "rule_description": "unix_chkpwd: Password check failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-247DDA3736F4#L2",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-247DDA3736F4#L3",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-247DDA3736F4#L4",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-247DDA3736F4#L5",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-247DDA3736F4#L6",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-247DDA3736F4#L7",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-247DDA3736F4#L8",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-247DDA3736F4#L9",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-247DDA3736F4#L10",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-247DDA3736F4#L11",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-247DDA3736F4#L12",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-247DDA3736F4#L13",
+          "decoder": "pam",
+          "rule_id": "5502",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session closed.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-D5FDB9F89E1B",
+      "episode_id": "lab_ssh_run03_attack_two_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_run03_attack_two_2026-11-22.log",
+      "source_id": "SRC-D5FDB9F89E1B",
+      "source_sha256": "d5fdb9f89e1bfeab547a575aa518c64fdd4de1af9e287e19a341d360f6863aab",
+      "line_count": 10,
+      "group_id": "ssh-20261122-run03",
+      "split": "validation",
+      "sample_kind": "controlled_lab",
+      "reviewed_label": "simulated_attack",
+      "python_rule_status": "no_match",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [],
+      "python_error": "miss",
+      "wazuh_alert_count": 8,
+      "wazuh_high_level_count": 0,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5503",
+        "5760",
+        "5722",
+        "5557",
+        "5503",
+        "5760",
+        "5722",
+        "5715",
+        "5501",
+        "5502"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-D5FDB9F89E1B#L1",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-D5FDB9F89E1B#L2",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-D5FDB9F89E1B#L3",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-D5FDB9F89E1B#L4",
+          "decoder": "unix_chkpwd",
+          "rule_id": "5557",
+          "rule_level": 5,
+          "rule_description": "unix_chkpwd: Password check failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-D5FDB9F89E1B#L5",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-D5FDB9F89E1B#L6",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-D5FDB9F89E1B#L7",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-D5FDB9F89E1B#L8",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-D5FDB9F89E1B#L9",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-D5FDB9F89E1B#L10",
+          "decoder": "pam",
+          "rule_id": "5502",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session closed.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-C1D3DA6832F5",
+      "episode_id": "lab_ssh_run04_benign_two_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_run04_benign_two_2026-11-22.log",
+      "source_id": "SRC-C1D3DA6832F5",
+      "source_sha256": "c1d3da6832f505c8c2a065140abdb538b9f40977434d39830d2c3932c44b9ee8",
+      "line_count": 10,
+      "group_id": "ssh-20261122-run04",
+      "split": "development",
+      "sample_kind": "controlled_lab",
+      "reviewed_label": "benign_unusual",
+      "python_rule_status": "no_match",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [],
+      "python_error": "none",
+      "wazuh_alert_count": 8,
+      "wazuh_high_level_count": 0,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5503",
+        "5760",
+        "5722",
+        "5557",
+        "5503",
+        "5760",
+        "5722",
+        "5715",
+        "5501",
+        "5502"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-C1D3DA6832F5#L1",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-C1D3DA6832F5#L2",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-C1D3DA6832F5#L3",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-C1D3DA6832F5#L4",
+          "decoder": "unix_chkpwd",
+          "rule_id": "5557",
+          "rule_level": 5,
+          "rule_description": "unix_chkpwd: Password check failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-C1D3DA6832F5#L5",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-C1D3DA6832F5#L6",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-C1D3DA6832F5#L7",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-C1D3DA6832F5#L8",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-C1D3DA6832F5#L9",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-C1D3DA6832F5#L10",
+          "decoder": "pam",
+          "rule_id": "5502",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session closed.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-6BFFB55D1E6C",
+      "episode_id": "lab_ssh_run04_attack_three_2026-11-22",
+      "source": "tests/fixtures/lab_ssh_run04_attack_three_2026-11-22.log",
+      "source_id": "SRC-6BFFB55D1E6C",
+      "source_sha256": "6bffb55d1e6c958b0430466fba86ec262670047eeed60da389917460b2d72444",
+      "line_count": 14,
+      "group_id": "ssh-20261122-run04",
+      "split": "development",
+      "sample_kind": "controlled_lab",
+      "reviewed_label": "simulated_attack",
+      "python_rule_status": "matched",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [
+        "SRC-6BFFB55D1E6C#L2",
+        "SRC-6BFFB55D1E6C#L6",
+        "SRC-6BFFB55D1E6C#L10",
+        "SRC-6BFFB55D1E6C#L12"
+      ],
+      "python_error": "none",
+      "wazuh_alert_count": 11,
+      "wazuh_high_level_count": 0,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5503",
+        "5760",
+        "5722",
+        "5557",
+        "5503",
+        "5760",
+        "5722",
+        "5557",
+        "5503",
+        "5760",
+        "5722",
+        "5715",
+        "5501",
+        "5502"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L1",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L2",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L3",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L4",
+          "decoder": "unix_chkpwd",
+          "rule_id": "5557",
+          "rule_level": 5,
+          "rule_description": "unix_chkpwd: Password check failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L5",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L6",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L7",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L8",
+          "decoder": "unix_chkpwd",
+          "rule_id": "5557",
+          "rule_level": 5,
+          "rule_description": "unix_chkpwd: Password check failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L9",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L10",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L11",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L12",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L13",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-6BFFB55D1E6C#L14",
+          "decoder": "pam",
+          "rule_id": "5502",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session closed.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-AAFB8DEE1D49",
+      "episode_id": "lab_ssh_paired_benign_one_2026-11-24",
+      "source": "tests/fixtures/lab_ssh_paired_benign_one_2026-11-24.log",
+      "source_id": "SRC-AAFB8DEE1D49",
+      "source_sha256": "aafb8dee1d4928c37663600e55101e709878bd53950e1ec0904818dbf071a521",
+      "line_count": 6,
+      "group_id": "ssh-20261124-run01",
+      "split": "validation",
+      "sample_kind": "controlled_lab",
+      "reviewed_label": "benign",
+      "python_rule_status": "no_match",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [],
+      "python_error": "none",
+      "wazuh_alert_count": 5,
+      "wazuh_high_level_count": 0,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5503",
+        "5760",
+        "5722",
+        "5715",
+        "5501",
+        "5502"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-AAFB8DEE1D49#L1",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-AAFB8DEE1D49#L2",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-AAFB8DEE1D49#L3",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-AAFB8DEE1D49#L4",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-AAFB8DEE1D49#L5",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-AAFB8DEE1D49#L6",
+          "decoder": "pam",
+          "rule_id": "5502",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session closed.",
+          "alert_generated": true
+        }
+      ]
+    },
+    {
+      "observation_id": "OBS-1A747B53F250",
+      "episode_id": "lab_ssh_paired_attack_three_2026-11-24",
+      "source": "tests/fixtures/lab_ssh_paired_attack_three_2026-11-24.log",
+      "source_id": "SRC-1A747B53F250",
+      "source_sha256": "1a747b53f2501a0eaf5d97c3d3d2ade1a624dfc6da7231d214fb28314ff00c9a",
+      "line_count": 12,
+      "group_id": "ssh-20261124-run01",
+      "split": "validation",
+      "sample_kind": "controlled_lab",
+      "reviewed_label": "simulated_attack",
+      "python_rule_status": "matched",
+      "python_rule_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+      "python_evidence_refs": [
+        "SRC-1A747B53F250#L2",
+        "SRC-1A747B53F250#L5",
+        "SRC-1A747B53F250#L8",
+        "SRC-1A747B53F250#L10"
+      ],
+      "python_error": "none",
+      "wazuh_alert_count": 9,
+      "wazuh_high_level_count": 0,
+      "wazuh_brute_force_rule_refs": [],
+      "wazuh_rule_ids_in_line_order": [
+        "5503",
+        "5760",
+        "5722",
+        "5503",
+        "5760",
+        "5722",
+        "5503",
+        "5760",
+        "5722",
+        "5715",
+        "5501",
+        "5502"
+      ],
+      "wazuh_records": [
+        {
+          "raw_ref": "SRC-1A747B53F250#L1",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-1A747B53F250#L2",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-1A747B53F250#L3",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-1A747B53F250#L4",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-1A747B53F250#L5",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-1A747B53F250#L6",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-1A747B53F250#L7",
+          "decoder": "pam",
+          "rule_id": "5503",
+          "rule_level": 5,
+          "rule_description": "PAM: User login failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-1A747B53F250#L8",
+          "decoder": "sshd",
+          "rule_id": "5760",
+          "rule_level": 5,
+          "rule_description": "sshd: authentication failed.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-1A747B53F250#L9",
+          "decoder": "sshd",
+          "rule_id": "5722",
+          "rule_level": 0,
+          "rule_description": "sshd: ssh connection closed.",
+          "alert_generated": false
+        },
+        {
+          "raw_ref": "SRC-1A747B53F250#L10",
+          "decoder": "sshd",
+          "rule_id": "5715",
+          "rule_level": 3,
+          "rule_description": "sshd: authentication success.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-1A747B53F250#L11",
+          "decoder": "pam",
+          "rule_id": "5501",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session opened.",
+          "alert_generated": true
+        },
+        {
+          "raw_ref": "SRC-1A747B53F250#L12",
+          "decoder": "pam",
+          "rule_id": "5502",
+          "rule_level": 3,
+          "rule_description": "PAM: Login session closed.",
+          "alert_generated": true
+        }
+      ]
+    }
+  ]
+}

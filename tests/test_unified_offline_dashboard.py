@@ -9,7 +9,8 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
-from unified_offline_dashboard import ROOT, _source_lines, build_dashboard, render_html
+from unified_offline_dashboard import (ROOT, _source_lines, _wazuh_source_lines,
+                                       build_dashboard, render_html)
 
 
 class Anchors(HTMLParser):
@@ -37,6 +38,8 @@ class UnifiedOfflineDashboardTests(unittest.TestCase):
         self.assertEqual(29, len(rows))
         self.assertEqual(15, sum(row["case_type"] == "authentication" for row in rows))
         self.assertEqual(14, sum(row["case_type"] == "network" for row in rows))
+        self.assertEqual(116, sum(row["wazuh_result"]["alert_count"] for row in rows
+                                  if row["wazuh_result"] is not None))
         self.assertEqual(set(originals), {row["observation_id"] for row in rows})
         for row in rows:
             original = originals[row["observation_id"]]
@@ -50,6 +53,18 @@ class UnifiedOfflineDashboardTests(unittest.TestCase):
                 self.assertIn(f'id="event-{row["observation_id"]}-{event_id}"', page)
             if row["case_type"] == "network":
                 self.assertIsNone(row["hybrid_result"])
+                self.assertIsNone(row["wazuh_result"])
+            else:
+                wazuh = row["wazuh_result"]
+                self.assertEqual("4.14.11", wazuh["version"])
+                for item in wazuh["lines"]:
+                    self.assertIn(
+                        f'id="wazuh-{row["observation_id"]}-{item["line_number"]}"', page
+                    )
+                    self.assertIn(item["record"]["raw_ref"], page)
+        singleton = next(row for row in rows if row["source_sha256"].startswith("dba0a8e1af81"))
+        self.assertEqual("no_match", singleton["rule_result"]["status"])
+        self.assertEqual(4, singleton["wazuh_result"]["alert_count"])
         for forbidden in ("simulated_attack", "benign_unusual", "scenario_label",
                           "tests/fixtures/", "synthetic_attack_two_failures"):
             self.assertNotIn(forbidden, page)
@@ -58,6 +73,8 @@ class UnifiedOfflineDashboardTests(unittest.TestCase):
         self.assertEqual(len(anchors.ids), len(set(anchors.ids)))
         self.assertLessEqual(set(anchors.links), set(anchors.ids))
         self.assertIn("Network fusion: not defined", page)
+        self.assertIn("not an episode-level attack decision", page)
+        self.assertIn("Wazuh logtest: unavailable for network observations", page)
         self.assertIn('id="case-filter"', page)
         self.assertIn('id="result-filter"', page)
 
@@ -74,6 +91,18 @@ class UnifiedOfflineDashboardTests(unittest.TestCase):
                 _source_lines(root, "tests/fixtures/source.log", digest)
             with self.assertRaisesRegex(ValueError, "outside committed fixtures"):
                 _source_lines(root, "../outside.log", digest)
+
+    def test_wazuh_records_must_cover_verified_source_lines_in_order(self):
+        source = {"source_id": "SRC-TEST", "source_sha256": "abc", "line_count": 2}
+        record = lambda number: {"raw_ref": f"SRC-TEST#L{number}",
+                                 "decoder": "sshd", "rule_id": "5760",
+                                 "rule_level": 5, "rule_description": "failure",
+                                 "alert_generated": True}
+        snapshot = {**source, "records": [record(1), record(2)]}
+        self.assertEqual(2, len(_wazuh_source_lines(snapshot, source, ["one", "two"])))
+        snapshot["records"][1]["raw_ref"] = "SRC-TEST#L3"
+        with self.assertRaisesRegex(ValueError, "source reference differs"):
+            _wazuh_source_lines(snapshot, source, ["one", "two"])
 
     def test_one_command_writes_deterministic_html(self):
         with tempfile.TemporaryDirectory() as directory:
