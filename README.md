@@ -224,6 +224,23 @@ The committed outputs are
 [`comparison.json`](demo/heldout_2026-11-30/comparison.json). The 20 opened
 cases are no longer untouched test data for future model revisions.
 
+## Post-test engineering candidate
+
+The [candidate-v2 result](docs/CANDIDATE_V2_RESULT_2026-11-30.md) fixes
+same-second SSH ordering using source-line position, while preserving the
+frozen v1 files and comparison. It fits the SSH model only on the original
+nine development cases and shows decisions on the existing validation cases;
+it does not score the opened held-out groups. A separate network context
+policy requires an independently supplied approval record. None exists for
+the current network fixtures, so the policy reports context as unavailable.
+
+Open the [common candidate view](demo/unified_candidate_v2/report.html) to
+compare SSH v1 and v2 outputs and inspect network context status across the
+original 29 development/validation cases. The page excludes scenario labels
+and provides source-line links. Its [preview](demo/unified_candidate_v2/preview.png)
+shows the first screen. Run the two regeneration commands in the result
+document after any change to candidate code.
+
 ## Combined offline analyst view
 
 Regenerate one self-contained, read-only HTML screen for both cases from the

@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "purpose": "internal selected-case engineering comparison, not held-out evidence",
+  "development_count": 11,
+  "validation_count": 4,
+  "held_out_count": 0,
+  "episodes": [
+    {
+      "episode_id": "lab_ssh_one_failure_2026-11-17",
+      "observation_id": "OBS-DBA0A8E1AF81",
+      "split": "development",
+      "label": "benign",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "hybrid_status": "no_finding"
+    },
+    {
+      "episode_id": "lab_ssh_two_failures_2026-11-17",
+      "observation_id": "OBS-DACAEB6B8D5B",
+      "split": "development",
+      "label": "benign_unusual",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "hybrid_status": "no_finding"
+    },
+    {
+      "episode_id": "lab_ssh_2026-11-17",
+      "observation_id": "OBS-960708A43E62",
+      "split": "development",
+      "label": "simulated_attack",
+      "rule_status": "matched",
+      "ml_status": "matched",
+      "hybrid_status": "finding"
+    },
+    {
+      "episode_id": "synthetic_benign_three_typos",
+      "observation_id": "OBS-F00EF80E7343",
+      "split": "development",
+      "label": "benign_unusual",
+      "rule_status": "matched",
+      "ml_status": "matched",
+      "hybrid_status": "finding"
+    },
+    {
+      "episode_id": "synthetic_attack_two_failures",
+      "observation_id": "OBS-8C6FA70503F0",
+      "split": "development",
+      "label": "simulated_attack",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "hybrid_status": "no_finding"
+    },
+    {
+      "episode_id": "lab_ssh_benign_three_2026-11-22",
+      "observation_id": "OBS-CA7A7E900D8A",
+      "split": "development",
+      "label": "benign_unusual",
+      "rule_status": "matched",
+      "ml_status": "matched",
+      "hybrid_status": "finding"
+    },
+    {
+      "episode_id": "lab_ssh_attack_two_2026-11-22",
+      "observation_id": "OBS-3787B0FC2A67",
+      "split": "development",
+      "label": "simulated_attack",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "hybrid_status": "no_finding"
+    },
+    {
+      "episode_id": "lab_ssh_run02_benign_one_2026-11-22",
+      "observation_id": "OBS-949574BB8709",
+      "split": "development",
+      "label": "benign",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "hybrid_status": "no_finding"
+    },
+    {
+      "episode_id": "lab_ssh_run02_attack_three_2026-11-22",
+      "observation_id": "OBS-E9515B6292FD",
+      "split": "development",
+      "label": "simulated_attack",
+      "rule_status": "matched",
+      "ml_status": "matched",
+      "hybrid_status": "finding"
+    },
+    {
+      "episode_id": "lab_ssh_run03_benign_three_2026-11-22",
+      "observation_id": "OBS-247DDA3736F4",
+      "split": "validation",
+      "label": "benign_unusual",
+      "rule_status": "matched",
+      "ml_status": "matched",
+      "hybrid_status": "finding"
+    },
+    {
+      "episode_id": "lab_ssh_run03_attack_two_2026-11-22",
+      "observation_id": "OBS-D5FDB9F89E1B",
+      "split": "validation",
+      "label": "simulated_attack",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "hybrid_status": "no_finding"
+    },
+    {
+      "episode_id": "lab_ssh_run04_benign_two_2026-11-22",
+      "observation_id": "OBS-C1D3DA6832F5",
+      "split": "development",
+      "label": "benign_unusual",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "hybrid_status": "no_finding"
+    },
+    {
+      "episode_id": "lab_ssh_run04_attack_three_2026-11-22",
+      "observation_id": "OBS-6BFFB55D1E6C",
+      "split": "development",
+      "label": "simulated_attack",
+      "rule_status": "matched",
+      "ml_status": "matched",
+      "hybrid_status": "finding"
+    },
+    {
+      "episode_id": "lab_ssh_paired_benign_one_2026-11-24",
+      "observation_id": "OBS-AAFB8DEE1D49",
+      "split": "validation",
+      "label": "benign",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "hybrid_status": "no_finding"
+    },
+    {
+      "episode_id": "lab_ssh_paired_attack_three_2026-11-24",
+      "observation_id": "OBS-1A747B53F250",
+      "split": "validation",
+      "label": "simulated_attack",
+      "rule_status": "matched",
+      "ml_status": "matched",
+      "hybrid_status": "finding"
+    }
+  ]
+}
