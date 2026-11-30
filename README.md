@@ -202,11 +202,14 @@ Four new groups, two SSH and two network, with five cases each are fixed in
 [the pre-capture plan](docs/HELDOUT_FOUR_GROUP_PLAN_2026-11-30.md). Exact
 detector-code hashes and the baseline commit are in
 `plans/heldout_freeze_2026-11-30.json`. The two raw network PCAPs and their
-receipts are already retained outside Git on V:; see
+receipts are retained outside Git on V:; see
 [the source-stage record](docs/NETWORK_HOLDOUT_CAPTURE_2026-11-30.md).
-SSH source capture, Zeek extraction, independent reviews, and the one-time
-held-out comparison are separate pending steps. The new groups are excluded
-from the current model fit and existing dashboard.
+Both SSH groups were captured and verified; their ten pseudonymised journals
+and reviewer packets are committed. See
+[the SSH source record](docs/SSH_HOLDOUT_CAPTURE_2026-11-30.md).
+Network Zeek extraction, independent reviews, and the one-time held-out
+comparison are separate pending steps. The new groups are excluded from the
+current model fit and existing dashboard.
 
 ## Combined offline analyst view
 
