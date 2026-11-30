@@ -48,8 +48,9 @@ Each result has `observation_id`, `case_type`, a UTC window, `detector_id`,
 `score_type=boolean`; an ML candidate uses `score_type=candidate_score`.
 The ML score is not an attack probability without separate calibration.
 Labels and second-review decisions are never detector inputs.
-The first network rule result uses the same detector-result shape with
-`case_type=network` and a boolean score; no network ML result exists yet.
+The first network rule and logistic-candidate results use this same shape with
+`case_type=network`. Their offline comparison retains separate detector
+records; there is no network fusion policy yet.
 
 ## Network feature record
 
@@ -59,7 +60,8 @@ record per episode with source provenance, UTC bounds, and resolvable event
 IDs outside a numeric `features` object. The `features` object has six fields
 defined in `NETWORK_FEATURES_V1_2026-11-29.md`; it contains no labels,
 scenario identifiers, absolute endpoint or port values, rule status, or
-rule score. This is a prepared feature contract, not a network ML result.
+rule score. The first network ML candidate consumes only these six numeric
+fields; feature records retain provenance and source references separately.
 
 ## Hybrid review result
 

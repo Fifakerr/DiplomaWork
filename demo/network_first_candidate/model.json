@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "model_family": "full_batch_logistic_regression",
+  "score_type": "candidate_score_not_calibrated_probability",
+  "feature_names": [
+    "connection_count",
+    "distinct_destination_port_count",
+    "destination_port_diversity_ratio",
+    "rej_fraction",
+    "event_span_seconds",
+    "median_interarrival_seconds"
+  ],
+  "feature_set_version": "sha256:c6267cca64f7c180972a0a60524d17e1e64d3f82b1d26967a1565af44de1dd55",
+  "feature_means": [
+    17.625,
+    9.75,
+    0.758125,
+    0.75,
+    11.05137425,
+    1.167939125
+  ],
+  "feature_scales": [
+    9.616879691459179,
+    5.494315243958978,
+    0.418956572182607,
+    0.4330127018922193,
+    17.13202571579786,
+    1.9300628873307755
+  ],
+  "weights": [
+    -0.2522034032423341,
+    0.2812813179392433,
+    0.30410516629831724,
+    0.30455473439423614,
+    0.03388989845225166,
+    0.04337178428507544
+  ],
+  "intercept": -0.7330873742377552,
+  "match_threshold": 0.5,
+  "learning_rate": 0.1,
+  "steps": 1200,
+  "l2_coefficient": 1.0,
+  "training_observation_ids": [
+    "ND01-A",
+    "ND01-B",
+    "ND01-C",
+    "ND02-A",
+    "ND02-B",
+    "ND02-C",
+    "ND02-D",
+    "ND02-E"
+  ],
+  "training_group_ids": [
+    "network-dev-20261127-nd02-run01",
+    "network-dev-20261127-run02"
+  ],
+  "training_source_sha256": {
+    "ND01-A": "6e88a31b2d7a6c6c1741902c5021a94c46a7dacde793fecbe51c1deb88cd5418",
+    "ND01-B": "6e88a31b2d7a6c6c1741902c5021a94c46a7dacde793fecbe51c1deb88cd5418",
+    "ND01-C": "6e88a31b2d7a6c6c1741902c5021a94c46a7dacde793fecbe51c1deb88cd5418",
+    "ND02-A": "3cde157de05577ab9ac9180cc22fc3afaf28f57adc4405d134a9cd9a62b73d83",
+    "ND02-B": "3cde157de05577ab9ac9180cc22fc3afaf28f57adc4405d134a9cd9a62b73d83",
+    "ND02-C": "3cde157de05577ab9ac9180cc22fc3afaf28f57adc4405d134a9cd9a62b73d83",
+    "ND02-D": "3cde157de05577ab9ac9180cc22fc3afaf28f57adc4405d134a9cd9a62b73d83",
+    "ND02-E": "3cde157de05577ab9ac9180cc22fc3afaf28f57adc4405d134a9cd9a62b73d83"
+  },
+  "training_label_provenance_counts": {
+    "construction_only": 3,
+    "reviewer_agreed": 5
+  },
+  "training_targets_sha256": "9fa5e7dea356f4c85c977fbce94ec43e4f2cf912a5370912b9db25043a34f800",
+  "model_id": "network-logreg-v0-1c383ff46070"
+}

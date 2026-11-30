@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "purpose": "descriptive selected-case comparison, not an accuracy estimate",
+  "training_count": 8,
+  "validation_count": 6,
+  "held_out_count": 0,
+  "limitations": [
+    "Eight development episodes and six selected validation episodes come from one loopback VM.",
+    "ND01 training labels have no independent second review.",
+    "ND03 features, rule outputs, and labels were inspected before network ML design.",
+    "Network metadata does not establish operator authorisation.",
+    "The ML score is uncalibrated; no held-out network test exists."
+  ],
+  "episodes": [
+    {
+      "observation_id": "ND01-A",
+      "group_id": "network-dev-20261127-run02",
+      "split": "development_engineering_only",
+      "scenario_label": "benign",
+      "label_provenance": "construction_only",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "ml_score": 0.07815390702466912,
+      "disagreement": false
+    },
+    {
+      "observation_id": "ND01-B",
+      "group_id": "network-dev-20261127-run02",
+      "split": "development_engineering_only",
+      "scenario_label": "benign_unusual",
+      "label_provenance": "construction_only",
+      "rule_status": "matched",
+      "ml_status": "no_match",
+      "ml_score": 0.48375260935101283,
+      "disagreement": true
+    },
+    {
+      "observation_id": "ND01-C",
+      "group_id": "network-dev-20261127-run02",
+      "split": "development_engineering_only",
+      "scenario_label": "simulated_attack",
+      "label_provenance": "construction_only",
+      "rule_status": "matched",
+      "ml_status": "no_match",
+      "ml_score": 0.4837592821535925,
+      "disagreement": true
+    },
+    {
+      "observation_id": "ND02-A",
+      "group_id": "network-dev-20261127-nd02-run01",
+      "split": "development_engineering_only",
+      "scenario_label": "benign",
+      "label_provenance": "reviewer_agreed",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "ml_score": 0.05372217255999198,
+      "disagreement": false
+    },
+    {
+      "observation_id": "ND02-B",
+      "group_id": "network-dev-20261127-nd02-run01",
+      "split": "development_engineering_only",
+      "scenario_label": "benign_unusual",
+      "label_provenance": "reviewer_agreed",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "ml_score": 0.4911924860702865,
+      "disagreement": false
+    },
+    {
+      "observation_id": "ND02-C",
+      "group_id": "network-dev-20261127-nd02-run01",
+      "split": "development_engineering_only",
+      "scenario_label": "benign_unusual",
+      "label_provenance": "reviewer_agreed",
+      "rule_status": "matched",
+      "ml_status": "no_match",
+      "ml_score": 0.4590763119114172,
+      "disagreement": true
+    },
+    {
+      "observation_id": "ND02-D",
+      "group_id": "network-dev-20261127-nd02-run01",
+      "split": "development_engineering_only",
+      "scenario_label": "simulated_attack",
+      "label_provenance": "reviewer_agreed",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "ml_score": 0.4912370298264697,
+      "disagreement": false
+    },
+    {
+      "observation_id": "ND02-E",
+      "group_id": "network-dev-20261127-nd02-run01",
+      "split": "development_engineering_only",
+      "scenario_label": "simulated_attack",
+      "label_provenance": "reviewer_agreed",
+      "rule_status": "matched",
+      "ml_status": "no_match",
+      "ml_score": 0.4591062375844485,
+      "disagreement": true
+    },
+    {
+      "observation_id": "ND03-A",
+      "group_id": "network-val-20261128-nd03-run01",
+      "split": "validation",
+      "scenario_label": "benign",
+      "label_provenance": "reviewer_agreed",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "ml_score": 0.08408556069163124,
+      "disagreement": false
+    },
+    {
+      "observation_id": "ND03-B",
+      "group_id": "network-val-20261128-nd03-run01",
+      "split": "validation",
+      "scenario_label": "benign_unusual",
+      "label_provenance": "reviewer_agreed",
+      "rule_status": "matched",
+      "ml_status": "no_match",
+      "ml_score": 0.4345771190927489,
+      "disagreement": true
+    },
+    {
+      "observation_id": "ND03-C",
+      "group_id": "network-val-20261128-nd03-run01",
+      "split": "validation",
+      "scenario_label": "benign_unusual",
+      "label_provenance": "reviewer_agreed",
+      "rule_status": "matched",
+      "ml_status": "no_match",
+      "ml_score": 0.4806257686008616,
+      "disagreement": true
+    },
+    {
+      "observation_id": "ND03-D",
+      "group_id": "network-val-20261128-nd03-run01",
+      "split": "validation",
+      "scenario_label": "simulated_attack",
+      "label_provenance": "reviewer_agreed",
+      "rule_status": "matched",
+      "ml_status": "no_match",
+      "ml_score": 0.4807743514620571,
+      "disagreement": true
+    },
+    {
+      "observation_id": "ND03-E",
+      "group_id": "network-val-20261128-nd03-run01",
+      "split": "validation",
+      "scenario_label": "simulated_attack",
+      "label_provenance": "reviewer_agreed",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "ml_score": 0.4874993345440123,
+      "disagreement": false
+    },
+    {
+      "observation_id": "ND03-F",
+      "group_id": "network-val-20261128-nd03-run01",
+      "split": "validation",
+      "scenario_label": "simulated_attack",
+      "label_provenance": "reviewer_agreed",
+      "rule_status": "no_match",
+      "ml_status": "no_match",
+      "ml_score": 0.42838686917433677,
+      "disagreement": false
+    }
+  ]
+}

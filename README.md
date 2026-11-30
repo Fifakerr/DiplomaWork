@@ -129,8 +129,8 @@ and matches both a permitted inventory and a simulated sweep, with Zeek
 source-line evidence. The raw PCAP stays in ignored `lab_inbox`; the 57-row
 Zeek source and separate construction labels are committed fixtures. See
 `docs/NETWORK_DEV_RULE_RESULT_2026-11-27.md` for the capture provenance and
-limits. This is an engineering sample, not a trained network ML or hybrid
-detector.
+limits. This rule replay is an engineering sample; the later ML candidate is
+documented below.
 
 The second controlled network group, ND02, adds slow and fast multiport
 activity. Its [capture and frozen-rule result](docs/NETWORK_ND02_RESULT_2026-11-27.md)
@@ -150,7 +150,8 @@ Generate the eight ND01/ND02 feature records from the committed Zeek sources:
 The output is `demo/network_features.json`. Only the nested `features` object
 is a future model input; group, split, observation ID, and source references
 are provenance. See `docs/NETWORK_FEATURES_V1_2026-11-29.md` for definitions
-and limits. No network model has been fitted to these eight development cases.
+and limits. This command only extracts features; the later ML command fits on
+these eight development episodes.
 
 The separately preassigned ND03 validation capture is documented in
 `docs/NETWORK_ND03_CAPTURE_RESULT_2026-11-29.md`; its frozen rule and feature
@@ -170,7 +171,11 @@ development episodes. Run the offline comparison from the project root:
 ```
 
 The command writes a versioned model, label-free analyst findings and HTML,
-and a separate descriptive evaluation JSON. ND03 is scored only after the
-implementation is frozen; its six episodes never fit the model or scaler.
+and a separate descriptive evaluation JSON. ND03 was scored only after the
+implementation was frozen; its six episodes did not fit the model or scaler.
+At the fixed threshold 0.5, the model matched none of the 14 selected cases;
+the frozen rule matched seven. See
+[the first network ML result](docs/NETWORK_FIRST_ML_RESULT_2026-11-30.md)
+and [the offline analyst view](demo/network_first_candidate/report.html).
 The selected single-VM data and absence of a held-out group preclude an
 operational accuracy claim.
