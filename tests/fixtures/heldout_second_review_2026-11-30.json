@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "packet": "docs/HELDOUT_REVIEW_COVER_2026-11-30.md",
+  "provenance": "User-forwarded colleague response. User confirmed the colleague saw only the packet, without assistant example, construction labels, or detector results, and that reviewer ID and UTC time apply to all 20 cases. The project cannot independently verify identity or packet access. The first 18 basis strings exactly match an example the assistant gave the user before the user forwarded this response; this unexplained overlap limits the strength of the independence claim.",
+  "reviews": [
+    {"case_id": "H01-A", "label": "benign", "basis": "Разрешённый вход без ошибок.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "H01-B", "label": "benign", "basis": "Одна ошибка, затем разрешённый вход.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "H01-C", "label": "benign_unusual", "basis": "Три ошибки похожи на подбор, но действие разрешено.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "H01-D", "label": "simulated_attack", "basis": "Две ошибки и вход в рамках имитации неразрешённого подбора.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "H01-E", "label": "simulated_attack", "basis": "Та же имитация с тремя ошибками.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "H02-A", "label": "benign", "basis": "Одна ошибка в отдельном подключении, затем разрешённый вход.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "H02-B", "label": "benign_unusual", "basis": "Две намеренные ошибки разрешённого пользователя.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "H02-C", "label": "benign_unusual", "basis": "Четыре ошибки выглядят подозрительно, но действие разрешено.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "H02-D", "label": "simulated_attack", "basis": "Три ошибки и вход в рамках учебной имитации подбора.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "H02-E", "label": "simulated_attack", "basis": "Та же имитация с четырьмя ошибками.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "NH01-A", "label": "benign", "basis": "Разрешённые соединения с двумя временными сервисами.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "NH01-B", "label": "benign_unusual", "basis": "Быстрая инвентаризация шести портов разрешена оператором.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "NH01-C", "label": "benign_unusual", "basis": "Быстрая инвентаризация девяти портов разрешена оператором.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "NH01-D", "label": "simulated_attack", "basis": "Учебная имитация неразрешённого перебора шести портов.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "NH01-E", "label": "simulated_attack", "basis": "Та же имитация для девяти портов; обратный порядок номеров строк не меняет последовательность по времени.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "NH02-A", "label": "benign", "basis": "Разрешённые соединения с двумя временными сервисами.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "NH02-B", "label": "benign_unusual", "basis": "Медленная инвентаризация десяти портов разрешена оператором.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "NH02-C", "label": "benign_unusual", "basis": "Инвентаризация семи портов со средним темпом разрешена.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "NH02-D", "label": "simulated_attack", "basis": "имитация неразрешённого перебора. L40–L46: семь отклонённых подключений к портам 31700–31706 с интервалами около 2,7 секунды.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"},
+    {"case_id": "NH02-E", "label": "simulated_attack", "basis": "Оператор описывает учебную имитацию медленного сканирования. L47–L56: десять отклонённых подключений к портам 31800–31809 с интервалами около четырёх секунд.", "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-30T15:06:34Z"}
+  ]
+}
