@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "group_id": "ssh-holdout-20261130-run02",
+  "label_basis": "predeclared laboratory actions; independent review pending",
+  "labels": {
+    "H02-A": "benign",
+    "H02-B": "benign_unusual",
+    "H02-C": "benign_unusual",
+    "H02-D": "simulated_attack",
+    "H02-E": "simulated_attack"
+  }
+}

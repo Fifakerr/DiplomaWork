@@ -1,0 +1,7 @@
+Nov 30 08:42:03 lab-host-h01 unix_chkpwd[9865]: password check failed for user (labuser)
+Nov 30 08:42:03 lab-host-h01 sshd-session[9849]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=labuser
+Nov 30 08:42:05 lab-host-h01 sshd-session[9849]: Failed password for labuser from 127.0.0.1 port 37360 ssh2
+Nov 30 08:42:05 lab-host-h01 sshd-session[9849]: Connection closed by authenticating user labuser 127.0.0.1 port 37360 [preauth]
+Nov 30 08:42:06 lab-host-h01 sshd-session[9883]: Accepted password for labuser from 127.0.0.1 port 37372 ssh2
+Nov 30 08:42:06 lab-host-h01 sshd-session[9883]: pam_unix(sshd:session): session opened for user labuser(uid=1000) by labuser(uid=0)
+Nov 30 08:42:06 lab-host-h01 sshd-session[9883]: pam_unix(sshd:session): session closed for user labuser

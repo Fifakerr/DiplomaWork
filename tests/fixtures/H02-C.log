@@ -1,0 +1,18 @@
+Nov 30 09:12:49 lab-host-h02 unix_chkpwd[25822]: password check failed for user (labuser)
+Nov 30 09:12:49 lab-host-h02 sshd-session[25820]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=labuser
+Nov 30 09:12:50 lab-host-h02 sshd-session[25820]: Failed password for labuser from 127.0.0.1 port 33616 ssh2
+Nov 30 09:12:51 lab-host-h02 sshd-session[25820]: Connection closed by authenticating user labuser 127.0.0.1 port 33616 [preauth]
+Nov 30 09:12:51 lab-host-h02 unix_chkpwd[25842]: password check failed for user (labuser)
+Nov 30 09:12:51 lab-host-h02 sshd-session[25840]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=labuser
+Nov 30 09:12:53 lab-host-h02 sshd-session[25840]: Failed password for labuser from 127.0.0.1 port 33628 ssh2
+Nov 30 09:12:55 lab-host-h02 sshd-session[25840]: Connection closed by authenticating user labuser 127.0.0.1 port 33628 [preauth]
+Nov 30 09:12:56 lab-host-h02 unix_chkpwd[25886]: password check failed for user (labuser)
+Nov 30 09:12:56 lab-host-h02 sshd-session[25884]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=labuser
+Nov 30 09:12:58 lab-host-h02 sshd-session[25884]: Failed password for labuser from 127.0.0.1 port 33638 ssh2
+Nov 30 09:13:00 lab-host-h02 sshd-session[25884]: Connection closed by authenticating user labuser 127.0.0.1 port 33638 [preauth]
+Nov 30 09:13:01 lab-host-h02 sshd-session[25928]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=labuser
+Nov 30 09:13:02 lab-host-h02 sshd-session[25928]: Failed password for labuser from 127.0.0.1 port 48278 ssh2
+Nov 30 09:13:03 lab-host-h02 sshd-session[25928]: Connection closed by authenticating user labuser 127.0.0.1 port 48278 [preauth]
+Nov 30 09:13:03 lab-host-h02 sshd-session[25948]: Accepted password for labuser from 127.0.0.1 port 48282 ssh2
+Nov 30 09:13:03 lab-host-h02 sshd-session[25948]: pam_unix(sshd:session): session opened for user labuser(uid=1000) by labuser(uid=0)
+Nov 30 09:13:03 lab-host-h02 sshd-session[25948]: pam_unix(sshd:session): session closed for user labuser
