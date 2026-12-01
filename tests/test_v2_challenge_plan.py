@@ -43,10 +43,16 @@ class V2ChallengePlanningTests(unittest.TestCase):
         matched = select_context("X", [event], rule, ml, approvals)
         self.assertEqual("lab-schedule:CTX-V2-FAST", matched["context_ref"])
         self.assertEqual("expected_authorized_activity", matched["status"])
+        slow = dict(event, network={**event["network"], "resp_port": 32500})
+        self.assertEqual("lab-schedule:CTX-V2-SLOW",
+                         select_context("X", [slow], rule, ml, approvals)["context_ref"])
         unscheduled = dict(event, network={**event["network"], "resp_port": 32600})
         result = select_context("X", [unscheduled], rule, ml, approvals)
         self.assertEqual("context_unavailable", result["context_status"])
         self.assertEqual("needs_review", result["status"])
+        late = dict(event, event_time_utc="2026-12-01T18:00:00Z")
+        self.assertEqual("context_unavailable",
+                         select_context("X", [late], rule, ml, approvals)["context_status"])
         with self.assertRaisesRegex(ValueError, "multiple approval"):
             select_context("X", [event], rule, ml, [approvals[0], approvals[0]])
 
