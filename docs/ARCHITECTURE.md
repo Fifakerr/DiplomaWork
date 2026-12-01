@@ -47,3 +47,12 @@ SSH has its existing OR fusion result; network shows the rule and ML candidate
 independently. This page is a read-only
 demonstration, not the API, database, analyst feedback workflow, or network
 fusion shown in the proposed diagram.
+
+**Frozen challenge interface (1 December 2026).**
+`v2_challenge_dashboard.py` renders a separate label-free HTML page for the
+five SSH and five network laboratory challenge cases. It displays frozen
+v1/v2 SSH detector and OR results, network rule/ML and laboratory schedule
+context, and verified source-line evidence. It reads the committed
+`findings.json` snapshot and source fixtures, not reviewer labels or the
+comparison artifact. The schedule is project-authored, and the page has no
+live ingestion or analyst feedback storage.

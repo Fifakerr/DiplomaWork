@@ -241,6 +241,25 @@ and provides source-line links. Its [preview](demo/unified_candidate_v2/preview.
 shows the first screen. Run the two regeneration commands in the result
 document after any change to candidate code.
 
+## Frozen v2 challenge demonstration
+
+The separate [ten-case challenge result](docs/V2_CHALLENGE_RESULT_2026-12-01.md)
+was scored once after the source packets and user-relayed review were
+committed. Regenerate its **label-free**, read-only page from the frozen
+`findings.json` and verified SSH/Zeek source fixtures:
+
+```powershell
+& (Get-Command python,python3 -All | Where-Object { $_.Source -notlike '*\WindowsApps\*' } | Select-Object -First 1 -ExpandProperty Source) -B v2_challenge_dashboard.py
+```
+
+Open [the challenge page](demo/v2_challenge_2026-12-01/report.html) or its
+[preview](demo/v2_challenge_2026-12-01/preview.png). It shows five SSH cases
+with frozen v1/v2 rule, ML, and OR outcomes; five network cases with rule,
+ML, and schedule-context status; and links to verified source lines. It
+does not read review labels or `comparison.json`. The [walkthrough](docs/V2_CHALLENGE_DEMO_2026-12-01.md)
+explains the page and its limits. The older 29-case candidate view above
+remains a development/validation demonstration.
+
 ## Combined offline analyst view
 
 Regenerate one self-contained, read-only HTML screen for both cases from the
