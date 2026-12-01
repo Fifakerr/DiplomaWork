@@ -1,0 +1,6 @@
+Dec 01 08:04:58 lab-host-v2 sshd-session[5892]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=labuser
+Dec 01 08:05:00 lab-host-v2 sshd-session[5892]: Failed password for labuser from 127.0.0.1 port 43920 ssh2
+Dec 01 08:05:00 lab-host-v2 sshd-session[5892]: Connection closed by authenticating user labuser 127.0.0.1 port 43920 [preauth]
+Dec 01 08:05:00 lab-host-v2 sshd-session[5917]: Accepted password for labuser from 127.0.0.1 port 43932 ssh2
+Dec 01 08:05:01 lab-host-v2 sshd-session[5917]: pam_unix(sshd:session): session opened for user labuser(uid=1000) by labuser(uid=0)
+Dec 01 08:05:01 lab-host-v2 sshd-session[5917]: pam_unix(sshd:session): session closed for user labuser

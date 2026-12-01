@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "group_id": "ssh-holdout-20261201-run01",
+  "split": "held_out_test",
+  "episodes": [
+    {
+      "episode_id": "S2-A",
+      "sample_kind": "controlled_lab",
+      "source": "tests/fixtures/S2-A.log",
+      "source_sha256": "3db76a0dd7ddf24499bfebbf68500c8007e4c832ac7560638bc46c0cce2c7e42",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-12-01T12:59:56Z",
+      "end_utc": "2026-12-01T12:59:56Z"
+    },
+    {
+      "episode_id": "S2-B",
+      "sample_kind": "controlled_lab",
+      "source": "tests/fixtures/S2-B.log",
+      "source_sha256": "6a0ba46a21dfd0f1757d9db3369b6b0ae93b1459e8f3b74f58037dc0c6ed980d",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-12-01T13:04:57Z",
+      "end_utc": "2026-12-01T13:05:01Z"
+    },
+    {
+      "episode_id": "S2-C",
+      "sample_kind": "controlled_lab",
+      "source": "tests/fixtures/S2-C.log",
+      "source_sha256": "857fa49699784945c1690139ad2b4ad2ce44ee9b1f0070068536140c7a929f88",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-12-01T13:10:02Z",
+      "end_utc": "2026-12-01T13:10:15Z"
+    },
+    {
+      "episode_id": "S2-D",
+      "sample_kind": "controlled_lab",
+      "source": "tests/fixtures/S2-D.log",
+      "source_sha256": "146ec2b3a84d9e29e7ed2065dd5554e38cb1c580d2eb46219ce73ae310fe40db",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-12-01T13:15:16Z",
+      "end_utc": "2026-12-01T13:15:29Z"
+    },
+    {
+      "episode_id": "S2-E",
+      "sample_kind": "controlled_lab",
+      "source": "tests/fixtures/S2-E.log",
+      "source_sha256": "2f0f94974d1ba062876ce137f842d7d5d986bbe81a0acb30b0b8222a3b9f70ae",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-12-01T13:20:30Z",
+      "end_utc": "2026-12-01T13:20:41Z"
+    }
+  ]
+}

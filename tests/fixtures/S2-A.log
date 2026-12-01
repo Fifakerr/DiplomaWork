@@ -1,0 +1,3 @@
+Dec 01 07:59:56 lab-host-v2 sshd-session[3513]: Accepted password for labuser from 127.0.0.1 port 37728 ssh2
+Dec 01 07:59:56 lab-host-v2 sshd-session[3513]: pam_unix(sshd:session): session opened for user labuser(uid=1000) by labuser(uid=0)
+Dec 01 07:59:56 lab-host-v2 sshd-session[3513]: pam_unix(sshd:session): session closed for user labuser
