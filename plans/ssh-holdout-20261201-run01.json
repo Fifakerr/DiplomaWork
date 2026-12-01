@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "group_id": "ssh-holdout-20261201-run01",
+  "split": "held_out_test",
+  "prepared_at_utc": "2026-12-01T12:47:50Z",
+  "host_alias": "lab-host-v2",
+  "episodes": [
+    {"episode_id": "S2-A", "user": "kali", "user_alias": "labuser", "wrong_passwords": 0, "label": "benign", "action_note": "Authorised password login without a mistake."},
+    {"episode_id": "S2-B", "user": "kali", "user_alias": "labuser", "wrong_passwords": 1, "label": "benign", "action_note": "Authorised user makes one password mistake before login."},
+    {"episode_id": "S2-C", "user": "kali", "user_alias": "labuser", "wrong_passwords": 3, "label": "benign_unusual", "action_note": "Authorised user makes three mistakes before login."},
+    {"episode_id": "S2-D", "user": "kali", "user_alias": "labuser", "wrong_passwords": 3, "label": "simulated_attack", "action_note": "Controlled simulation of unauthorised guessing with three failures before login."},
+    {"episode_id": "S2-E", "user": "kali", "user_alias": "labuser", "wrong_passwords": 2, "label": "simulated_attack", "action_note": "Controlled simulation of unauthorised guessing with two failures before login."}
+  ]
+}

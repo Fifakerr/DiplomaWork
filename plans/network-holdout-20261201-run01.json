@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "group_id": "network-holdout-20261201-run01",
+  "split": "held_out_test",
+  "prepared_at_utc": "2026-12-01T12:47:50Z",
+  "episodes": [
+    {"case_id": "N2-A", "kind": "service", "start_port": 32380, "count": 20, "pause_seconds": 0.04, "label": "benign", "action_note": "Authorised connections to two temporary loopback services."},
+    {"case_id": "N2-B", "kind": "rejected", "start_port": 32400, "count": 9, "pause_seconds": 0.10, "label": "benign_unusual", "action_note": "Authorised fast inventory of ports 32400-32408, covered by predeclared lab schedule CTX-V2-FAST."},
+    {"case_id": "N2-C", "kind": "rejected", "start_port": 32500, "count": 10, "pause_seconds": 4.0, "label": "benign_unusual", "action_note": "Authorised slow inventory of ports 32500-32509, covered by predeclared lab schedule CTX-V2-SLOW."},
+    {"case_id": "N2-D", "kind": "rejected", "start_port": 32600, "count": 9, "pause_seconds": 0.10, "label": "simulated_attack", "action_note": "Controlled simulation of an unscheduled fast sweep of ports 32600-32608."},
+    {"case_id": "N2-E", "kind": "rejected", "start_port": 32700, "count": 10, "pause_seconds": 4.0, "label": "simulated_attack", "action_note": "Controlled simulation of an unscheduled slow sweep of ports 32700-32709."}
+  ]
+}

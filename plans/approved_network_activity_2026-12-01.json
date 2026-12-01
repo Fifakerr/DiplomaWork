@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "Project-authored, pre-capture laboratory inventory schedule; not an organisational change ticket or independently verified authorisation",
+  "prepared_at_utc": "2026-12-01T12:47:50Z",
+  "approvals": [
+    {
+      "schema_version": 1,
+      "context_id": "CTX-V2-FAST",
+      "source_ref": "lab-schedule:CTX-V2-FAST",
+      "approved_by": "project-lab-operator",
+      "valid_from_utc": "2026-12-01T14:00:00Z",
+      "valid_until_utc": "2026-12-01T18:00:00Z",
+      "orig_ip": "127.0.0.1",
+      "resp_ip": "127.0.0.1",
+      "port_low": 32400,
+      "port_high": 32408
+    },
+    {
+      "schema_version": 1,
+      "context_id": "CTX-V2-SLOW",
+      "source_ref": "lab-schedule:CTX-V2-SLOW",
+      "approved_by": "project-lab-operator",
+      "valid_from_utc": "2026-12-01T14:00:00Z",
+      "valid_until_utc": "2026-12-01T18:00:00Z",
+      "orig_ip": "127.0.0.1",
+      "resp_ip": "127.0.0.1",
+      "port_low": 32500,
+      "port_high": 32509
+    }
+  ]
+}
