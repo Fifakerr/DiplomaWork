@@ -260,6 +260,10 @@ does not read review labels or `comparison.json`. The [walkthrough](docs/V2_CHAL
 explains the page and its limits. The older 29-case candidate view above
 remains a development/validation demonstration.
 
+The [v3 error analysis and development plan](docs/V3_ERROR_ANALYSIS_AND_DEVELOPMENT_PLAN_2026-12-01.md)
+records the SSH and network failure modes, new group-level data splits, and
+acceptance gates. It is a plan, not an implemented or scored v3 candidate.
+
 ## Combined offline analyst view
 
 Regenerate one self-contained, read-only HTML screen for both cases from the
