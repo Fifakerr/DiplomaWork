@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "provenance": "User-relayed response attributed to reviewer. User attests the reviewer saw only the ten-case source packet, without the assistant's example labels or detector outputs. Reviewer identity and packet isolation were not independently verified. The reviewed_at_utc value is the first UTC time checked after the response was received, used as a receipt-time proxy because the reviewer did not supply a completion timestamp. The wording closely parallels the assistant's earlier example, so independence should be treated as attested, not demonstrated.",
+  "review_received_at_utc": "2026-12-01T17:37:44Z",
+  "timestamp_basis": "receipt_time_proxy_not_reviewer_completion_time",
+  "reviews": [
+    {
+      "case_id": "S2-A",
+      "label": "benign",
+      "basis": "Пользователь успешно прошёл авторизацию с первой попытки, не допустив ошибок при вводе пароля (L1).",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "S2-B",
+      "label": "benign",
+      "basis": "После одной неудачной попытки (L2) пользователь выполнил успешный вход (L4). Доступ был разрешён.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "S2-C",
+      "label": "benign_unusual",
+      "basis": "Зафиксированы три неудачные попытки аутентификации (L2, L6, L10), после которых последовал успешный вход (L12). Несмотря на сходство с подбором пароля, оператор подтвердил законность действий.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "S2-D",
+      "label": "simulated_attack",
+      "basis": "Журнал содержит три отказа в авторизации (L2, L6, L9) и последующее успешное подключение (L11). Согласно записи оператора, действия проводились в рамках учебного сценария подбора учётных данных.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "S2-E",
+      "label": "simulated_attack",
+      "basis": "Две неуспешные попытки входа (L2, L6) завершились успешной авторизацией (L8). Оператор указал, что последовательность являлась контролируемой симуляцией атаки.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "N2-A",
+      "label": "benign",
+      "basis": "Строки L1–L20 фиксируют успешно завершённые подключения к двум временным локальным сервисам. Запись оператора подтверждает, что активность выполнялась с разрешения.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "N2-B",
+      "label": "benign_unusual",
+      "basis": "В строках L21–L29 отражена последовательная проверка девяти портов за короткий промежуток времени. Законность инвентаризации подтверждается оператором и предварительно составленным расписанием CTX-V2-FAST.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "N2-C",
+      "label": "benign_unusual",
+      "basis": "Записи L30–L39 свидетельствуют о последовательном обследовании десяти портов с увеличенными интервалами между подключениями. Данная проверка соответствует утверждённому расписанию CTX-V2-SLOW.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "N2-D",
+      "label": "simulated_attack",
+      "basis": "Строки L40–L48 демонстрируют интенсивную проверку девяти последовательных портов. Оператор характеризует эту активность как учебное воспроизведение несанкционированного сканирования, выполненное вне установленного расписания.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "N2-E",
+      "label": "simulated_attack",
+      "basis": "В строках L49–L58 зафиксирована последовательная проверка десяти портов в медленном темпе. По информации оператора, это была учебная имитация вне расписания. Несмотря на расположение L58 перед L57, хронология событий восстанавливается по временным отметкам.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    }
+  ]
+}
