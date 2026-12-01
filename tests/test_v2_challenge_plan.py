@@ -1,0 +1,52 @@
+"""Pre-capture checks; no held-out detector replay or label comparison."""
+
+import json
+import unittest
+
+from capture_network_holdout import validate_plan as validate_network_plan
+from capture_ssh_lab import validate_plan as validate_ssh_plan
+from evaluate_v2_challenge_once import ROOT, select_context, verify_freeze
+from network_context_policy import validate_approval
+from prototype_contracts import utc_time
+
+
+class V2ChallengePlanningTests(unittest.TestCase):
+    def test_plans_and_schedule_precede_capture(self):
+        ssh = json.loads((ROOT / "plans/ssh-holdout-20261201-run01.json").read_text())
+        network = json.loads((ROOT / "plans/network-holdout-20261201-run01.json").read_text())
+        schedule = json.loads((ROOT / "plans/approved_network_activity_2026-12-01.json").read_text())
+        self.assertEqual("held_out_test", validate_ssh_plan(ssh))
+        self.assertEqual("20261201", validate_network_plan(network))
+        self.assertEqual(5, len(ssh["episodes"]))
+        self.assertEqual(5, len(network["episodes"]))
+        self.assertEqual(58, sum(item["count"] for item in network["episodes"]))
+        self.assertEqual(2, len(schedule["approvals"]))
+        for approval in schedule["approvals"]:
+            validate_approval(approval)
+            self.assertLess(utc_time(schedule["prepared_at_utc"]),
+                            utc_time(approval["valid_from_utc"]))
+        verify_freeze(ROOT)
+
+    def test_context_selection_uses_traffic_not_case_id(self):
+        schedule = json.loads((ROOT / "plans/approved_network_activity_2026-12-01.json").read_text())
+        approvals = schedule["approvals"]
+        rule = {"result_id": "X:rule", "observation_id": "X",
+                "status": "matched", "evidence_event_ids": ["NET#L1"]}
+        ml = {"result_id": "X:ml", "observation_id": "X",
+              "status": "no_match", "evidence_event_ids": []}
+        event = {"event_id": "NET#L1", "event_time_utc": "2026-12-01T14:05:00Z",
+                 "network": {"orig_ip": "127.0.0.1", "resp_ip": "127.0.0.1",
+                             "resp_port": 32400}}
+        matched = select_context("X", [event], rule, ml, approvals)
+        self.assertEqual("lab-schedule:CTX-V2-FAST", matched["context_ref"])
+        self.assertEqual("expected_authorized_activity", matched["status"])
+        unscheduled = dict(event, network={**event["network"], "resp_port": 32600})
+        result = select_context("X", [unscheduled], rule, ml, approvals)
+        self.assertEqual("context_unavailable", result["context_status"])
+        self.assertEqual("needs_review", result["status"])
+        with self.assertRaisesRegex(ValueError, "multiple approval"):
+            select_context("X", [event], rule, ml, [approvals[0], approvals[0]])
+
+
+if __name__ == "__main__":
+    unittest.main()

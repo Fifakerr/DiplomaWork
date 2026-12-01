@@ -6,6 +6,7 @@ This step never invokes a detector or uses its output to change a label.
 import argparse
 import hashlib
 import json
+from datetime import datetime
 from pathlib import Path
 
 from capture_ssh_lab import sanitize_log
@@ -18,8 +19,10 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def prepare(run, *, root=ROOT, write=False):
-    group_id = f"ssh-holdout-20261130-run{run:02}"
+def prepare(run, *, date="20261130", root=ROOT, write=False):
+    datetime.strptime(date, "%Y%m%d")
+    group_id = f"ssh-holdout-{date}-run{run:02}"
+    date_text = f"{date[:4]}-{date[4:6]}-{date[6:8]}"
     plan_bytes = (root / "plans" / f"{group_id}.json").read_bytes()
     plan = json.loads(plan_bytes)
     capture_dir = root / "lab_inbox" / group_id
@@ -69,7 +72,7 @@ def prepare(run, *, root=ROOT, write=False):
         manifest["episodes"].append({
             "episode_id": episode_id, "sample_kind": "controlled_lab",
             "source": source_rel, "source_sha256": digest(clean),
-            "year": 2026, "utc_offset": offset,
+            "year": int(date[:4]), "utc_offset": offset,
             "start_utc": actual["action_start_utc"], "end_utc": actual["action_end_utc"],
         })
         labels["labels"][episode_id] = declared["label"]
@@ -94,9 +97,9 @@ def prepare(run, *, root=ROOT, write=False):
     if write:
         targets = {
             **target_sources,
-            root / "tests/fixtures" / f"ssh_holdout_2026-11-30_run{run:02}_episodes.json": (json.dumps(manifest, indent=2) + "\n").encode(),
-            root / "tests/fixtures" / f"ssh_holdout_2026-11-30_run{run:02}_scenario_labels.json": (json.dumps(labels, indent=2) + "\n").encode(),
-            root / "docs" / f"SSH_HOLDOUT_RUN{run:02}_REVIEW_PACKET_2026-11-30.md": packet.encode(),
+            root / "tests/fixtures" / f"ssh_holdout_{date_text}_run{run:02}_episodes.json": (json.dumps(manifest, indent=2) + "\n").encode(),
+            root / "tests/fixtures" / f"ssh_holdout_{date_text}_run{run:02}_scenario_labels.json": (json.dumps(labels, indent=2) + "\n").encode(),
+            root / "docs" / f"SSH_HOLDOUT_RUN{run:02}_REVIEW_PACKET_{date_text}.md": packet.encode(),
         }
         if any(path.exists() for path in targets):
             raise FileExistsError("a prepared SSH source or packet already exists")
@@ -108,9 +111,10 @@ def prepare(run, *, root=ROOT, write=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=int, choices=(1, 2), required=True)
+    parser.add_argument("--date", default="20261130", help="UTC capture date YYYYMMDD")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args(argv)
-    print(json.dumps(prepare(args.run, write=args.write), indent=2))
+    print(json.dumps(prepare(args.run, date=args.date, write=args.write), indent=2))
     return 0
 
 

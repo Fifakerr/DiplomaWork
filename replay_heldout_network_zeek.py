@@ -6,6 +6,7 @@ This is source extraction only; it does not invoke the detection rule or ML.
 import argparse
 import hashlib
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -24,6 +25,8 @@ def main(argv=None):
         "--zeek-prefix", type=Path,
         default=Path.home() / "zeek-offline-20261127/package/opt/zeek",
     )
+    parser.add_argument("--group", action="append",
+                        help="repeat for selected network-holdout-YYYYMMDD-runNN groups")
     args = parser.parse_args(argv)
     zeek = args.zeek_prefix / "bin/zeek"
     if not zeek.is_file():
@@ -39,7 +42,13 @@ def main(argv=None):
     if "9.0.1" not in version_text:
         raise RuntimeError(f"expected the frozen Zeek 9.0.1, found {version_text}")
     print(version_text, flush=True)
-    for group_id in GROUPS:
+    groups = args.group or GROUPS
+    if len(groups) != len(set(groups)) or any(
+        re.fullmatch(r"network-holdout-\d{8}-run\d{2}", group) is None
+        for group in groups
+    ):
+        raise ValueError("invalid or duplicate network group")
+    for group_id in groups:
         pcap = (args.inbox / group_id / "loopback-network.pcap").resolve()
         if not pcap.is_file():
             raise FileNotFoundError(pcap)

@@ -34,9 +34,9 @@ of any apparent improvement.
 Before capture, commit these plans, the schedule, a manifest of exact code
 hashes, and the one-time evaluator. Preserve raw SSH journals and PCAP on V:
 outside Git. Audit pseudonymisation, hashes, event counts, Zeek rows, and
-source references. Produce reviewer packets containing source lines and
-operator records, without construction labels, schedule-to-case lookup,
-features, scores, or detector results. Obtain and record a fresh user-forwarded
+source references. Produce reviewer packets containing source lines, operator
+records, and the pre-capture laboratory schedule, without construction
+labels, features, scores, or detector results. Obtain and record a fresh user-forwarded
 review with reviewer ID and UTC time before the first held-out score. Keep
 reviewer provenance limits explicit.
 

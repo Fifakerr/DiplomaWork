@@ -26,8 +26,11 @@ def utc(value):
     return parsed
 
 
-def prepare(run, source_path, *, root=ROOT, write=False):
-    group_id = f"network-holdout-20261130-run{run:02}"
+def prepare(run, source_path, *, date="20261130", approval_schedule=None,
+            root=ROOT, write=False):
+    datetime.strptime(date, "%Y%m%d")
+    group_id = f"network-holdout-{date}-run{run:02}"
+    date_text = f"{date[:4]}-{date[4:6]}-{date[6:8]}"
     plan_path = root / "plans" / f"{group_id}.json"
     capture_dir = root / "lab_inbox" / group_id
     plan_bytes = plan_path.read_bytes()
@@ -112,7 +115,7 @@ def prepare(run, source_path, *, root=ROOT, write=False):
     if assigned != {line_number for line_number, _, _ in rows}:
         raise ValueError("Zeek source contains unassigned rows")
 
-    fixture_name = f"network_holdout_2026-11-30_run{run:02}_zeek_conn.jsonl"
+    fixture_name = f"network_holdout_{date_text}_run{run:02}_zeek_conn.jsonl"
     source_rel = f"tests/fixtures/{fixture_name}"
     manifest = {
         "schema_version": 1, "group_id": group_id, "split": "held_out_test",
@@ -124,6 +127,16 @@ def prepare(run, source_path, *, root=ROOT, write=False):
         "label_basis": "predeclared controlled loopback actions; independent review pending",
         "labels": {episode["case_id"]: episode["label"] for episode in plan["episodes"]},
     }
+    schedule_section = ""
+    if approval_schedule is not None:
+        schedule = json.loads(Path(approval_schedule).read_text(encoding="utf-8"))
+        if (schedule.get("schema_version") != 1
+                or not isinstance(schedule.get("approvals"), list)):
+            raise ValueError("invalid lab approval schedule")
+        schedule_section = (
+            "\nPre-capture project laboratory schedule (not independent organisational approval):\n\n"
+            "```json\n" + json.dumps(schedule, ensure_ascii=False, indent=2) + "\n```\n"
+        )
     packet = (
         f"# Independent review packet: network hold-out {run:02}\n\n"
         "Give the reviewer only this packet. It contains the operator record and original Zeek connection rows, "
@@ -134,14 +147,14 @@ def prepare(run, source_path, *, root=ROOT, write=False):
         "`REJ` means a rejected connection.\n\n"
         "For each case return one of `benign`, `benign_unusual`, `simulated_attack`, or `uncertain`; "
         "a short basis; reviewer ID; and completion time UTC. Use `uncertain` if the record and rows disagree.\n"
-        + "\n".join(packet_sections) + "\n"
+        + schedule_section + "\n".join(packet_sections) + "\n"
     )
     if write:
         targets = {
             root / source_rel: source_bytes,
-            root / "tests/fixtures" / f"network_holdout_2026-11-30_run{run:02}_episodes.json": (json.dumps(manifest, indent=2) + "\n").encode(),
-            root / "tests/fixtures" / f"network_holdout_2026-11-30_run{run:02}_scenario_labels.json": (json.dumps(labels, indent=2) + "\n").encode(),
-            root / "docs" / f"NETWORK_HOLDOUT_RUN{run:02}_REVIEW_PACKET_2026-11-30.md": packet.encode(),
+            root / "tests/fixtures" / f"network_holdout_{date_text}_run{run:02}_episodes.json": (json.dumps(manifest, indent=2) + "\n").encode(),
+            root / "tests/fixtures" / f"network_holdout_{date_text}_run{run:02}_scenario_labels.json": (json.dumps(labels, indent=2) + "\n").encode(),
+            root / "docs" / f"NETWORK_HOLDOUT_RUN{run:02}_REVIEW_PACKET_{date_text}.md": packet.encode(),
         }
         if any(path.exists() for path in targets):
             raise FileExistsError("a prepared source or packet already exists")
@@ -153,10 +166,15 @@ def prepare(run, source_path, *, root=ROOT, write=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=int, choices=(1, 2), required=True)
+    parser.add_argument("--date", default="20261130", help="UTC capture date YYYYMMDD")
     parser.add_argument("--zeek-jsonl", type=Path, required=True)
+    parser.add_argument("--approval-schedule", type=Path,
+                        help="pre-capture lab schedule to include in reviewer packet")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args(argv)
-    print(json.dumps(prepare(args.run, args.zeek_jsonl, write=args.write), indent=2))
+    print(json.dumps(prepare(args.run, args.zeek_jsonl, date=args.date,
+                             approval_schedule=args.approval_schedule,
+                             write=args.write), indent=2))
     return 0
 
 
