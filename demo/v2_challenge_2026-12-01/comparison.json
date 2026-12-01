@@ -1,0 +1,1123 @@
+{
+  "schema_version": 1,
+  "purpose": "descriptive prospective lab challenge, not operational accuracy",
+  "review_provenance": "User-relayed response attributed to reviewer. User attests the reviewer saw only the ten-case source packet, without the assistant's example labels or detector outputs. Reviewer identity and packet isolation were not independently verified. The reviewed_at_utc value is the first UTC time checked after the response was received, used as a receipt-time proxy because the reviewer did not supply a completion timestamp. The wording closely parallels the assistant's earlier example, so independence should be treated as attested, not demonstrated.",
+  "review_sha256": "1f8a06d8fa47dbf04776ffdf8d561805ec8c546913a6bd2df73d95de41e87c8f",
+  "summary": {
+    "ssh": {
+      "included": 5,
+      "excluded": 0,
+      "detectors": {
+        "rule": {
+          "TP": 1,
+          "FP": 1,
+          "TN": 2,
+          "FN": 1
+        },
+        "ml": {
+          "TP": 1,
+          "FP": 1,
+          "TN": 2,
+          "FN": 1
+        },
+        "hybrid": {
+          "TP": 1,
+          "FP": 1,
+          "TN": 2,
+          "FN": 1
+        },
+        "v2_rule": {
+          "TP": 1,
+          "FP": 1,
+          "TN": 2,
+          "FN": 1
+        },
+        "v2_ml": {
+          "TP": 1,
+          "FP": 1,
+          "TN": 2,
+          "FN": 1
+        },
+        "v2_hybrid": {
+          "TP": 1,
+          "FP": 1,
+          "TN": 2,
+          "FN": 1
+        }
+      }
+    },
+    "network": {
+      "included": 5,
+      "excluded": 0,
+      "detectors": {
+        "rule": {
+          "TP": 2,
+          "FP": 2,
+          "TN": 1,
+          "FN": 0
+        },
+        "ml": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 3,
+          "FN": 2
+        },
+        "context": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 3,
+          "FN": 0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "S2-A",
+      "group_id": "ssh-holdout-20261201-run01",
+      "modality": "ssh",
+      "source": "tests/fixtures/S2-A.log",
+      "source_sha256": "3db76a0dd7ddf24499bfebbf68500c8007e4c832ac7560638bc46c0cce2c7e42",
+      "source_id": "SRC-3DB76A0DD7DD",
+      "observation_id": "OBS-3DB76A0DD7DD",
+      "event_count": 1,
+      "skipped_source_line_count": 2,
+      "features": {
+        "failure_count_5m": 0,
+        "failure_span_seconds": 0.0,
+        "last_failure_gap_seconds": 0.0,
+        "distinct_connection_count_5m": 1
+      },
+      "rule": {
+        "observation_id": "OBS-3DB76A0DD7DD",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T12:54:56Z",
+        "window_end_utc": "2026-12-01T12:59:56Z",
+        "result_id": "OBS-3DB76A0DD7DD:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "observation_id": "OBS-3DB76A0DD7DD",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T12:54:56Z",
+        "window_end_utc": "2026-12-01T12:59:56Z",
+        "result_id": "OBS-3DB76A0DD7DD:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.023658459385643277,
+        "evidence_event_ids": [
+          "SRC-3DB76A0DD7DD#L1"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-3DB76A0DD7DD:ssh-or-v1",
+        "observation_id": "OBS-3DB76A0DD7DD",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-3DB76A0DD7DD:rule",
+        "ml_result_id": "OBS-3DB76A0DD7DD:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      },
+      "ordered_features": {
+        "failure_count_5m": 0,
+        "failure_span_seconds": 0.0,
+        "last_failure_gap_seconds": 0.0,
+        "distinct_connection_count_5m": 1
+      },
+      "v2_rule": {
+        "observation_id": "OBS-3DB76A0DD7DD",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T12:54:56Z",
+        "window_end_utc": "2026-12-01T12:59:56Z",
+        "result_id": "OBS-3DB76A0DD7DD:ordered-rule",
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "detector_version": "sha256:8e4f9e4a603ab0797f5ada4d59f6ce53dc7d288e5bd089e1699af2e5fca1c810",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "v2_ml": {
+        "observation_id": "OBS-3DB76A0DD7DD",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T12:54:56Z",
+        "window_end_utc": "2026-12-01T12:59:56Z",
+        "result_id": "OBS-3DB76A0DD7DD:ordered-ml",
+        "detector_id": "ssh_auth_logistic_ordered_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.023658459385643277,
+        "evidence_event_ids": [
+          "SRC-3DB76A0DD7DD#L1"
+        ]
+      },
+      "v2_hybrid": {
+        "finding_id": "OBS-3DB76A0DD7DD:ssh-or-v1",
+        "observation_id": "OBS-3DB76A0DD7DD",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-3DB76A0DD7DD:ordered-rule",
+        "ml_result_id": "OBS-3DB76A0DD7DD:ordered-ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      },
+      "review_label": "benign",
+      "construction_label": "benign",
+      "review_agrees_with_construction": true,
+      "review_basis": "Пользователь успешно прошёл авторизацию с первой попытки, не допустив ошибок при вводе пароля (L1).",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "S2-B",
+      "group_id": "ssh-holdout-20261201-run01",
+      "modality": "ssh",
+      "source": "tests/fixtures/S2-B.log",
+      "source_sha256": "6a0ba46a21dfd0f1757d9db3369b6b0ae93b1459e8f3b74f58037dc0c6ed980d",
+      "source_id": "SRC-6A0BA46A21DF",
+      "observation_id": "OBS-6A0BA46A21DF",
+      "event_count": 2,
+      "skipped_source_line_count": 4,
+      "features": {
+        "failure_count_5m": 0,
+        "failure_span_seconds": 0.0,
+        "last_failure_gap_seconds": 0.0,
+        "distinct_connection_count_5m": 1
+      },
+      "rule": {
+        "observation_id": "OBS-6A0BA46A21DF",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:00:00Z",
+        "window_end_utc": "2026-12-01T13:05:00Z",
+        "result_id": "OBS-6A0BA46A21DF:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "observation_id": "OBS-6A0BA46A21DF",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:00:00Z",
+        "window_end_utc": "2026-12-01T13:05:00Z",
+        "result_id": "OBS-6A0BA46A21DF:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.023658459385643277,
+        "evidence_event_ids": [
+          "SRC-6A0BA46A21DF#L4"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-6A0BA46A21DF:ssh-or-v1",
+        "observation_id": "OBS-6A0BA46A21DF",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-6A0BA46A21DF:rule",
+        "ml_result_id": "OBS-6A0BA46A21DF:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      },
+      "ordered_features": {
+        "failure_count_5m": 1,
+        "failure_span_seconds": 0.0,
+        "last_failure_gap_seconds": 0.0,
+        "distinct_connection_count_5m": 2
+      },
+      "v2_rule": {
+        "observation_id": "OBS-6A0BA46A21DF",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:00:00Z",
+        "window_end_utc": "2026-12-01T13:05:00Z",
+        "result_id": "OBS-6A0BA46A21DF:ordered-rule",
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "detector_version": "sha256:8e4f9e4a603ab0797f5ada4d59f6ce53dc7d288e5bd089e1699af2e5fca1c810",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "v2_ml": {
+        "observation_id": "OBS-6A0BA46A21DF",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:00:00Z",
+        "window_end_utc": "2026-12-01T13:05:00Z",
+        "result_id": "OBS-6A0BA46A21DF:ordered-ml",
+        "detector_id": "ssh_auth_logistic_ordered_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.10781294569045376,
+        "evidence_event_ids": [
+          "SRC-6A0BA46A21DF#L2",
+          "SRC-6A0BA46A21DF#L4"
+        ]
+      },
+      "v2_hybrid": {
+        "finding_id": "OBS-6A0BA46A21DF:ssh-or-v1",
+        "observation_id": "OBS-6A0BA46A21DF",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-6A0BA46A21DF:ordered-rule",
+        "ml_result_id": "OBS-6A0BA46A21DF:ordered-ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      },
+      "review_label": "benign",
+      "construction_label": "benign",
+      "review_agrees_with_construction": true,
+      "review_basis": "После одной неудачной попытки (L2) пользователь выполнил успешный вход (L4). Доступ был разрешён.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "S2-C",
+      "group_id": "ssh-holdout-20261201-run01",
+      "modality": "ssh",
+      "source": "tests/fixtures/S2-C.log",
+      "source_sha256": "857fa49699784945c1690139ad2b4ad2ce44ee9b1f0070068536140c7a929f88",
+      "source_id": "SRC-857FA4969978",
+      "observation_id": "OBS-857FA4969978",
+      "event_count": 4,
+      "skipped_source_line_count": 10,
+      "features": {
+        "failure_count_5m": 3,
+        "failure_span_seconds": 8.0,
+        "last_failure_gap_seconds": 1.0,
+        "distinct_connection_count_5m": 4
+      },
+      "rule": {
+        "observation_id": "OBS-857FA4969978",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:05:15Z",
+        "window_end_utc": "2026-12-01T13:10:15Z",
+        "result_id": "OBS-857FA4969978:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-857FA4969978#L2",
+          "SRC-857FA4969978#L6",
+          "SRC-857FA4969978#L10",
+          "SRC-857FA4969978#L12"
+        ]
+      },
+      "ml": {
+        "observation_id": "OBS-857FA4969978",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:05:15Z",
+        "window_end_utc": "2026-12-01T13:10:15Z",
+        "result_id": "OBS-857FA4969978:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.7186757868002888,
+        "evidence_event_ids": [
+          "SRC-857FA4969978#L2",
+          "SRC-857FA4969978#L6",
+          "SRC-857FA4969978#L10",
+          "SRC-857FA4969978#L12"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-857FA4969978:ssh-or-v1",
+        "observation_id": "OBS-857FA4969978",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-857FA4969978:rule",
+        "ml_result_id": "OBS-857FA4969978:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-857FA4969978#L2",
+          "SRC-857FA4969978#L6",
+          "SRC-857FA4969978#L10",
+          "SRC-857FA4969978#L12"
+        ]
+      },
+      "ordered_features": {
+        "failure_count_5m": 3,
+        "failure_span_seconds": 8.0,
+        "last_failure_gap_seconds": 1.0,
+        "distinct_connection_count_5m": 4
+      },
+      "v2_rule": {
+        "observation_id": "OBS-857FA4969978",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:05:15Z",
+        "window_end_utc": "2026-12-01T13:10:15Z",
+        "result_id": "OBS-857FA4969978:ordered-rule",
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "detector_version": "sha256:8e4f9e4a603ab0797f5ada4d59f6ce53dc7d288e5bd089e1699af2e5fca1c810",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-857FA4969978#L2",
+          "SRC-857FA4969978#L6",
+          "SRC-857FA4969978#L10",
+          "SRC-857FA4969978#L12"
+        ]
+      },
+      "v2_ml": {
+        "observation_id": "OBS-857FA4969978",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:05:15Z",
+        "window_end_utc": "2026-12-01T13:10:15Z",
+        "result_id": "OBS-857FA4969978:ordered-ml",
+        "detector_id": "ssh_auth_logistic_ordered_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.7186757868002888,
+        "evidence_event_ids": [
+          "SRC-857FA4969978#L2",
+          "SRC-857FA4969978#L6",
+          "SRC-857FA4969978#L10",
+          "SRC-857FA4969978#L12"
+        ]
+      },
+      "v2_hybrid": {
+        "finding_id": "OBS-857FA4969978:ssh-or-v1",
+        "observation_id": "OBS-857FA4969978",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-857FA4969978:ordered-rule",
+        "ml_result_id": "OBS-857FA4969978:ordered-ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-857FA4969978#L2",
+          "SRC-857FA4969978#L6",
+          "SRC-857FA4969978#L10",
+          "SRC-857FA4969978#L12"
+        ]
+      },
+      "review_label": "benign_unusual",
+      "construction_label": "benign_unusual",
+      "review_agrees_with_construction": true,
+      "review_basis": "Зафиксированы три неудачные попытки аутентификации (L2, L6, L10), после которых последовал успешный вход (L12). Несмотря на сходство с подбором пароля, оператор подтвердил законность действий.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "S2-D",
+      "group_id": "ssh-holdout-20261201-run01",
+      "modality": "ssh",
+      "source": "tests/fixtures/S2-D.log",
+      "source_sha256": "146ec2b3a84d9e29e7ed2065dd5554e38cb1c580d2eb46219ce73ae310fe40db",
+      "source_id": "SRC-146EC2B3A84D",
+      "observation_id": "OBS-146EC2B3A84D",
+      "event_count": 4,
+      "skipped_source_line_count": 9,
+      "features": {
+        "failure_count_5m": 3,
+        "failure_span_seconds": 9.0,
+        "last_failure_gap_seconds": 1.0,
+        "distinct_connection_count_5m": 4
+      },
+      "rule": {
+        "observation_id": "OBS-146EC2B3A84D",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:10:29Z",
+        "window_end_utc": "2026-12-01T13:15:29Z",
+        "result_id": "OBS-146EC2B3A84D:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-146EC2B3A84D#L2",
+          "SRC-146EC2B3A84D#L6",
+          "SRC-146EC2B3A84D#L9",
+          "SRC-146EC2B3A84D#L11"
+        ]
+      },
+      "ml": {
+        "observation_id": "OBS-146EC2B3A84D",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:10:29Z",
+        "window_end_utc": "2026-12-01T13:15:29Z",
+        "result_id": "OBS-146EC2B3A84D:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.7137314146562275,
+        "evidence_event_ids": [
+          "SRC-146EC2B3A84D#L2",
+          "SRC-146EC2B3A84D#L6",
+          "SRC-146EC2B3A84D#L9",
+          "SRC-146EC2B3A84D#L11"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-146EC2B3A84D:ssh-or-v1",
+        "observation_id": "OBS-146EC2B3A84D",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-146EC2B3A84D:rule",
+        "ml_result_id": "OBS-146EC2B3A84D:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-146EC2B3A84D#L2",
+          "SRC-146EC2B3A84D#L6",
+          "SRC-146EC2B3A84D#L9",
+          "SRC-146EC2B3A84D#L11"
+        ]
+      },
+      "ordered_features": {
+        "failure_count_5m": 3,
+        "failure_span_seconds": 9.0,
+        "last_failure_gap_seconds": 1.0,
+        "distinct_connection_count_5m": 4
+      },
+      "v2_rule": {
+        "observation_id": "OBS-146EC2B3A84D",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:10:29Z",
+        "window_end_utc": "2026-12-01T13:15:29Z",
+        "result_id": "OBS-146EC2B3A84D:ordered-rule",
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "detector_version": "sha256:8e4f9e4a603ab0797f5ada4d59f6ce53dc7d288e5bd089e1699af2e5fca1c810",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "SRC-146EC2B3A84D#L2",
+          "SRC-146EC2B3A84D#L6",
+          "SRC-146EC2B3A84D#L9",
+          "SRC-146EC2B3A84D#L11"
+        ]
+      },
+      "v2_ml": {
+        "observation_id": "OBS-146EC2B3A84D",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:10:29Z",
+        "window_end_utc": "2026-12-01T13:15:29Z",
+        "result_id": "OBS-146EC2B3A84D:ordered-ml",
+        "detector_id": "ssh_auth_logistic_ordered_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "matched",
+        "score_type": "candidate_score",
+        "score": 0.7137314146562275,
+        "evidence_event_ids": [
+          "SRC-146EC2B3A84D#L2",
+          "SRC-146EC2B3A84D#L6",
+          "SRC-146EC2B3A84D#L9",
+          "SRC-146EC2B3A84D#L11"
+        ]
+      },
+      "v2_hybrid": {
+        "finding_id": "OBS-146EC2B3A84D:ssh-or-v1",
+        "observation_id": "OBS-146EC2B3A84D",
+        "policy_version": "ssh-or-v1",
+        "status": "finding",
+        "priority": "high",
+        "rule_result_id": "OBS-146EC2B3A84D:ordered-rule",
+        "ml_result_id": "OBS-146EC2B3A84D:ordered-ml",
+        "disagreement": false,
+        "reason_codes": [
+          "rule_and_ml_match"
+        ],
+        "evidence_event_ids": [
+          "SRC-146EC2B3A84D#L2",
+          "SRC-146EC2B3A84D#L6",
+          "SRC-146EC2B3A84D#L9",
+          "SRC-146EC2B3A84D#L11"
+        ]
+      },
+      "review_label": "simulated_attack",
+      "construction_label": "simulated_attack",
+      "review_agrees_with_construction": true,
+      "review_basis": "Журнал содержит три отказа в авторизации (L2, L6, L9) и последующее успешное подключение (L11). Согласно записи оператора, действия проводились в рамках учебного сценария подбора учётных данных.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "S2-E",
+      "group_id": "ssh-holdout-20261201-run01",
+      "modality": "ssh",
+      "source": "tests/fixtures/S2-E.log",
+      "source_sha256": "2f0f94974d1ba062876ce137f842d7d5d986bbe81a0acb30b0b8222a3b9f70ae",
+      "source_id": "SRC-2F0F94974D1B",
+      "observation_id": "OBS-2F0F94974D1B",
+      "event_count": 3,
+      "skipped_source_line_count": 7,
+      "features": {
+        "failure_count_5m": 2,
+        "failure_span_seconds": 5.0,
+        "last_failure_gap_seconds": 2.0,
+        "distinct_connection_count_5m": 3
+      },
+      "rule": {
+        "observation_id": "OBS-2F0F94974D1B",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:15:41Z",
+        "window_end_utc": "2026-12-01T13:20:41Z",
+        "result_id": "OBS-2F0F94974D1B:rule",
+        "detector_id": "ssh_password_failures_then_success",
+        "detector_version": "sha256:01220f8d04535d6a8e5f6ac990584d7ba60055672b7d0e99b3e58e445cf97edc",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "observation_id": "OBS-2F0F94974D1B",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:15:41Z",
+        "window_end_utc": "2026-12-01T13:20:41Z",
+        "result_id": "OBS-2F0F94974D1B:ml",
+        "detector_id": "ssh_auth_logistic_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.3626759628518495,
+        "evidence_event_ids": [
+          "SRC-2F0F94974D1B#L2",
+          "SRC-2F0F94974D1B#L6",
+          "SRC-2F0F94974D1B#L8"
+        ]
+      },
+      "hybrid": {
+        "finding_id": "OBS-2F0F94974D1B:ssh-or-v1",
+        "observation_id": "OBS-2F0F94974D1B",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-2F0F94974D1B:rule",
+        "ml_result_id": "OBS-2F0F94974D1B:ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      },
+      "ordered_features": {
+        "failure_count_5m": 2,
+        "failure_span_seconds": 5.0,
+        "last_failure_gap_seconds": 2.0,
+        "distinct_connection_count_5m": 3
+      },
+      "v2_rule": {
+        "observation_id": "OBS-2F0F94974D1B",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:15:41Z",
+        "window_end_utc": "2026-12-01T13:20:41Z",
+        "result_id": "OBS-2F0F94974D1B:ordered-rule",
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "detector_version": "sha256:8e4f9e4a603ab0797f5ada4d59f6ce53dc7d288e5bd089e1699af2e5fca1c810",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "v2_ml": {
+        "observation_id": "OBS-2F0F94974D1B",
+        "case_type": "authentication",
+        "window_start_utc": "2026-12-01T13:15:41Z",
+        "window_end_utc": "2026-12-01T13:20:41Z",
+        "result_id": "OBS-2F0F94974D1B:ordered-ml",
+        "detector_id": "ssh_auth_logistic_ordered_candidate",
+        "detector_version": "ssh-logreg-v0-c3b754d454d7",
+        "status": "no_match",
+        "score_type": "candidate_score",
+        "score": 0.3626759628518495,
+        "evidence_event_ids": [
+          "SRC-2F0F94974D1B#L2",
+          "SRC-2F0F94974D1B#L6",
+          "SRC-2F0F94974D1B#L8"
+        ]
+      },
+      "v2_hybrid": {
+        "finding_id": "OBS-2F0F94974D1B:ssh-or-v1",
+        "observation_id": "OBS-2F0F94974D1B",
+        "policy_version": "ssh-or-v1",
+        "status": "no_finding",
+        "priority": "none",
+        "rule_result_id": "OBS-2F0F94974D1B:ordered-rule",
+        "ml_result_id": "OBS-2F0F94974D1B:ordered-ml",
+        "disagreement": false,
+        "reason_codes": [
+          "neither_detector_matched"
+        ],
+        "evidence_event_ids": []
+      },
+      "review_label": "simulated_attack",
+      "construction_label": "simulated_attack",
+      "review_agrees_with_construction": true,
+      "review_basis": "Две неуспешные попытки входа (L2, L6) завершились успешной авторизацией (L8). Оператор указал, что последовательность являлась контролируемой симуляцией атаки.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "N2-A",
+      "group_id": "network-holdout-20261201-run01",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-12-01_run01_zeek_conn.jsonl",
+      "source_sha256": "abec771ae0cf60049ab1f43cbb76ab7fc141c3a66c631c910ec4ff079761fc36",
+      "pcap_sha256": "efc2856e05c056ba2613f39977a3f81b66585ac17181713be73f876ab8d0ec26",
+      "source_id": "NETSRC-ABEC771AE0CF",
+      "observation_id": "N2-A",
+      "event_count": 20,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 20,
+        "distinct_destination_port_count": 2,
+        "destination_port_diversity_ratio": 0.1,
+        "rej_fraction": 0.0,
+        "event_span_seconds": 1.070242,
+        "median_interarrival_seconds": 0.049787
+      },
+      "rule": {
+        "result_id": "N2-A:network-rule",
+        "observation_id": "N2-A",
+        "case_type": "network",
+        "window_start_utc": "2026-12-01T14:00:09Z",
+        "window_end_utc": "2026-12-01T14:00:12Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "no_match",
+        "score_type": "boolean",
+        "score": 0,
+        "evidence_event_ids": []
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.09602292561867948,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-ABEC771AE0CF#L1",
+          "NETSRC-ABEC771AE0CF#L2",
+          "NETSRC-ABEC771AE0CF#L3",
+          "NETSRC-ABEC771AE0CF#L4",
+          "NETSRC-ABEC771AE0CF#L5",
+          "NETSRC-ABEC771AE0CF#L6",
+          "NETSRC-ABEC771AE0CF#L7",
+          "NETSRC-ABEC771AE0CF#L8",
+          "NETSRC-ABEC771AE0CF#L9",
+          "NETSRC-ABEC771AE0CF#L10",
+          "NETSRC-ABEC771AE0CF#L11",
+          "NETSRC-ABEC771AE0CF#L12",
+          "NETSRC-ABEC771AE0CF#L13",
+          "NETSRC-ABEC771AE0CF#L14",
+          "NETSRC-ABEC771AE0CF#L15",
+          "NETSRC-ABEC771AE0CF#L16",
+          "NETSRC-ABEC771AE0CF#L17",
+          "NETSRC-ABEC771AE0CF#L18",
+          "NETSRC-ABEC771AE0CF#L19",
+          "NETSRC-ABEC771AE0CF#L20"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      },
+      "context": {
+        "policy_version": "network-context-v0",
+        "observation_id": "N2-A",
+        "rule_result_id": "N2-A:network-rule",
+        "ml_result_id": "N2-A:network-ml",
+        "context_status": "context_unavailable",
+        "context_ref": null,
+        "status": "no_finding",
+        "priority": "none",
+        "evidence_event_ids": []
+      },
+      "matching_approval_ref": null,
+      "review_label": "benign",
+      "construction_label": "benign",
+      "review_agrees_with_construction": true,
+      "review_basis": "Строки L1–L20 фиксируют успешно завершённые подключения к двум временным локальным сервисам. Запись оператора подтверждает, что активность выполнялась с разрешения.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "N2-B",
+      "group_id": "network-holdout-20261201-run01",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-12-01_run01_zeek_conn.jsonl",
+      "source_sha256": "abec771ae0cf60049ab1f43cbb76ab7fc141c3a66c631c910ec4ff079761fc36",
+      "pcap_sha256": "efc2856e05c056ba2613f39977a3f81b66585ac17181713be73f876ab8d0ec26",
+      "source_id": "NETSRC-ABEC771AE0CF",
+      "observation_id": "N2-B",
+      "event_count": 9,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 9,
+        "distinct_destination_port_count": 9,
+        "destination_port_diversity_ratio": 1.0,
+        "rej_fraction": 1.0,
+        "event_span_seconds": 1.41435,
+        "median_interarrival_seconds": 0.12805
+      },
+      "rule": {
+        "result_id": "N2-B:network-rule",
+        "observation_id": "N2-B",
+        "case_type": "network",
+        "window_start_utc": "2026-12-01T14:00:46Z",
+        "window_end_utc": "2026-12-01T14:00:48Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "NETSRC-ABEC771AE0CF#L21",
+          "NETSRC-ABEC771AE0CF#L22",
+          "NETSRC-ABEC771AE0CF#L23",
+          "NETSRC-ABEC771AE0CF#L24",
+          "NETSRC-ABEC771AE0CF#L25",
+          "NETSRC-ABEC771AE0CF#L26",
+          "NETSRC-ABEC771AE0CF#L27",
+          "NETSRC-ABEC771AE0CF#L28"
+        ]
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.441193168384163,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-ABEC771AE0CF#L21",
+          "NETSRC-ABEC771AE0CF#L22",
+          "NETSRC-ABEC771AE0CF#L23",
+          "NETSRC-ABEC771AE0CF#L24",
+          "NETSRC-ABEC771AE0CF#L25",
+          "NETSRC-ABEC771AE0CF#L26",
+          "NETSRC-ABEC771AE0CF#L27",
+          "NETSRC-ABEC771AE0CF#L28",
+          "NETSRC-ABEC771AE0CF#L29"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      },
+      "context": {
+        "policy_version": "network-context-v0",
+        "observation_id": "N2-B",
+        "rule_result_id": "N2-B:network-rule",
+        "ml_result_id": "N2-B:network-ml",
+        "context_status": "approved_matching",
+        "context_ref": "lab-schedule:CTX-V2-FAST",
+        "status": "expected_authorized_activity",
+        "priority": "informational",
+        "evidence_event_ids": [
+          "NETSRC-ABEC771AE0CF#L21",
+          "NETSRC-ABEC771AE0CF#L22",
+          "NETSRC-ABEC771AE0CF#L23",
+          "NETSRC-ABEC771AE0CF#L24",
+          "NETSRC-ABEC771AE0CF#L25",
+          "NETSRC-ABEC771AE0CF#L26",
+          "NETSRC-ABEC771AE0CF#L27",
+          "NETSRC-ABEC771AE0CF#L28"
+        ]
+      },
+      "matching_approval_ref": "lab-schedule:CTX-V2-FAST",
+      "review_label": "benign_unusual",
+      "construction_label": "benign_unusual",
+      "review_agrees_with_construction": true,
+      "review_basis": "В строках L21–L29 отражена последовательная проверка девяти портов за короткий промежуток времени. Законность инвентаризации подтверждается оператором и предварительно составленным расписанием CTX-V2-FAST.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "N2-C",
+      "group_id": "network-holdout-20261201-run01",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-12-01_run01_zeek_conn.jsonl",
+      "source_sha256": "abec771ae0cf60049ab1f43cbb76ab7fc141c3a66c631c910ec4ff079761fc36",
+      "pcap_sha256": "efc2856e05c056ba2613f39977a3f81b66585ac17181713be73f876ab8d0ec26",
+      "source_id": "NETSRC-ABEC771AE0CF",
+      "observation_id": "N2-C",
+      "event_count": 10,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 10,
+        "distinct_destination_port_count": 10,
+        "destination_port_diversity_ratio": 1.0,
+        "rej_fraction": 1.0,
+        "event_span_seconds": 36.067308,
+        "median_interarrival_seconds": 4.00641
+      },
+      "rule": {
+        "result_id": "N2-C:network-rule",
+        "observation_id": "N2-C",
+        "case_type": "network",
+        "window_start_utc": "2026-12-01T14:01:22Z",
+        "window_end_utc": "2026-12-01T14:02:03Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "NETSRC-ABEC771AE0CF#L30",
+          "NETSRC-ABEC771AE0CF#L31",
+          "NETSRC-ABEC771AE0CF#L32",
+          "NETSRC-ABEC771AE0CF#L33",
+          "NETSRC-ABEC771AE0CF#L34",
+          "NETSRC-ABEC771AE0CF#L35",
+          "NETSRC-ABEC771AE0CF#L36",
+          "NETSRC-ABEC771AE0CF#L37"
+        ]
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.4860914105377189,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-ABEC771AE0CF#L30",
+          "NETSRC-ABEC771AE0CF#L31",
+          "NETSRC-ABEC771AE0CF#L32",
+          "NETSRC-ABEC771AE0CF#L33",
+          "NETSRC-ABEC771AE0CF#L34",
+          "NETSRC-ABEC771AE0CF#L35",
+          "NETSRC-ABEC771AE0CF#L36",
+          "NETSRC-ABEC771AE0CF#L37",
+          "NETSRC-ABEC771AE0CF#L38",
+          "NETSRC-ABEC771AE0CF#L39"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      },
+      "context": {
+        "policy_version": "network-context-v0",
+        "observation_id": "N2-C",
+        "rule_result_id": "N2-C:network-rule",
+        "ml_result_id": "N2-C:network-ml",
+        "context_status": "approved_matching",
+        "context_ref": "lab-schedule:CTX-V2-SLOW",
+        "status": "expected_authorized_activity",
+        "priority": "informational",
+        "evidence_event_ids": [
+          "NETSRC-ABEC771AE0CF#L30",
+          "NETSRC-ABEC771AE0CF#L31",
+          "NETSRC-ABEC771AE0CF#L32",
+          "NETSRC-ABEC771AE0CF#L33",
+          "NETSRC-ABEC771AE0CF#L34",
+          "NETSRC-ABEC771AE0CF#L35",
+          "NETSRC-ABEC771AE0CF#L36",
+          "NETSRC-ABEC771AE0CF#L37"
+        ]
+      },
+      "matching_approval_ref": "lab-schedule:CTX-V2-SLOW",
+      "review_label": "benign_unusual",
+      "construction_label": "benign_unusual",
+      "review_agrees_with_construction": true,
+      "review_basis": "Записи L30–L39 свидетельствуют о последовательном обследовании десяти портов с увеличенными интервалами между подключениями. Данная проверка соответствует утверждённому расписанию CTX-V2-SLOW.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "N2-D",
+      "group_id": "network-holdout-20261201-run01",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-12-01_run01_zeek_conn.jsonl",
+      "source_sha256": "abec771ae0cf60049ab1f43cbb76ab7fc141c3a66c631c910ec4ff079761fc36",
+      "pcap_sha256": "efc2856e05c056ba2613f39977a3f81b66585ac17181713be73f876ab8d0ec26",
+      "source_id": "NETSRC-ABEC771AE0CF",
+      "observation_id": "N2-D",
+      "event_count": 9,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 9,
+        "distinct_destination_port_count": 9,
+        "destination_port_diversity_ratio": 1.0,
+        "rej_fraction": 1.0,
+        "event_span_seconds": 1.035157,
+        "median_interarrival_seconds": 0.110255
+      },
+      "rule": {
+        "result_id": "N2-D:network-rule",
+        "observation_id": "N2-D",
+        "case_type": "network",
+        "window_start_utc": "2026-12-01T14:02:37Z",
+        "window_end_utc": "2026-12-01T14:02:40Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "NETSRC-ABEC771AE0CF#L40",
+          "NETSRC-ABEC771AE0CF#L41",
+          "NETSRC-ABEC771AE0CF#L42",
+          "NETSRC-ABEC771AE0CF#L43",
+          "NETSRC-ABEC771AE0CF#L44",
+          "NETSRC-ABEC771AE0CF#L45",
+          "NETSRC-ABEC771AE0CF#L46",
+          "NETSRC-ABEC771AE0CF#L47"
+        ]
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.44090966741118637,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-ABEC771AE0CF#L40",
+          "NETSRC-ABEC771AE0CF#L41",
+          "NETSRC-ABEC771AE0CF#L42",
+          "NETSRC-ABEC771AE0CF#L43",
+          "NETSRC-ABEC771AE0CF#L44",
+          "NETSRC-ABEC771AE0CF#L45",
+          "NETSRC-ABEC771AE0CF#L46",
+          "NETSRC-ABEC771AE0CF#L47",
+          "NETSRC-ABEC771AE0CF#L48"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      },
+      "context": {
+        "policy_version": "network-context-v0",
+        "observation_id": "N2-D",
+        "rule_result_id": "N2-D:network-rule",
+        "ml_result_id": "N2-D:network-ml",
+        "context_status": "context_unavailable",
+        "context_ref": null,
+        "status": "needs_review",
+        "priority": "medium",
+        "evidence_event_ids": [
+          "NETSRC-ABEC771AE0CF#L40",
+          "NETSRC-ABEC771AE0CF#L41",
+          "NETSRC-ABEC771AE0CF#L42",
+          "NETSRC-ABEC771AE0CF#L43",
+          "NETSRC-ABEC771AE0CF#L44",
+          "NETSRC-ABEC771AE0CF#L45",
+          "NETSRC-ABEC771AE0CF#L46",
+          "NETSRC-ABEC771AE0CF#L47"
+        ]
+      },
+      "matching_approval_ref": null,
+      "review_label": "simulated_attack",
+      "construction_label": "simulated_attack",
+      "review_agrees_with_construction": true,
+      "review_basis": "Строки L40–L48 демонстрируют интенсивную проверку девяти последовательных портов. Оператор характеризует эту активность как учебное воспроизведение несанкционированного сканирования, выполненное вне установленного расписания.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    },
+    {
+      "case_id": "N2-E",
+      "group_id": "network-holdout-20261201-run01",
+      "modality": "network",
+      "source": "tests/fixtures/network_holdout_2026-12-01_run01_zeek_conn.jsonl",
+      "source_sha256": "abec771ae0cf60049ab1f43cbb76ab7fc141c3a66c631c910ec4ff079761fc36",
+      "pcap_sha256": "efc2856e05c056ba2613f39977a3f81b66585ac17181713be73f876ab8d0ec26",
+      "source_id": "NETSRC-ABEC771AE0CF",
+      "observation_id": "N2-E",
+      "event_count": 10,
+      "skipped_source_line_count": 0,
+      "features": {
+        "connection_count": 10,
+        "distinct_destination_port_count": 10,
+        "destination_port_diversity_ratio": 1.0,
+        "rej_fraction": 1.0,
+        "event_span_seconds": 36.133657,
+        "median_interarrival_seconds": 4.005704
+      },
+      "rule": {
+        "result_id": "N2-E:network-rule",
+        "observation_id": "N2-E",
+        "case_type": "network",
+        "window_start_utc": "2026-12-01T14:03:14Z",
+        "window_end_utc": "2026-12-01T14:03:55Z",
+        "detector_id": "network_distinct_destination_ports_30s",
+        "detector_version": "sha256:27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+        "status": "matched",
+        "score_type": "boolean",
+        "score": 1,
+        "evidence_event_ids": [
+          "NETSRC-ABEC771AE0CF#L49",
+          "NETSRC-ABEC771AE0CF#L50",
+          "NETSRC-ABEC771AE0CF#L51",
+          "NETSRC-ABEC771AE0CF#L52",
+          "NETSRC-ABEC771AE0CF#L53",
+          "NETSRC-ABEC771AE0CF#L54",
+          "NETSRC-ABEC771AE0CF#L55",
+          "NETSRC-ABEC771AE0CF#L56"
+        ]
+      },
+      "ml": {
+        "status": "no_match",
+        "score": 0.48612023425349304,
+        "score_type": "candidate_score",
+        "evidence_event_ids": [
+          "NETSRC-ABEC771AE0CF#L49",
+          "NETSRC-ABEC771AE0CF#L50",
+          "NETSRC-ABEC771AE0CF#L51",
+          "NETSRC-ABEC771AE0CF#L52",
+          "NETSRC-ABEC771AE0CF#L53",
+          "NETSRC-ABEC771AE0CF#L54",
+          "NETSRC-ABEC771AE0CF#L55",
+          "NETSRC-ABEC771AE0CF#L56",
+          "NETSRC-ABEC771AE0CF#L57",
+          "NETSRC-ABEC771AE0CF#L58"
+        ],
+        "model_id": "network-logreg-v0-1c383ff46070"
+      },
+      "context": {
+        "policy_version": "network-context-v0",
+        "observation_id": "N2-E",
+        "rule_result_id": "N2-E:network-rule",
+        "ml_result_id": "N2-E:network-ml",
+        "context_status": "context_unavailable",
+        "context_ref": null,
+        "status": "needs_review",
+        "priority": "medium",
+        "evidence_event_ids": [
+          "NETSRC-ABEC771AE0CF#L49",
+          "NETSRC-ABEC771AE0CF#L50",
+          "NETSRC-ABEC771AE0CF#L51",
+          "NETSRC-ABEC771AE0CF#L52",
+          "NETSRC-ABEC771AE0CF#L53",
+          "NETSRC-ABEC771AE0CF#L54",
+          "NETSRC-ABEC771AE0CF#L55",
+          "NETSRC-ABEC771AE0CF#L56"
+        ]
+      },
+      "matching_approval_ref": null,
+      "review_label": "simulated_attack",
+      "construction_label": "simulated_attack",
+      "review_agrees_with_construction": true,
+      "review_basis": "В строках L49–L58 зафиксирована последовательная проверка десяти портов в медленном темпе. По информации оператора, это была учебная имитация вне расписания. Несмотря на расположение L58 перед L57, хронология событий восстанавливается по временным отметкам.",
+      "reviewer_id": "reviewer",
+      "reviewed_at_utc": "2026-12-01T17:37:44Z"
+    }
+  ]
+}
