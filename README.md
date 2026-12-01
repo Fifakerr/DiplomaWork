@@ -263,6 +263,10 @@ remains a development/validation demonstration.
 The [v3 error analysis and development plan](docs/V3_ERROR_ANALYSIS_AND_DEVELOPMENT_PLAN_2026-12-01.md)
 records the SSH and network failure modes, new group-level data splits, and
 acceptance gates. It is a plan, not an implemented or scored v3 candidate.
+The separate [SSH context-policy candidate](docs/SSH_V3_CONTEXT_CONTRACT_2026-12-01.md)
+now implements a narrow, prior laboratory record check with synthetic tests.
+It has not been scored on the opened held-out cases or connected to live
+approval records.
 
 ## Combined offline analyst view
 
