@@ -41,5 +41,6 @@ pristine continuous SSH timeline.
 `docs/SSH_HOLDOUT_RUN01_REVIEW_PACKET_2026-12-01.md` contains only operator
 records and pseudonymised source lines. Its case labels are stored
 separately. No held-out rule, feature, ML, or context replay was performed
-at this source stage. The network group, reviewer response, and one-time
-comparison remain pending.
+at this source stage. The network source audit is recorded in
+`docs/V2_CHALLENGE_NETWORK_SOURCE_2026-12-01.md`; reviewer response and
+one-time comparison remain pending.
