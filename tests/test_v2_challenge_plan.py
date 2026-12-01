@@ -1,11 +1,14 @@
 """Pre-capture checks; no held-out detector replay or label comparison."""
 
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from capture_network_holdout import validate_plan as validate_network_plan
 from capture_ssh_lab import validate_plan as validate_ssh_plan
-from evaluate_v2_challenge_once import ROOT, select_context, verify_freeze
+from evaluate_v2_challenge_once import CASE_IDS, ROOT, SPECS, join_review
+from evaluate_v2_challenge_once import select_context, verify_freeze
 from network_context_policy import validate_approval
 from prototype_contracts import utc_time
 
@@ -46,6 +49,60 @@ class V2ChallengePlanningTests(unittest.TestCase):
         self.assertEqual("needs_review", result["status"])
         with self.assertRaisesRegex(ValueError, "multiple approval"):
             select_context("X", [event], rule, ml, [approvals[0], approvals[0]])
+
+    def test_review_join_and_confusion_use_only_complete_agreed_cases(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixtures = root / "tests/fixtures"
+            fixtures.mkdir(parents=True)
+            truth = {case_id: ("simulated_attack" if case_id.endswith("E") else "benign")
+                     for case_id in CASE_IDS}
+            for group_id, manifest_name, labels_name, modality in SPECS:
+                ids = [case_id for case_id in CASE_IDS
+                       if case_id.startswith("S2" if modality == "ssh" else "N2")]
+                (fixtures / manifest_name).write_text(json.dumps({
+                    "group_id": group_id,
+                    "episodes": [{"end_utc": "2026-12-01T14:00:00Z"} for _ in ids],
+                }))
+                (fixtures / labels_name).write_text(json.dumps({
+                    "group_id": group_id, "labels": {case_id: truth[case_id] for case_id in ids},
+                }))
+            (fixtures / "v2_challenge_second_review_2026-12-01.json").write_text(
+                json.dumps({"provenance": "synthetic test", "reviews": [
+                    {"case_id": case_id,
+                     "label": "uncertain" if case_id == "N2-D" else truth[case_id],
+                     "basis": "synthetic basis", "reviewer_id": "test-reviewer",
+                     "reviewed_at_utc": "2026-12-01T15:00:00Z"}
+                    for case_id in CASE_IDS
+                ]}), encoding="utf-8",
+            )
+            scored = []
+            for case_id in CASE_IDS:
+                matched = case_id.endswith("E")
+                row = {
+                    "case_id": case_id,
+                    "modality": "ssh" if case_id.startswith("S2") else "network",
+                    "rule": {"status": "matched" if matched else "no_match"},
+                    "ml": {"status": "no_match"},
+                }
+                if row["modality"] == "ssh":
+                    row.update({
+                        "hybrid": {"status": "finding" if matched else "no_finding"},
+                        "v2_rule": {"status": "matched" if matched else "no_match"},
+                        "v2_ml": {"status": "no_match"},
+                        "v2_hybrid": {"status": "finding" if matched else "no_finding"},
+                    })
+                else:
+                    row["context"] = {"status": "needs_review" if matched else "no_finding"}
+                scored.append(row)
+            result = join_review(root, scored)
+            self.assertEqual(5, result["summary"]["ssh"]["included"])
+            self.assertEqual(4, result["summary"]["network"]["included"])
+            self.assertEqual(1, result["summary"]["network"]["excluded"])
+            self.assertEqual({"TP": 1, "FP": 0, "TN": 4, "FN": 0},
+                             result["summary"]["ssh"]["detectors"]["v2_rule"])
+            self.assertEqual({"TP": 0, "FP": 0, "TN": 3, "FN": 1},
+                             result["summary"]["network"]["detectors"]["ml"])
 
 
 if __name__ == "__main__":
