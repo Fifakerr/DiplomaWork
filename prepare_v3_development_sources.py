@@ -12,7 +12,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from audit_v3_development_capture import audit
+from audit_v3_development_capture import FREEZE, audit
 from capture_ssh_lab import sanitize_log
 
 
@@ -36,7 +36,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def prepare_ssh(group, source_root):
+def prepare_ssh(group, source_root, schedule_path=None):
     plan = json.loads((ROOT / "plans" / f"{group}.json").read_text(encoding="utf-8"))
     receipt = json.loads((source_root / group / "capture.json").read_text(encoding="utf-8"))
     offset = receipt["local_utc_offset"]
@@ -71,7 +71,8 @@ def prepare_ssh(group, source_root):
     labels_name = f"tests/fixtures/{group}-construction-labels.json"
     targets[ROOT / manifest_name] = (json.dumps(manifest, indent=2) + "\n").encode()
     targets[ROOT / labels_name] = (json.dumps(labels, indent=2) + "\n").encode()
-    schedule = json.loads((ROOT / "plans/v3_ssh_lab_schedule_2026-12-03.json").read_text(encoding="utf-8"))
+    schedule_path = schedule_path or ROOT / "plans/v3_ssh_lab_schedule_2026-12-03.json"
+    schedule = json.loads(schedule_path.read_text(encoding="utf-8"))
     packet = (
         f"# Independent review packet: {group}\n\n"
         "Give the reviewer only this packet. It contains operator records and pseudonymised SSH journal lines, "
@@ -176,16 +177,17 @@ def prepare_network(group, source_root):
     return targets
 
 
-def prepare(*, source_root=SOURCE_ROOT, write=False, groups=None):
-    selected = tuple(groups) if groups is not None else tuple(
-        f"{kind}-20261203-run{run:02}" if kind == "ssh" else f"network-dev-20261203-run{run:02}"
-        for run in (1, 2) for kind in ("ssh", "network")
-    )
-    audit(source_root, groups=selected)
+def prepare(*, source_root=SOURCE_ROOT, write=False, groups=None, freeze_path=FREEZE):
+    freeze = json.loads(freeze_path.read_text(encoding="utf-8"))
+    selected = tuple(groups) if groups is not None else tuple(freeze["group_ids"])
+    audit(source_root, groups=selected, freeze_path=freeze_path)
+    schedules = [ROOT / name for name in freeze["sha256"] if "ssh" in name and "schedule" in name]
+    if any(group.startswith("ssh-") for group in selected):
+        require(len(schedules) == 1, "freeze needs exactly one SSH laboratory schedule")
     targets = {}
     for group in selected:
         if group.startswith("ssh-"):
-            targets.update(prepare_ssh(group, source_root))
+            targets.update(prepare_ssh(group, source_root, schedules[0]))
         else:
             targets.update(prepare_network(group, source_root))
     if write:
@@ -201,10 +203,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, default=SOURCE_ROOT)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--freeze", type=Path, default=FREEZE,
+                        help="Registered pre-capture freeze (default: original v3 development freeze)")
     parser.add_argument("--group", action="append", dest="groups",
                         help="Prepare an audited registered group; repeat for multiple groups (default: all)")
     args = parser.parse_args(argv)
-    print(json.dumps(prepare(source_root=args.source_root, write=args.write, groups=args.groups), indent=2))
+    print(json.dumps(prepare(source_root=args.source_root, write=args.write,
+                             groups=args.groups, freeze_path=args.freeze), indent=2))
     return 0
 
 
