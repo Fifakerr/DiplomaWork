@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "group_id": "ssh-20261203-run05",
+  "split": "development",
+  "episodes": [
+    {
+      "episode_id": "V3SD5-A",
+      "sample_kind": "controlled_lab",
+      "source": "tests/fixtures/V3SD5-A.log",
+      "source_sha256": "fd3ca041feac02a1019acb07c3e1136f8a61a5787e1a065c2aaa3289419f03e6",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-12-03T15:45:00Z",
+      "end_utc": "2026-12-03T15:45:05Z"
+    },
+    {
+      "episode_id": "V3SD5-B",
+      "sample_kind": "controlled_lab",
+      "source": "tests/fixtures/V3SD5-B.log",
+      "source_sha256": "3bbf4f30e8c047643c2d5cf560d5af18ccb7467ed01a899513ee55b83f0938bc",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-12-03T15:52:00Z",
+      "end_utc": "2026-12-03T15:52:17Z"
+    },
+    {
+      "episode_id": "V3SD5-C",
+      "sample_kind": "controlled_lab",
+      "source": "tests/fixtures/V3SD5-C.log",
+      "source_sha256": "1c49d6f7216e4ce999f7f3a7442ba485ca3ed55ee558f51c8634bacaeddec3d4",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-12-03T15:59:00Z",
+      "end_utc": "2026-12-03T15:59:15Z"
+    },
+    {
+      "episode_id": "V3SD5-D",
+      "sample_kind": "controlled_lab",
+      "source": "tests/fixtures/V3SD5-D.log",
+      "source_sha256": "913096d277e9227dcce6d3467165a343566e82f50680840299bca83ae20de11a",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-12-03T16:06:00Z",
+      "end_utc": "2026-12-03T16:06:07Z"
+    },
+    {
+      "episode_id": "V3SD5-E",
+      "sample_kind": "controlled_lab",
+      "source": "tests/fixtures/V3SD5-E.log",
+      "source_sha256": "8dcb22b94cb70f24e152a46bc509148fff31803777ce05737c55fcd3c94617ea",
+      "year": 2026,
+      "utc_offset": "-05:00",
+      "start_utc": "2026-12-03T16:13:00Z",
+      "end_utc": "2026-12-03T16:13:08Z"
+    }
+  ]
+}
