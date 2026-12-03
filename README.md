@@ -267,6 +267,9 @@ The separate [SSH context-policy candidate](docs/SSH_V3_CONTEXT_CONTRACT_2026-12
 now implements a narrow, prior laboratory record check with synthetic tests.
 It has not been scored on the opened held-out cases or connected to live
 approval records.
+The [3 December v3 development registration](docs/V3_DEVELOPMENT_PRECAPTURE_2026-12-03.md)
+records exact new SSH and network actions, narrow laboratory schedules, UTC
+slots, and a pre-capture code/data hash freeze. It is not a capture result.
 
 ## Combined offline analyst view
 

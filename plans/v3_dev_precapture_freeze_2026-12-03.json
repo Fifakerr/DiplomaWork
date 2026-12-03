@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "split": "development",
+  "frozen_at_utc": "2026-12-03T12:04:23Z",
+  "group_ids": [
+    "ssh-20261203-run01",
+    "ssh-20261203-run02",
+    "network-dev-20261203-run01",
+    "network-dev-20261203-run02"
+  ],
+  "sha256": {
+    "capture_network_holdout.py": "84099493812d8901786928d9d7089f78dec5dba034abb4fbb8e1722a11ff146c",
+    "capture_network_v3.py": "7c6197f7e49be8fe2eaa3972c68a0cde216fec6684fe3195673e6ee83f1085ba",
+    "capture_ssh_lab.py": "c4c52a3fac7267966a307be31fdcb3dff5cbe448a5bdfb67e2422f2348eb96aa",
+    "capture_ssh_v3.py": "4708e7bed75a6ab03f8aeef9c9a14b6a447f1246878404c6b115c66e22162788",
+    "plans/network-dev-20261203-run01.json": "2072f1af7379f438bd77718802854e0fb6202bb749550cd0a5f36f9cec4d9c7f",
+    "plans/network-dev-20261203-run02.json": "6b8d947839574d21c8afae16926e6576c41a7297154fe0c41a316e1b8e9a4a9b",
+    "plans/ssh-20261203-run01.json": "2748122165435326ca42016d7b9d43b6a87b66fc3097d9afcc9384592cdbf78c",
+    "plans/ssh-20261203-run01.slots.json": "c7878e53e2f5956992811e0a7ff61ff17b7fdd840fc44bc43695ec6f7ac7407f",
+    "plans/ssh-20261203-run02.json": "15879b81a7a05bf44d634763dc678e5af860c6cd47aab84f549f7eaad60f1015",
+    "plans/ssh-20261203-run02.slots.json": "893aa80a9d7596e2a4093ce6d4bb3a6d13d73a2f29b1731681c766efbe7e6e98",
+    "plans/v3_network_lab_schedule_2026-12-03.json": "456221423ac9896d45efcfaa11ead67b097d90e770f216fc3606aa264db18cb8",
+    "plans/v3_ssh_lab_schedule_2026-12-03.json": "3bc791932e3b5cce94d2e0a6ff586fbbb16e1217b255323bd942cb0514595157",
+    "split_policy.py": "4449c36081315eb40f9364efc63517453d3f3ec43b89325bf7e01bf400801a73"
+  }
+}

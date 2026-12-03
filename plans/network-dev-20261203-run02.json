@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "group_id": "network-dev-20261203-run02",
+  "split": "development",
+  "prepared_at_utc": "2026-12-03T12:02:35Z",
+  "episodes": [
+    {
+      "case_id": "V3ND2-A",
+      "kind": "mixed",
+      "start_port": 33580,
+      "count": 30,
+      "pause_seconds": 0.04,
+      "intent_label": "benign",
+      "behavior_label": "mixed_traffic",
+      "action_note": "Authorised mixed episode: 24 connections to two temporary loopback services, then six rejected connections to ports 33590-33595.",
+      "start_utc": "2026-12-03T14:36:00Z",
+      "end_utc": "2026-12-03T14:37:00Z"
+    },
+    {
+      "case_id": "V3ND2-B",
+      "kind": "rejected",
+      "start_port": 33600,
+      "count": 9,
+      "pause_seconds": 4,
+      "intent_label": "benign_unusual",
+      "behavior_label": "port_sweep",
+      "action_note": "Authorised laboratory inventory of consecutive closed loopback ports.",
+      "start_utc": "2026-12-03T14:38:00Z",
+      "end_utc": "2026-12-03T14:39:00Z"
+    },
+    {
+      "case_id": "V3ND2-C",
+      "kind": "rejected",
+      "start_port": 33700,
+      "count": 9,
+      "pause_seconds": 4,
+      "intent_label": "simulated_attack",
+      "behavior_label": "port_sweep",
+      "action_note": "Controlled simulation of an unscheduled, unauthorised loopback port sweep.",
+      "start_utc": "2026-12-03T14:40:00Z",
+      "end_utc": "2026-12-03T14:41:00Z"
+    },
+    {
+      "case_id": "V3ND2-D",
+      "kind": "rejected",
+      "start_port": 33800,
+      "count": 8,
+      "pause_seconds": 0.08,
+      "intent_label": "benign_unusual",
+      "behavior_label": "port_sweep",
+      "action_note": "Authorised laboratory inventory of consecutive closed loopback ports.",
+      "start_utc": "2026-12-03T14:42:00Z",
+      "end_utc": "2026-12-03T14:43:00Z"
+    },
+    {
+      "case_id": "V3ND2-E",
+      "kind": "rejected",
+      "start_port": 33900,
+      "count": 8,
+      "pause_seconds": 0.08,
+      "intent_label": "simulated_attack",
+      "behavior_label": "port_sweep",
+      "action_note": "Controlled simulation of an unscheduled, unauthorised loopback port sweep.",
+      "start_utc": "2026-12-03T14:44:00Z",
+      "end_utc": "2026-12-03T14:45:00Z"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "purpose": "Project-authored pre-capture laboratory inventory schedule; not independent organisational authorisation",
+  "prepared_at_utc": "2026-12-03T12:02:35Z",
+  "approvals": [
+    {
+      "schema_version": 1,
+      "context_id": "NET-CTX-D1-2",
+      "source_ref": "lab-schedule:NET-CTX-D1-2",
+      "approved_by": "project-lab-operator",
+      "valid_from_utc": "2026-12-03T14:27:00Z",
+      "valid_until_utc": "2026-12-03T14:28:00Z",
+      "orig_ip": "127.0.0.1",
+      "resp_ip": "127.0.0.1",
+      "port_low": 33100,
+      "port_high": 33105
+    },
+    {
+      "schema_version": 1,
+      "context_id": "NET-CTX-D1-4",
+      "source_ref": "lab-schedule:NET-CTX-D1-4",
+      "approved_by": "project-lab-operator",
+      "valid_from_utc": "2026-12-03T14:31:00Z",
+      "valid_until_utc": "2026-12-03T14:32:00Z",
+      "orig_ip": "127.0.0.1",
+      "resp_ip": "127.0.0.1",
+      "port_low": 33300,
+      "port_high": 33306
+    },
+    {
+      "schema_version": 1,
+      "context_id": "NET-CTX-D2-2",
+      "source_ref": "lab-schedule:NET-CTX-D2-2",
+      "approved_by": "project-lab-operator",
+      "valid_from_utc": "2026-12-03T14:38:00Z",
+      "valid_until_utc": "2026-12-03T14:39:00Z",
+      "orig_ip": "127.0.0.1",
+      "resp_ip": "127.0.0.1",
+      "port_low": 33600,
+      "port_high": 33608
+    },
+    {
+      "schema_version": 1,
+      "context_id": "NET-CTX-D2-4",
+      "source_ref": "lab-schedule:NET-CTX-D2-4",
+      "approved_by": "project-lab-operator",
+      "valid_from_utc": "2026-12-03T14:42:00Z",
+      "valid_until_utc": "2026-12-03T14:43:00Z",
+      "orig_ip": "127.0.0.1",
+      "resp_ip": "127.0.0.1",
+      "port_low": 33800,
+      "port_high": 33807
+    }
+  ]
+}
