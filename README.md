@@ -273,6 +273,11 @@ slots, and a pre-capture code/data hash freeze. It is not a capture result.
 The [v3 candidate registry](docs/V3_CANDIDATE_REGISTRY_2026-12-03.md)
 fixes the behavior targets, candidate rules/model settings, and later
 validation decision before new data are scored.
+The [v3 development capture result](docs/V3_DEVELOPMENT_CAPTURE_RESULT_2026-12-03.md)
+records 20 complete controlled cases across two SSH and two network groups,
+their source audits, and the excluded partial attempts. Independent review
+and v3 candidate fitting are the next gates; these sources are not a v3
+held-out evaluation.
 
 ## Combined offline analyst view
 

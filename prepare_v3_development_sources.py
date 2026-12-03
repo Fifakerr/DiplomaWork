@@ -174,6 +174,7 @@ def prepare_network(group, source_root, schedule_path=None):
         "Project schedule (not organisational approval):\n\n```json\n"
         + json.dumps(schedule, indent=2) + "\n```\n" + "\n".join(sections) + "\n"
     )
+    packet = packet.rstrip("\n") + "\n"
     targets[ROOT / "docs" / f"{group}-review-packet.md"] = packet.encode()
     return targets
 
