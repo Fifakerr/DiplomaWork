@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "split": "development",
+  "frozen_at_utc": "2026-12-03T14:53:24Z",
+  "reason": "Replacement for run02 missed slot; no detector or reviewer output used",
+  "group_ids": [
+    "network-dev-20261203-run03"
+  ],
+  "sha256": {
+    "capture_network_v3.py": "7c6197f7e49be8fe2eaa3972c68a0cde216fec6684fe3195673e6ee83f1085ba",
+    "capture_network_holdout.py": "84099493812d8901786928d9d7089f78dec5dba034abb4fbb8e1722a11ff146c",
+    "plans/network-dev-20261203-run03.json": "cf5d568cb8d11535081006b9db8bf56694d267683085b3bf655ba335bdfbe61b",
+    "plans/v3_network_recovery_lab_schedule_2026-12-03.json": "b0ba40fed4ad2b34219043a4578e6368af059b68db915645c0ec1dc3ccd3aba0"
+  }
+}

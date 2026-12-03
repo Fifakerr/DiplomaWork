@@ -12,7 +12,8 @@ import subprocess
 from pathlib import Path
 
 
-GROUPS = ("network-dev-20261203-run01", "network-dev-20261203-run02")
+GROUPS = ("network-dev-20261203-run01", "network-dev-20261203-run02",
+          "network-dev-20261203-run03")
 
 
 def sha256(path):
@@ -28,7 +29,7 @@ def main(argv=None):
     parser.add_argument("--group", action="append", choices=GROUPS, dest="groups",
                         help="Extract one registered group; repeat for multiple groups (default: both)")
     args = parser.parse_args(argv)
-    selected = tuple(args.groups) if args.groups is not None else GROUPS
+    selected = tuple(args.groups) if args.groups is not None else GROUPS[:2]
     if len(selected) != len(set(selected)):
         raise ValueError("duplicate network group selection")
     zeek = args.zeek_prefix / "bin/zeek"

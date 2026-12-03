@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "Project-authored pre-capture laboratory inventory schedule; not independent organisational authorisation",
+  "prepared_at_utc": "2026-12-03T14:53:24Z",
+  "approvals": [
+    {
+      "schema_version": 1,
+      "context_id": "NET-CTX-D3-2",
+      "source_ref": "lab-schedule:NET-CTX-D3-2",
+      "approved_by": "project-lab-operator",
+      "valid_from_utc": "2026-12-03T16:32:00Z",
+      "valid_until_utc": "2026-12-03T16:33:00Z",
+      "orig_ip": "127.0.0.1",
+      "resp_ip": "127.0.0.1",
+      "port_low": 34100,
+      "port_high": 34108
+    },
+    {
+      "schema_version": 1,
+      "context_id": "NET-CTX-D3-4",
+      "source_ref": "lab-schedule:NET-CTX-D3-4",
+      "approved_by": "project-lab-operator",
+      "valid_from_utc": "2026-12-03T16:36:00Z",
+      "valid_until_utc": "2026-12-03T16:37:00Z",
+      "orig_ip": "127.0.0.1",
+      "resp_ip": "127.0.0.1",
+      "port_low": 34300,
+      "port_high": 34307
+    }
+  ]
+}

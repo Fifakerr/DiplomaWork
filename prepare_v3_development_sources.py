@@ -87,7 +87,7 @@ def prepare_ssh(group, source_root, schedule_path=None):
     return targets
 
 
-def prepare_network(group, source_root):
+def prepare_network(group, source_root, schedule_path=None):
     plan = json.loads((ROOT / "plans" / f"{group}.json").read_text(encoding="utf-8"))
     capture_dir = source_root / group
     receipt = json.loads((capture_dir / "capture_receipt.json").read_text(encoding="utf-8"))
@@ -160,7 +160,8 @@ def prepare_network(group, source_root):
         ROOT / f"tests/fixtures/{group}-episodes.json": (json.dumps(manifest, indent=2) + "\n").encode(),
         ROOT / f"tests/fixtures/{group}-construction-labels.json": (json.dumps(labels, indent=2) + "\n").encode(),
     }
-    schedule = json.loads((ROOT / "plans/v3_network_lab_schedule_2026-12-03.json").read_text(encoding="utf-8"))
+    schedule_path = schedule_path or ROOT / "plans/v3_network_lab_schedule_2026-12-03.json"
+    schedule = json.loads(schedule_path.read_text(encoding="utf-8"))
     packet = (
         f"# Independent review packet: {group}\n\n"
         "Give the reviewer only this packet. It contains source rows, operator records, and the pre-capture "
@@ -182,14 +183,18 @@ def prepare(*, source_root=SOURCE_ROOT, write=False, groups=None, freeze_path=FR
     selected = tuple(groups) if groups is not None else tuple(freeze["group_ids"])
     audit(source_root, groups=selected, freeze_path=freeze_path)
     schedules = [ROOT / name for name in freeze["sha256"] if "ssh" in name and "schedule" in name]
+    network_schedules = [ROOT / name for name in freeze["sha256"]
+                         if "network" in name and "schedule" in name]
     if any(group.startswith("ssh-") for group in selected):
         require(len(schedules) == 1, "freeze needs exactly one SSH laboratory schedule")
+    if any(group.startswith("network-") for group in selected):
+        require(len(network_schedules) == 1, "freeze needs exactly one network laboratory schedule")
     targets = {}
     for group in selected:
         if group.startswith("ssh-"):
             targets.update(prepare_ssh(group, source_root, schedules[0]))
         else:
-            targets.update(prepare_network(group, source_root))
+            targets.update(prepare_network(group, source_root, network_schedules[0]))
     if write:
         existing = [str(path) for path in targets if path.exists()]
         if existing:
