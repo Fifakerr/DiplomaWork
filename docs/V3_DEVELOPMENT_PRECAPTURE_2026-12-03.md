@@ -78,7 +78,10 @@ visible in analyst triage; they do not rewrite detector results.
    sanitised hashes, PCAP hashes, and zero reported kernel drops. It does
    not score a detector or read labels from a review packet.
 3. Copy raw evidence to ignored host storage. Before any detector replay,
-   commit pseudonymised source snapshots and label-free manifests with their
+   run `python3 -B /media/sf_DiplomaProject/extract_v3_network_zeek.py`
+   inside Kali to obtain source-only Zeek JSONL from the two PCAPs. Then
+   run `python -B prepare_v3_development_sources.py --write` on Windows.
+   Commit pseudonymised source snapshots and label-free manifests with their
    source hashes, keeping construction labels in separate files. Send the
    independent reviewer only source and operator records, without detector
    results or example labels. Record the reviewer's actual completion time.
