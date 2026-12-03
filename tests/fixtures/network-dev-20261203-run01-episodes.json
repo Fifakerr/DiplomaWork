@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "group_id": "network-dev-20261203-run01",
+  "split": "development",
+  "source": "tests/fixtures/network-dev-20261203-run01-zeek-conn.jsonl",
+  "source_sha256": "06d2c21e84adffea7982f8bcebbbef3ab38be625e4ce76e08612113aa652104a",
+  "pcap_sha256": "45f9bf461043dbf03b6a89e3ed71d4c66d96b0a1451e47a099f5faa0023b7e3b",
+  "episodes": [
+    {
+      "observation_id": "V3ND1-A",
+      "start_utc": "2026-12-03T14:25:00.001633Z",
+      "end_utc": "2026-12-03T14:25:01.457067Z"
+    },
+    {
+      "observation_id": "V3ND1-B",
+      "start_utc": "2026-12-03T14:27:00.001689Z",
+      "end_utc": "2026-12-03T14:27:00.490879Z"
+    },
+    {
+      "observation_id": "V3ND1-C",
+      "start_utc": "2026-12-03T14:29:00.003766Z",
+      "end_utc": "2026-12-03T14:29:00.523792Z"
+    },
+    {
+      "observation_id": "V3ND1-D",
+      "start_utc": "2026-12-03T14:31:00.001452Z",
+      "end_utc": "2026-12-03T14:31:17.511995Z"
+    },
+    {
+      "observation_id": "V3ND1-E",
+      "start_utc": "2026-12-03T14:33:00.001044Z",
+      "end_utc": "2026-12-03T14:33:17.511372Z"
+    }
+  ]
+}

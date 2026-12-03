@@ -1,8 +1,8 @@
 # v3 development capture interruption — 3 December 2026
 
-**Outcome:** the registered SSH development groups are incomplete and must
-not be used as ten-case training or validation groups. Network capture had
-not begun. The [pre-capture registration](V3_DEVELOPMENT_PRECAPTURE_2026-12-03.md)
+**First interruption:** the registered SSH development groups are incomplete
+and must not be used as ten-case training or validation groups. Network capture
+had not begun at the time of that interruption. The [pre-capture registration](V3_DEVELOPMENT_PRECAPTURE_2026-12-03.md)
 and its freeze remain unchanged; no missed UTC slot was moved after the fact.
 
 The Kali VM started with 4096 MB RAM and SSH and NAT connectivity were
@@ -43,5 +43,33 @@ filesystem and SSH/network readiness, and test that a short timed wait
 actually advances. Register **new** group IDs, future UTC slots, schedules,
 and capture-code hashes in Git before repeating SSH actions. Do not use
 `ssh-20261203-run01` or `run02` as complete v3 development evidence.
-The pre-registered network groups also require fresh future plans if their
-14:25–14:45 UTC slots are missed; they have not produced PCAPs.
+At that point, the pre-registered network groups had not produced PCAPs. Any
+missed 14:25–14:45 UTC slot would require a fresh future plan.
+
+## Later network capture and second interruption
+
+Kali was restarted headless with 2560 MB RAM. The two network groups used
+the unchanged pre-capture plans and runner. `network-dev-20261203-run01`
+completed all five registered cases. Its raw PCAP is 24,456 bytes with
+SHA-256 `45f9bf461043dbf03b6a89e3ed71d4c66d96b0a1451e47a099f5faa0023b7e3b`;
+`tcpdump` reported zero kernel drops. Independent receipt audit verified the
+five slots, copied plan and PCAP hashes. Zeek 9.0.1 produced 56 JSON rows,
+SHA-256 `06d2c21e84adffea7982f8bcebbbef3ab38be625e4ce76e08612113aa652104a`.
+This group is retained as complete development evidence.
+
+`network-dev-20261203-run02` completed `V3ND2-A` through `D`, then its runner
+reported `network slot missed: V3ND2-E` after the 14:44 UTC action window.
+The four-case receipt and 21,296-byte PCAP were preserved in ignored storage
+at `lab_inbox/v3_aborted_20261203/network-dev-20261203-run02`. The copied PCAP
+matches receipt SHA-256
+`fd999b78f0c6d2982c819a6a14d36f869fef34933dd34bdf5b8e5d710eb73718`;
+`tcpdump` reported zero kernel drops. This partial group is excluded from
+five-case development training and evaluation.
+
+VirtualBox logged a guest heartbeat loss of about 283 seconds, then recovery,
+near the missed slot. The host command tool also timed out in this interval.
+These observations establish the interruption, not its root cause. A copy of
+the VirtualBox log is in `lab_inbox/v3_aborted_20261203/VBox-20261203-1448.log`,
+SHA-256 `e72e91165b9f5f2671547059dd98993e4f800fd7b904bf8acb53949c203a7365`.
+The original `run02` slot must not be moved after the fact. A replacement
+network group needs a new ID, prospective plan, schedule and freeze.
