@@ -21,7 +21,7 @@ class NetworkV3BehaviorTests(unittest.TestCase):
     def setUp(self):
         self.rows = [row(f"network-dev-20261203-run{run:02}", index,
                          ("service_traffic", "mixed_traffic", "port_sweep", "port_sweep", "port_sweep")[index])
-                     for run in (1, 2) for index in range(5)]
+                     for run in (1, 3) for index in range(5)]
 
     def test_fit_is_deterministic_and_targets_behavior(self):
         model = fit_behavior_candidate(self.rows)

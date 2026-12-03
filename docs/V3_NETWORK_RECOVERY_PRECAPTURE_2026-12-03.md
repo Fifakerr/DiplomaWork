@@ -18,3 +18,6 @@ context, not independent organisational approval. The
 binds the unchanged capture runner and helper, plan, and schedule by SHA-256.
 No detector or reviewer result was used to choose the replacement. A missed
 slot again excludes the whole group from five-case development evaluation.
+Before `run03` has produced any source rows, the fixed network behavior fit
+contract names `run01` and `run03` as its only eligible ten-case training pair;
+the partial `run02` remains ineligible.

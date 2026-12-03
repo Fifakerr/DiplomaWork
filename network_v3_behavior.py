@@ -1,6 +1,6 @@
 """Fixed v3 network candidate for observable rejected-only port sweeps.
 
-Training rows must come from the two newly registered development groups.
+Training rows must come from the two complete registered development groups.
 Operator intent and laboratory schedule are deliberately absent from the
 feature vector and target mapping.
 """
@@ -15,7 +15,7 @@ from network_ml import fit_candidate, score_candidate
 
 FEATURE_SET_VERSION = "network-episode-v3-rejected-only"
 TARGET_DEFINITION = "rejected_only_consecutive_port_sweep"
-EXPECTED_GROUPS = frozenset({"network-dev-20261203-run01", "network-dev-20261203-run02"})
+EXPECTED_GROUPS = frozenset({"network-dev-20261203-run01", "network-dev-20261203-run03"})
 BEHAVIOR_TARGETS = {"service_traffic": 0, "mixed_traffic": 0, "port_sweep": 1}
 
 
