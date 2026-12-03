@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "group_id": "ssh-20261203-run05",
+  "split": "development",
+  "prepared_at_utc": "2026-12-03T14:05:40Z",
+  "host_alias": "lab-v3",
+  "episodes": [
+    {
+      "episode_id": "V3SD5-A",
+      "user": "kali",
+      "user_alias": "labuser",
+      "wrong_passwords": 1,
+      "label": "benign",
+      "action_note": "Authorised laboratory user makes 1 password errors in separate connections, then one successful connection."
+    },
+    {
+      "episode_id": "V3SD5-B",
+      "user": "kali",
+      "user_alias": "labuser",
+      "wrong_passwords": 4,
+      "label": "benign_unusual",
+      "action_note": "Authorised laboratory user makes 4 password errors in separate connections, then one successful connection."
+    },
+    {
+      "episode_id": "V3SD5-C",
+      "user": "kali",
+      "user_alias": "labuser",
+      "wrong_passwords": 4,
+      "label": "simulated_attack",
+      "action_note": "Controlled simulation of unauthorised credential guessing with 4 separate failed password connections, then one successful connection."
+    },
+    {
+      "episode_id": "V3SD5-D",
+      "user": "kali",
+      "user_alias": "labuser",
+      "wrong_passwords": 2,
+      "label": "benign_unusual",
+      "action_note": "Authorised laboratory user makes 2 password errors in separate connections, then one successful connection."
+    },
+    {
+      "episode_id": "V3SD5-E",
+      "user": "kali",
+      "user_alias": "labuser",
+      "wrong_passwords": 2,
+      "label": "simulated_attack",
+      "action_note": "Controlled simulation of unauthorised credential guessing with 2 separate failed password connections, then one successful connection."
+    }
+  ]
+}

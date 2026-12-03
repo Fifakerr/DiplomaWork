@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "split": "development",
+  "frozen_at_utc": "2026-12-03T14:05:40Z",
+  "reason": "Replacement for interrupted SSH groups; no detector or reviewer output used",
+  "group_ids": [
+    "ssh-20261203-run04",
+    "ssh-20261203-run05"
+  ],
+  "sha256": {
+    "capture_ssh_v3.py": "4708e7bed75a6ab03f8aeef9c9a14b6a447f1246878404c6b115c66e22162788",
+    "capture_ssh_lab.py": "c4c52a3fac7267966a307be31fdcb3dff5cbe448a5bdfb67e2422f2348eb96aa",
+    "split_policy.py": "4449c36081315eb40f9364efc63517453d3f3ec43b89325bf7e01bf400801a73",
+    "plans/ssh-20261203-run04.json": "f4c5df08f0d9bbab4f6ccd0b31ce994ae6bc02164518ca1a7ed48a3b9dc6a417",
+    "plans/ssh-20261203-run04.slots.json": "e6eb5b81171dae3849cd67c2898cf543febb1325858cf999b0cc25d7ebe994d0",
+    "plans/ssh-20261203-run05.json": "5b1754689478da3a6b24a53f6626f92ddfe71bc3f6866605e92ec43084f20f3c",
+    "plans/ssh-20261203-run05.slots.json": "d646add74e75359e9b1fabcc6f5b7af569ad1e2d0e9c800b0865ea056eeee2a6",
+    "plans/v3_ssh_recovery_lab_schedule_2026-12-03.json": "616216e0c44d036541dd29c23e8955d574e07915986505c40a0e2ad2aa305a0a"
+  }
+}

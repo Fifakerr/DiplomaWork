@@ -68,12 +68,15 @@ def audit_group(group_dir, plan, freeze):
     return {"group_id": group, "cases": len(observed), "source_verified": True}
 
 
-def audit(source_root):
+def audit(source_root, groups=None):
     freeze = json.loads(FREEZE.read_text(encoding="utf-8"))
     for name, expected in freeze["sha256"].items():
         require(digest(ROOT / name) == expected, f"registered file changed: {name}")
+    selected = tuple(groups) if groups is not None else tuple(freeze["group_ids"])
+    require(selected and len(selected) == len(set(selected)), "group selection is empty or duplicated")
+    require(set(selected) <= set(freeze["group_ids"]), "group selection is not registered")
     rows = []
-    for group in freeze["group_ids"]:
+    for group in selected:
         plan = json.loads((ROOT / "plans" / f"{group}.json").read_text(encoding="utf-8"))
         rows.append(audit_group(source_root / group, plan, freeze))
     return rows
@@ -82,8 +85,10 @@ def audit(source_root):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, default=ROOT / "lab_inbox")
+    parser.add_argument("--group", action="append", dest="groups",
+                        help="Audit a registered group; repeat for multiple groups (default: all)")
     args = parser.parse_args(argv)
-    for row in audit(args.source_root):
+    for row in audit(args.source_root, groups=args.groups):
         print(f"{row['group_id']}: {row['cases']} cases; source hashes verified")
     return 0
 

@@ -176,27 +176,35 @@ def prepare_network(group, source_root):
     return targets
 
 
-def prepare(*, source_root=SOURCE_ROOT, write=False):
-    audit(source_root)
+def prepare(*, source_root=SOURCE_ROOT, write=False, groups=None):
+    selected = tuple(groups) if groups is not None else tuple(
+        f"{kind}-20261203-run{run:02}" if kind == "ssh" else f"network-dev-20261203-run{run:02}"
+        for run in (1, 2) for kind in ("ssh", "network")
+    )
+    audit(source_root, groups=selected)
     targets = {}
-    for run in (1, 2):
-        targets.update(prepare_ssh(f"ssh-20261203-run{run:02}", source_root))
-        targets.update(prepare_network(f"network-dev-20261203-run{run:02}", source_root))
+    for group in selected:
+        if group.startswith("ssh-"):
+            targets.update(prepare_ssh(group, source_root))
+        else:
+            targets.update(prepare_network(group, source_root))
     if write:
         existing = [str(path) for path in targets if path.exists()]
         if existing:
             raise FileExistsError(f"output already exists: {existing[0]}")
         for path, data in targets.items():
             path.write_bytes(data)
-    return {"groups": 4, "outputs": len(targets), "written": write}
+    return {"groups": len(selected), "outputs": len(targets), "written": write}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, default=SOURCE_ROOT)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--group", action="append", dest="groups",
+                        help="Prepare an audited registered group; repeat for multiple groups (default: all)")
     args = parser.parse_args(argv)
-    print(json.dumps(prepare(source_root=args.source_root, write=args.write), indent=2))
+    print(json.dumps(prepare(source_root=args.source_root, write=args.write, groups=args.groups), indent=2))
     return 0
 
 
