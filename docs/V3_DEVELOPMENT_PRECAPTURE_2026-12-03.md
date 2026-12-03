@@ -72,6 +72,11 @@ visible in analyst triage; they do not rewrite detector results.
    aliases, and source-line order. Network PCAP must have zero unexplained
    packet loss, only loopback endpoints, and the expected attempt counts.
    An expired slot aborts the run; it is not silently rescheduled.
+   After copying all four raw group directories to the ignored `lab_inbox`,
+   run `python -B audit_v3_development_capture.py` on Windows. It checks
+   the freeze, receipt identities, event/connection counts, raw and
+   sanitised hashes, PCAP hashes, and zero reported kernel drops. It does
+   not score a detector or read labels from a review packet.
 3. Copy raw evidence to ignored host storage. Before any detector replay,
    commit pseudonymised source snapshots and label-free manifests with their
    source hashes, keeping construction labels in separate files. Send the
