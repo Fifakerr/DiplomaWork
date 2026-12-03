@@ -25,7 +25,12 @@ def main(argv=None):
     parser.add_argument("--work-root", type=Path, default=Path.home() / "zeek-v3-development-raw")
     parser.add_argument("--zeek-prefix", type=Path,
                         default=Path.home() / "zeek-offline-20261127/package/opt/zeek")
+    parser.add_argument("--group", action="append", choices=GROUPS, dest="groups",
+                        help="Extract one registered group; repeat for multiple groups (default: both)")
     args = parser.parse_args(argv)
+    selected = tuple(args.groups) if args.groups is not None else GROUPS
+    if len(selected) != len(set(selected)):
+        raise ValueError("duplicate network group selection")
     zeek = args.zeek_prefix / "bin/zeek"
     if not zeek.is_file():
         raise FileNotFoundError(zeek)
@@ -40,7 +45,7 @@ def main(argv=None):
     if "9.0.1" not in version_text:
         raise RuntimeError(f"expected Zeek 9.0.1, got {version_text}")
     print(version_text, flush=True)
-    for group in GROUPS:
+    for group in selected:
         group_dir = args.inbox / group
         receipt = json.loads((group_dir / "capture_receipt.json").read_text(encoding="utf-8"))
         if receipt["group_id"] != group or receipt["split"] != "development":
