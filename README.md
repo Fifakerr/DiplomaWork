@@ -270,6 +270,9 @@ approval records.
 The [3 December v3 development registration](docs/V3_DEVELOPMENT_PRECAPTURE_2026-12-03.md)
 records exact new SSH and network actions, narrow laboratory schedules, UTC
 slots, and a pre-capture code/data hash freeze. It is not a capture result.
+The [v3 candidate registry](docs/V3_CANDIDATE_REGISTRY_2026-12-03.md)
+fixes the behavior targets, candidate rules/model settings, and later
+validation decision before new data are scored.
 
 ## Combined offline analyst view
 
