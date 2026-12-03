@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "group_id": "ssh-20261203-run04",
+  "label_basis": "predeclared laboratory actions; independent review pending",
+  "intent_labels": {
+    "V3SD4-A": "benign",
+    "V3SD4-B": "benign_unusual",
+    "V3SD4-C": "benign_unusual",
+    "V3SD4-D": "simulated_attack",
+    "V3SD4-E": "simulated_attack"
+  }
+}
