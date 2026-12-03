@@ -68,7 +68,11 @@ five-case development training and evaluation.
 
 VirtualBox logged a guest heartbeat loss of about 283 seconds, then recovery,
 near the missed slot. The host command tool also timed out in this interval.
-These observations establish the interruption, not its root cause. A copy of
+Windows System log `Microsoft-Windows-Kernel-Power` event 506 records entry to
+Modern Standby at 14:43:10 UTC, reason `Idle Timeout`; event 507 records exit
+at 14:48:05 UTC, reason `Input Keyboard`. Thus host sleep explains this second
+missed slot. No matching sleep events were found around the earlier SSH VM
+stall, whose cause remains unknown. A copy of
 the VirtualBox log is in `lab_inbox/v3_aborted_20261203/VBox-20261203-1448.log`,
 SHA-256 `e72e91165b9f5f2671547059dd98993e4f800fd7b904bf8acb53949c203a7365`.
 The original `run02` slot must not be moved after the fact. A replacement
