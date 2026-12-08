@@ -72,9 +72,11 @@ network training targets. Nineteen agree with predeclared construction
 intent; `V3ND3-A` remains `benign_unusual` by reviewer and `benign` by
 construction. Both labels remain visible in the artifacts.
 
-The fixed development candidates and their hashes must now be frozen. The
-next performance gate is two new prospective validation groups per modality.
-Each candidate will be run once on those untouched groups; no development
-threshold or architecture tuning is allowed on validation. The partial
-December captures and previously opened November/December challenges remain
-excluded from that validation.
+The fixed development candidates were frozen on 8 December 2026 in the
+[candidate freeze manifest](../plans/v3_candidate_freeze_2026-12-08.json),
+against code commit `93d0118b0cd645f2b1ab08a20dffbc1fb7e973c8`. No validation
+groups have been assigned yet. The next performance gate is two new
+prospective validation groups per modality. Each candidate will be run once
+on those untouched groups; no development threshold or architecture tuning
+is allowed on validation. The partial December captures and previously
+opened November/December challenges remain excluded from that validation.

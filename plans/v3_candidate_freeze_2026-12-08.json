@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "freeze_id": "v3-candidate-freeze-2026-12-08",
+  "frozen_at_utc": "2026-12-08T09:09:17Z",
+  "status": "development_candidates_frozen_for_untouched_validation",
+  "code_commit": "93d0118b0cd645f2b1ab08a20dffbc1fb7e973c8",
+  "development_groups": [
+    "ssh-20261203-run04",
+    "ssh-20261203-run05",
+    "network-dev-20261203-run01",
+    "network-dev-20261203-run03"
+  ],
+  "development_source_records": {
+    "ssh-20261203-run04": {
+      "manifest_sha256": "ed799021479b3abaf821baa4fc8b9f309029a8888fe82d343ac462ea15b98a15",
+      "ssh_sources_by_case": {
+        "V3SD4-A": {
+          "path": "tests/fixtures/V3SD4-A.log",
+          "sha256": "db5be6f8ba73193f0371964c394a054ae1238477cf88453b6237b92b0c7dcb34"
+        },
+        "V3SD4-B": {
+          "path": "tests/fixtures/V3SD4-B.log",
+          "sha256": "e536b4f35581595466f0a4eb17fe6d5bac3d55e39b3fd608a280b56429caa456"
+        },
+        "V3SD4-C": {
+          "path": "tests/fixtures/V3SD4-C.log",
+          "sha256": "428e93f2400e25668a9fc0977b51ed7b016b79839571fdfadcc1f037c3c5b876"
+        },
+        "V3SD4-D": {
+          "path": "tests/fixtures/V3SD4-D.log",
+          "sha256": "210bd008624611753cb06624d231ce31e8d48506735f6c01b91cf5d6fcb82bd6"
+        },
+        "V3SD4-E": {
+          "path": "tests/fixtures/V3SD4-E.log",
+          "sha256": "1c2b1f439f70d87a54d9e3b623d083600ba344bbaa5bf5254d9af6248fd2dc9e"
+        }
+      }
+    },
+    "ssh-20261203-run05": {
+      "manifest_sha256": "54e0ed856880251b3f7aa0da19850c7569dd38c30c9c0028db6e12d7741d86d6",
+      "ssh_sources_by_case": {
+        "V3SD5-A": {
+          "path": "tests/fixtures/V3SD5-A.log",
+          "sha256": "fd3ca041feac02a1019acb07c3e1136f8a61a5787e1a065c2aaa3289419f03e6"
+        },
+        "V3SD5-B": {
+          "path": "tests/fixtures/V3SD5-B.log",
+          "sha256": "3bbf4f30e8c047643c2d5cf560d5af18ccb7467ed01a899513ee55b83f0938bc"
+        },
+        "V3SD5-C": {
+          "path": "tests/fixtures/V3SD5-C.log",
+          "sha256": "1c49d6f7216e4ce999f7f3a7442ba485ca3ed55ee558f51c8634bacaeddec3d4"
+        },
+        "V3SD5-D": {
+          "path": "tests/fixtures/V3SD5-D.log",
+          "sha256": "913096d277e9227dcce6d3467165a343566e82f50680840299bca83ae20de11a"
+        },
+        "V3SD5-E": {
+          "path": "tests/fixtures/V3SD5-E.log",
+          "sha256": "8dcb22b94cb70f24e152a46bc509148fff31803777ce05737c55fcd3c94617ea"
+        }
+      }
+    },
+    "network-dev-20261203-run01": {
+      "manifest_sha256": "f8fcba081661335ff5843de8536949397599006018547a5473a72dc96702e2fa",
+      "pcap_sha256": "45f9bf461043dbf03b6a89e3ed71d4c66d96b0a1451e47a099f5faa0023b7e3b",
+      "zeek_source": {
+        "path": "tests/fixtures/network-dev-20261203-run01-zeek-conn.jsonl",
+        "sha256": "06d2c21e84adffea7982f8bcebbbef3ab38be625e4ce76e08612113aa652104a"
+      }
+    },
+    "network-dev-20261203-run03": {
+      "manifest_sha256": "796a5279a9f3b76ce53da8cbab4fb600960d7de1cbeb894571aab28c216fe140",
+      "pcap_sha256": "646a4ad214d9420d7996d32cc580d39ea964a7d1b517a6bcaba577ae68107d2f",
+      "zeek_source": {
+        "path": "tests/fixtures/network-dev-20261203-run03-zeek-conn.jsonl",
+        "sha256": "c381630cfe57a2acd7a93626dda4b524535fa99424bf508af6dc6e77ef8d2297"
+      }
+    }
+  },
+  "construction_label_files_sha256": {
+    "ssh-20261203-run04": "939b8eaa5a045c74b9c53b795e158221c23e248ff2f58b0b279344b644c87117",
+    "ssh-20261203-run05": "95c0326d99ca0919b59430b2490dda9a636c5182b73528ad4544c0d5e3ae4736",
+    "network-dev-20261203-run01": "90eaf2cad67f4dd0873fae981995261d2c55c72f46d9705be1a99c961616ca61",
+    "network-dev-20261203-run03": "41815eb6e55dd12b3f96f8c7166df76399482cecd5e2ccc44a9d871cf81e59b1"
+  },
+  "independent_review_file": {
+    "path": "tests/fixtures/v3_independent_review_2026-12-07.json",
+    "sha256": "765f557a284d8a779f0924ff485d32072b0ecfebe5f342b035e00fd5d64ad1a8",
+    "user_confirmed_independent": true,
+    "used_as_model_target": false,
+    "known_construction_intent_disagreement": [
+      "V3ND3-A"
+    ]
+  },
+  "lab_schedule_files_sha256": {
+    "plans/v3_ssh_recovery_lab_schedule_2026-12-03.json": "616216e0c44d036541dd29c23e8955d574e07915986505c40a0e2ad2aa305a0a",
+    "plans/v3_network_lab_schedule_2026-12-03.json": "456221423ac9896d45efcfaa11ead67b097d90e770f216fc3606aa264db18cb8",
+    "plans/v3_network_recovery_lab_schedule_2026-12-03.json": "b0ba40fed4ad2b34219043a4578e6368af059b68db915645c0ec1dc3ccd3aba0"
+  },
+  "candidate_code_sha256": {
+    "build_v3_development_candidate.py": "2ed620b50ead53c508c94889ec470e1a8e859ae29538147c6214d5f74ee9f2ef",
+    "network_v3_behavior.py": "843c80d9145f9f50465031eb599ab979c9bf43e8977867d6e0a20c95f01b0554",
+    "network_v3_candidate.py": "852d3db14af19d8eec7ea0ad9fbd1fcc464c1c8b2fe46730b8f6041096822477",
+    "network_ml.py": "f9f5411b2c1357adfb65ff5d21517f9fa6b27db4e0f7b78e4153c8410cf41b65",
+    "network_features.py": "e744a001424fa180530fd22744c22c833d4bdc0495d323cdcb8cf24fd790bea8",
+    "network_rule.py": "27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+    "network_source.py": "eeb48ab527fc3c912071fe9b652b81edea0535be2c4f6155fa3cbe7c44e5f68f",
+    "network_zeek.py": "5d9706d31726a596ee65f47222a90192c2b58b44bccd3971786916571eedc665",
+    "ssh_v3_rule.py": "7c0f49d0af459b7a7d69e165cdb52ffdbb8e69827775fb1e8b7aa936eaf256fa",
+    "ssh_v3_candidate.py": "b006d99507572253670d845eb6aed69e099dff7224066a8041fa572f64cdbe4e",
+    "ssh_ordered.py": "25e137eca7d287eef15ceabb3bbf3e4822baf5f05994b8e6f62cfc04f0fa708b",
+    "ssh_auth_features_ordered.py": "cba5815384b7117c2ea81c215fd82a355944474979704f911cd8e531cc189507",
+    "ssh_auth_features.py": "c7f7ee47382416540db2662968728339eba87980b37defb550b693e231f75742",
+    "ssh_auth_ml.py": "cd5b0e588939c21d58174dd1ccf8167b16265d1802996e1cdc6966a4238fa0e4",
+    "ssh_context_policy.py": "53e69bd4b6745230f081c479f6223e2dae95ea94cc16ed04f14fe134926af391",
+    "ssh_hybrid.py": "8a9a271bf1a1c6df68c76e656c9135049c1c5fb74bef0272e64b0b51362fa4e5",
+    "prototype_contracts.py": "1fe1b869b6f65de6af6e43f6eec67b97b2ce890d5d5743438db973dbf8577d54"
+  },
+  "candidates": {
+    "ssh": {
+      "new_rule_id": "ssh_two_password_failures_then_success_ordered_v3",
+      "new_rule_source": "ssh_v3_rule.py",
+      "failure_threshold": 2,
+      "window_seconds": 300,
+      "ordering_policy": "failure timestamp before success; equal timestamp accepted only when verified source-line order proves precedence",
+      "baseline_rule_id": "ssh_password_failures_then_success_ordered_v2",
+      "baseline_rule_threshold": 3,
+      "frozen_ml_baseline_model_id": "ssh-logreg-v0-c3b754d454d7",
+      "frozen_ml_baseline_model_sha256": "91f9a893e788c720931699c8b64826bb98998bd989ee2e2e4a3a3ad3e8e9a1db",
+      "context_policy_version": "ssh-context-v0",
+      "lab_context_only": true
+    },
+    "network": {
+      "model_id": "network-v3-behavior-bb63569461f6",
+      "model_path": "demo/v3_development_candidate/network_model.json",
+      "feature_set_version": "network-episode-v3-rejected-only",
+      "feature_names": [
+        "connection_count",
+        "distinct_destination_port_count",
+        "destination_port_diversity_ratio",
+        "rej_fraction",
+        "event_span_seconds",
+        "median_interarrival_seconds"
+      ],
+      "target_definition": "rejected_only_consecutive_port_sweep",
+      "target_classes": {
+        "service_traffic": 0,
+        "mixed_traffic": 0,
+        "port_sweep": 1
+      },
+      "match_threshold": 0.5,
+      "learning_rate": 0.1,
+      "steps": 1200,
+      "l2_coefficient": 1.0,
+      "training_targets_sha256": "9f38274efc79039fd57d909144639c0dd1f6b54022a81751806030f3741b9608",
+      "model_sha256": "a52c14a79171c0b7455d06af40282fd306be96339cf0eedd1c0a633e5b9adde5",
+      "context_policy_version": "network-context-v0",
+      "score_is_calibrated_probability": false
+    }
+  },
+  "result_artifact_sha256": {
+    "demo/v3_development_candidate/network_model.json": "a52c14a79171c0b7455d06af40282fd306be96339cf0eedd1c0a633e5b9adde5",
+    "demo/v3_development_candidate/network_scores.json": "4b3d97c649a9077b4684962bae633410bebbdb3dc54a6d627416fdae5cedffed",
+    "demo/v3_development_candidate/ssh_scores.json": "1920ac86916111c20b1fab25777bbf3d2d119eb3f516ee53cb15c743a7122712",
+    "demo/v3_development_candidate/provenance.json": "c9d9738a509336a6bb81b0ed5a7daa609b5096e707bf90d5d5ef0231e1a0bb63"
+  },
+  "validation": {
+    "groups_assigned": [],
+    "required_new_groups_per_modality": 2,
+    "planned_after_candidate_freeze": true,
+    "candidate_runs_per_validation_group": 1,
+    "network_promotion_criterion": "On untouched validation, detect more rejected-only sweeps than the frozen eight-port/30-second rule without adding a match on either heavy-service or mixed negative control.",
+    "ssh_promotion_criterion": "On untouched validation, detect more reviewer-labelled simulated attack episodes than the frozen three-failure rule; exact context must route all matched authorised exercises to expected_authorized_activity and preserve missing/mismatched context in needs_review.",
+    "no_threshold_or_architecture_tuning_on_validation": true
+  },
+  "limitations": [
+    "Only ten network and ten SSH development episodes; small controlled localhost data.",
+    "The model and SSH rule outputs are in-sample development diagnostics, not validation or operational SOC accuracy.",
+    "Lab context records are project-authored and do not establish external organisational approval.",
+    "Partial 3 December captures and previously opened challenge sets remain excluded from fitting and validation."
+  ]
+}

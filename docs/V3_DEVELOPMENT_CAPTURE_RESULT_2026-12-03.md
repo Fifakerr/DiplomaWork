@@ -60,8 +60,9 @@ restored to their original 20 minutes for AC and battery.
 2. The fixed candidate application is documented in the
    [v3 development result](V3_DEVELOPMENT_CANDIDATE_RESULT_2026-12-08.md).
    It is an in-sample development diagnostic only.
-3. Freeze the candidate code, model, source, feature, and threshold hashes;
-   then prospectively register two new validation groups per modality. Run
+3. Candidate code, model, source, feature, and threshold hashes are frozen in
+   [the 8 December manifest](../plans/v3_candidate_freeze_2026-12-08.json).
+   Prospectively register two new validation groups per modality, then run
    each candidate once on those untouched groups.
 
 The existing November held-out and December v2 challenge cases are opened
