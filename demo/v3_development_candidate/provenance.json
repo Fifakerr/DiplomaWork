@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "built_at_utc": "2026-12-08T09:06:51Z",
+  "development_only": true,
+  "held_out_evaluation": false,
+  "groups": [
+    "ssh-20261203-run04",
+    "ssh-20261203-run05",
+    "network-dev-20261203-run01",
+    "network-dev-20261203-run03"
+  ],
+  "review_file_sha256": "765f557a284d8a779f0924ff485d32072b0ecfebe5f342b035e00fd5d64ad1a8",
+  "network_manifests": {
+    "network-dev-20261203-run01": "f8fcba081661335ff5843de8536949397599006018547a5473a72dc96702e2fa",
+    "network-dev-20261203-run03": "796a5279a9f3b76ce53da8cbab4fb600960d7de1cbeb894571aab28c216fe140"
+  },
+  "ssh_manifests": {
+    "ssh-20261203-run04": "ed799021479b3abaf821baa4fc8b9f309029a8888fe82d343ac462ea15b98a15",
+    "ssh-20261203-run05": "54e0ed856880251b3f7aa0da19850c7569dd38c30c9c0028db6e12d7741d86d6"
+  },
+  "construction_label_files": {
+    "ssh-20261203-run04": "939b8eaa5a045c74b9c53b795e158221c23e248ff2f58b0b279344b644c87117",
+    "ssh-20261203-run05": "95c0326d99ca0919b59430b2490dda9a636c5182b73528ad4544c0d5e3ae4736",
+    "network-dev-20261203-run01": "90eaf2cad67f4dd0873fae981995261d2c55c72f46d9705be1a99c961616ca61",
+    "network-dev-20261203-run03": "41815eb6e55dd12b3f96f8c7166df76399482cecd5e2ccc44a9d871cf81e59b1"
+  },
+  "schedule_files": {
+    "plans/v3_ssh_recovery_lab_schedule_2026-12-03.json": "616216e0c44d036541dd29c23e8955d574e07915986505c40a0e2ad2aa305a0a",
+    "plans/v3_network_lab_schedule_2026-12-03.json": "456221423ac9896d45efcfaa11ead67b097d90e770f216fc3606aa264db18cb8",
+    "plans/v3_network_recovery_lab_schedule_2026-12-03.json": "b0ba40fed4ad2b34219043a4578e6368af059b68db915645c0ec1dc3ccd3aba0"
+  },
+  "candidate_code_sha256": {
+    "build_v3_development_candidate.py": "2ed620b50ead53c508c94889ec470e1a8e859ae29538147c6214d5f74ee9f2ef",
+    "network_v3_behavior.py": "843c80d9145f9f50465031eb599ab979c9bf43e8977867d6e0a20c95f01b0554",
+    "network_v3_candidate.py": "852d3db14af19d8eec7ea0ad9fbd1fcc464c1c8b2fe46730b8f6041096822477",
+    "network_ml.py": "f9f5411b2c1357adfb65ff5d21517f9fa6b27db4e0f7b78e4153c8410cf41b65",
+    "network_features.py": "e744a001424fa180530fd22744c22c833d4bdc0495d323cdcb8cf24fd790bea8",
+    "network_rule.py": "27930b0750bbcc76e4559f8849d903723d66211148b66c16bb4b007aa9bf74b7",
+    "network_source.py": "eeb48ab527fc3c912071fe9b652b81edea0535be2c4f6155fa3cbe7c44e5f68f",
+    "network_zeek.py": "5d9706d31726a596ee65f47222a90192c2b58b44bccd3971786916571eedc665",
+    "ssh_v3_rule.py": "7c0f49d0af459b7a7d69e165cdb52ffdbb8e69827775fb1e8b7aa936eaf256fa",
+    "ssh_v3_candidate.py": "b006d99507572253670d845eb6aed69e099dff7224066a8041fa572f64cdbe4e",
+    "ssh_ordered.py": "25e137eca7d287eef15ceabb3bbf3e4822baf5f05994b8e6f62cfc04f0fa708b",
+    "ssh_auth_features_ordered.py": "cba5815384b7117c2ea81c215fd82a355944474979704f911cd8e531cc189507",
+    "ssh_auth_features.py": "c7f7ee47382416540db2662968728339eba87980b37defb550b693e231f75742",
+    "ssh_auth_ml.py": "cd5b0e588939c21d58174dd1ccf8167b16265d1802996e1cdc6966a4238fa0e4",
+    "ssh_context_policy.py": "53e69bd4b6745230f081c479f6223e2dae95ea94cc16ed04f14fe134926af391",
+    "ssh_hybrid.py": "8a9a271bf1a1c6df68c76e656c9135049c1c5fb74bef0272e64b0b51362fa4e5",
+    "prototype_contracts.py": "1fe1b869b6f65de6af6e43f6eec67b97b2ce890d5d5743438db973dbf8577d54"
+  },
+  "model_id": "network-v3-behavior-bb63569461f6",
+  "model_sha256": "a52c14a79171c0b7455d06af40282fd306be96339cf0eedd1c0a633e5b9adde5",
+  "ssh_baseline_ml_model_id": "ssh-logreg-v0-c3b754d454d7",
+  "ssh_baseline_ml_model_sha256": "91f9a893e788c720931699c8b64826bb98998bd989ee2e2e4a3a3ad3e8e9a1db",
+  "ssh_context_policy_version": "ssh-context-v0",
+  "review_note": "Reviewer intent labels are joined after candidate outputs and are never detector inputs or network-model targets."
+}

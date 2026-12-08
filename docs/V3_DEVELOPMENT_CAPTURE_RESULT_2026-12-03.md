@@ -1,9 +1,10 @@
 # v3 development source capture — 3 December 2026
 
 **Status:** source collection, integrity checks, and user-confirmed
-independent review response are recorded. Fixed v3 candidate fitting and
-validation remain. These captures are small, controlled localhost
-exercises, not an estimate of SOC detection accuracy.
+independent review response are recorded. Fixed v3 candidates have been
+applied to development data; untouched validation remains. These captures
+are small, controlled localhost exercises, not an estimate of SOC detection
+accuracy.
 
 ## Complete development groups
 
@@ -56,9 +57,12 @@ restored to their original 20 minutes for AC and battery.
    independent result; see the [review record](V3_DEVELOPMENT_REVIEW_2026-12-07.md).
    The sole difference from the construction intent labels is V3ND3-A,
    preserved as a review disagreement.
-2. Implement and fit only the [registered v3 candidates](V3_CANDIDATE_REGISTRY_2026-12-03.md)
-   on these complete development groups. Freeze source, code, feature, model,
-   and threshold hashes before collecting later validation groups.
+2. The fixed candidate application is documented in the
+   [v3 development result](V3_DEVELOPMENT_CANDIDATE_RESULT_2026-12-08.md).
+   It is an in-sample development diagnostic only.
+3. Freeze the candidate code, model, source, feature, and threshold hashes;
+   then prospectively register two new validation groups per modality. Run
+   each candidate once on those untouched groups.
 
 The existing November held-out and December v2 challenge cases are opened
 examples; they cannot be reused to select or fit a v3 candidate. The current

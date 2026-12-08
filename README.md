@@ -278,8 +278,9 @@ records 20 complete controlled cases across two SSH and two network groups,
 their source audits, and the excluded partial attempts. The user-confirmed
 independent review response and the V3ND3-A intent disagreement are recorded
 in [the review result](docs/V3_DEVELOPMENT_REVIEW_2026-12-07.md). Fixed v3
-candidate fitting and later validation remain; these sources are not a v3
-held-out evaluation.
+candidate fitting and in-sample development replay are in
+[the candidate result](docs/V3_DEVELOPMENT_CANDIDATE_RESULT_2026-12-08.md).
+Later validation remains; these sources are not a v3 held-out evaluation.
 
 ## Combined offline analyst view
 

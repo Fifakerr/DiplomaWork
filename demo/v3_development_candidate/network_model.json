@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "model_family": "full_batch_logistic_regression",
+  "score_type": "candidate_score_not_calibrated_probability",
+  "feature_names": [
+    "connection_count",
+    "distinct_destination_port_count",
+    "destination_port_diversity_ratio",
+    "rej_fraction",
+    "event_span_seconds",
+    "median_interarrival_seconds"
+  ],
+  "feature_set_version": "network-episode-v3-rejected-only",
+  "feature_means": [
+    12.0,
+    7.0,
+    0.8333334000000001,
+    0.82,
+    9.859430399999999,
+    1.3415656999999999
+  ],
+  "feature_scales": [
+    9.055385138137417,
+    1.949358868961793,
+    0.33631982133415805,
+    0.3627671429443411,
+    12.376446414814303,
+    1.6297467967703478
+  ],
+  "weights": [
+    -0.6826677381429281,
+    0.12998195466582313,
+    0.6378054097627286,
+    0.6413421918240422,
+    0.15027321058740878,
+    0.18573551221438755
+  ],
+  "intercept": 2.3145293074604045,
+  "match_threshold": 0.5,
+  "learning_rate": 0.1,
+  "steps": 1200,
+  "l2_coefficient": 1.0,
+  "training_observation_ids": [
+    "V3ND1-A",
+    "V3ND1-B",
+    "V3ND1-C",
+    "V3ND1-D",
+    "V3ND1-E",
+    "V3ND3-A",
+    "V3ND3-B",
+    "V3ND3-C",
+    "V3ND3-D",
+    "V3ND3-E"
+  ],
+  "training_group_ids": [
+    "network-dev-20261203-run01",
+    "network-dev-20261203-run03"
+  ],
+  "training_source_sha256": {
+    "V3ND1-A": "06d2c21e84adffea7982f8bcebbbef3ab38be625e4ce76e08612113aa652104a",
+    "V3ND1-B": "06d2c21e84adffea7982f8bcebbbef3ab38be625e4ce76e08612113aa652104a",
+    "V3ND1-C": "06d2c21e84adffea7982f8bcebbbef3ab38be625e4ce76e08612113aa652104a",
+    "V3ND1-D": "06d2c21e84adffea7982f8bcebbbef3ab38be625e4ce76e08612113aa652104a",
+    "V3ND1-E": "06d2c21e84adffea7982f8bcebbbef3ab38be625e4ce76e08612113aa652104a",
+    "V3ND3-A": "c381630cfe57a2acd7a93626dda4b524535fa99424bf508af6dc6e77ef8d2297",
+    "V3ND3-B": "c381630cfe57a2acd7a93626dda4b524535fa99424bf508af6dc6e77ef8d2297",
+    "V3ND3-C": "c381630cfe57a2acd7a93626dda4b524535fa99424bf508af6dc6e77ef8d2297",
+    "V3ND3-D": "c381630cfe57a2acd7a93626dda4b524535fa99424bf508af6dc6e77ef8d2297",
+    "V3ND3-E": "c381630cfe57a2acd7a93626dda4b524535fa99424bf508af6dc6e77ef8d2297"
+  },
+  "training_label_provenance_counts": {
+    "predeclared_action_and_source_audit": 10
+  },
+  "training_targets_sha256": "9f38274efc79039fd57d909144639c0dd1f6b54022a81751806030f3741b9608",
+  "target_definition": "rejected_only_consecutive_port_sweep",
+  "target_classes": {
+    "service_traffic": 0,
+    "mixed_traffic": 0,
+    "port_sweep": 1
+  },
+  "candidate_version": "network-behavior-v3-registered-2026-12-03",
+  "model_id": "network-v3-behavior-bb63569461f6"
+}

@@ -1,0 +1,892 @@
+{
+  "schema_version": 1,
+  "purpose": "registered v3 SSH rule with frozen ML baseline on development only",
+  "new_rule_id": "ssh_two_password_failures_then_success_ordered_v3",
+  "context_policy_version": "ssh-context-v0",
+  "frozen_ml_baseline_model_id": "ssh-logreg-v0-c3b754d454d7",
+  "observations": [
+    {
+      "case_id": "V3SD4-A",
+      "group_id": "ssh-20261203-run04",
+      "source": "tests/fixtures/V3SD4-A.log",
+      "source_sha256": "db5be6f8ba73193f0371964c394a054ae1238477cf88453b6237b92b0c7dcb34",
+      "construction_intent_label": "benign",
+      "observed_failed_password_count": 0,
+      "baseline_v2_rule": {
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "status": "no_match",
+        "evidence_event_ids": []
+      },
+      "v3": {
+        "rule": {
+          "result_id": "V3SD4-A:ssh-v3-rule",
+          "observation_id": "V3SD4-A",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:05:01Z",
+          "window_end_utc": "2026-12-03T15:10:01Z",
+          "detector_id": "ssh_two_password_failures_then_success_ordered_v3",
+          "detector_version": "sha256:28197a1d27c33502ce19c0792568ee3334cf8ed1ecf4a7c150980cd8ff532a6c",
+          "status": "no_match",
+          "score_type": "boolean",
+          "score": 0,
+          "evidence_event_ids": []
+        },
+        "ml": {
+          "result_id": "V3SD4-A:frozen-ssh-ml",
+          "observation_id": "V3SD4-A",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:05:01Z",
+          "window_end_utc": "2026-12-03T15:10:01Z",
+          "detector_id": "ssh_auth_logistic_ordered_candidate",
+          "detector_version": "ssh-logreg-v0-c3b754d454d7",
+          "status": "no_match",
+          "score_type": "candidate_score",
+          "score": 0.023658459385643277,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-A.log#L1"
+          ]
+        },
+        "hybrid": {
+          "finding_id": "V3SD4-A:ssh-or-v1",
+          "observation_id": "V3SD4-A",
+          "policy_version": "ssh-or-v1",
+          "status": "no_finding",
+          "priority": "none",
+          "rule_result_id": "V3SD4-A:ssh-v3-rule",
+          "ml_result_id": "V3SD4-A:frozen-ssh-ml",
+          "disagreement": false,
+          "reason_codes": [
+            "neither_detector_matched"
+          ],
+          "evidence_event_ids": []
+        },
+        "context": {
+          "policy_version": "ssh-context-v0",
+          "observation_id": "V3SD4-A",
+          "rule_result_id": "V3SD4-A:ssh-v3-rule",
+          "ml_result_id": "V3SD4-A:frozen-ssh-ml",
+          "hybrid_finding_id": "V3SD4-A:ssh-or-v1",
+          "underlying_finding_status": "no_finding",
+          "underlying_priority": "none",
+          "context_status": "context_mismatch",
+          "context_ref": null,
+          "status": "no_finding",
+          "priority": "none",
+          "evidence_event_ids": []
+        }
+      },
+      "review_intent_label": "benign"
+    },
+    {
+      "case_id": "V3SD4-B",
+      "group_id": "ssh-20261203-run04",
+      "source": "tests/fixtures/V3SD4-B.log",
+      "source_sha256": "e536b4f35581595466f0a4eb17fe6d5bac3d55e39b3fd608a280b56429caa456",
+      "construction_intent_label": "benign_unusual",
+      "observed_failed_password_count": 2,
+      "baseline_v2_rule": {
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "status": "no_match",
+        "evidence_event_ids": []
+      },
+      "v3": {
+        "rule": {
+          "result_id": "V3SD4-B:ssh-v3-rule",
+          "observation_id": "V3SD4-B",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:12:09Z",
+          "window_end_utc": "2026-12-03T15:17:09Z",
+          "detector_id": "ssh_two_password_failures_then_success_ordered_v3",
+          "detector_version": "sha256:28197a1d27c33502ce19c0792568ee3334cf8ed1ecf4a7c150980cd8ff532a6c",
+          "status": "matched",
+          "score_type": "boolean",
+          "score": 1,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-B.log#L3",
+            "tests/fixtures/V3SD4-B.log#L6",
+            "tests/fixtures/V3SD4-B.log#L8"
+          ]
+        },
+        "ml": {
+          "result_id": "V3SD4-B:frozen-ssh-ml",
+          "observation_id": "V3SD4-B",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:12:09Z",
+          "window_end_utc": "2026-12-03T15:17:09Z",
+          "detector_id": "ssh_auth_logistic_ordered_candidate",
+          "detector_version": "ssh-logreg-v0-c3b754d454d7",
+          "status": "no_match",
+          "score_type": "candidate_score",
+          "score": 0.3626759628518495,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-B.log#L3",
+            "tests/fixtures/V3SD4-B.log#L6",
+            "tests/fixtures/V3SD4-B.log#L8"
+          ]
+        },
+        "hybrid": {
+          "finding_id": "V3SD4-B:ssh-or-v1",
+          "observation_id": "V3SD4-B",
+          "policy_version": "ssh-or-v1",
+          "status": "finding",
+          "priority": "medium",
+          "rule_result_id": "V3SD4-B:ssh-v3-rule",
+          "ml_result_id": "V3SD4-B:frozen-ssh-ml",
+          "disagreement": true,
+          "reason_codes": [
+            "rule_match",
+            "ml_no_match"
+          ],
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-B.log#L3",
+            "tests/fixtures/V3SD4-B.log#L6",
+            "tests/fixtures/V3SD4-B.log#L8"
+          ]
+        },
+        "context": {
+          "policy_version": "ssh-context-v0",
+          "observation_id": "V3SD4-B",
+          "rule_result_id": "V3SD4-B:ssh-v3-rule",
+          "ml_result_id": "V3SD4-B:frozen-ssh-ml",
+          "hybrid_finding_id": "V3SD4-B:ssh-or-v1",
+          "underlying_finding_status": "finding",
+          "underlying_priority": "medium",
+          "context_status": "approved_matching",
+          "context_ref": "lab-schedule:SSH-CTX-D4-2",
+          "status": "expected_authorized_activity",
+          "priority": "informational",
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-B.log#L3",
+            "tests/fixtures/V3SD4-B.log#L6",
+            "tests/fixtures/V3SD4-B.log#L8"
+          ]
+        }
+      },
+      "review_intent_label": "benign_unusual"
+    },
+    {
+      "case_id": "V3SD4-C",
+      "group_id": "ssh-20261203-run04",
+      "source": "tests/fixtures/V3SD4-C.log",
+      "source_sha256": "428e93f2400e25668a9fc0977b51ed7b016b79839571fdfadcc1f037c3c5b876",
+      "construction_intent_label": "benign_unusual",
+      "observed_failed_password_count": 3,
+      "baseline_v2_rule": {
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "status": "matched",
+        "evidence_event_ids": [
+          "tests/fixtures/V3SD4-C.log#L2",
+          "tests/fixtures/V3SD4-C.log#L5",
+          "tests/fixtures/V3SD4-C.log#L9",
+          "tests/fixtures/V3SD4-C.log#L11"
+        ]
+      },
+      "v3": {
+        "rule": {
+          "result_id": "V3SD4-C:ssh-v3-rule",
+          "observation_id": "V3SD4-C",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:19:12Z",
+          "window_end_utc": "2026-12-03T15:24:12Z",
+          "detector_id": "ssh_two_password_failures_then_success_ordered_v3",
+          "detector_version": "sha256:28197a1d27c33502ce19c0792568ee3334cf8ed1ecf4a7c150980cd8ff532a6c",
+          "status": "matched",
+          "score_type": "boolean",
+          "score": 1,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-C.log#L2",
+            "tests/fixtures/V3SD4-C.log#L5",
+            "tests/fixtures/V3SD4-C.log#L9",
+            "tests/fixtures/V3SD4-C.log#L11"
+          ]
+        },
+        "ml": {
+          "result_id": "V3SD4-C:frozen-ssh-ml",
+          "observation_id": "V3SD4-C",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:19:12Z",
+          "window_end_utc": "2026-12-03T15:24:12Z",
+          "detector_id": "ssh_auth_logistic_ordered_candidate",
+          "detector_version": "ssh-logreg-v0-c3b754d454d7",
+          "status": "matched",
+          "score_type": "candidate_score",
+          "score": 0.7186757868002888,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-C.log#L2",
+            "tests/fixtures/V3SD4-C.log#L5",
+            "tests/fixtures/V3SD4-C.log#L9",
+            "tests/fixtures/V3SD4-C.log#L11"
+          ]
+        },
+        "hybrid": {
+          "finding_id": "V3SD4-C:ssh-or-v1",
+          "observation_id": "V3SD4-C",
+          "policy_version": "ssh-or-v1",
+          "status": "finding",
+          "priority": "high",
+          "rule_result_id": "V3SD4-C:ssh-v3-rule",
+          "ml_result_id": "V3SD4-C:frozen-ssh-ml",
+          "disagreement": false,
+          "reason_codes": [
+            "rule_and_ml_match"
+          ],
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-C.log#L2",
+            "tests/fixtures/V3SD4-C.log#L5",
+            "tests/fixtures/V3SD4-C.log#L9",
+            "tests/fixtures/V3SD4-C.log#L11"
+          ]
+        },
+        "context": {
+          "policy_version": "ssh-context-v0",
+          "observation_id": "V3SD4-C",
+          "rule_result_id": "V3SD4-C:ssh-v3-rule",
+          "ml_result_id": "V3SD4-C:frozen-ssh-ml",
+          "hybrid_finding_id": "V3SD4-C:ssh-or-v1",
+          "underlying_finding_status": "finding",
+          "underlying_priority": "high",
+          "context_status": "approved_matching",
+          "context_ref": "lab-schedule:SSH-CTX-D4-3",
+          "status": "expected_authorized_activity",
+          "priority": "informational",
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-C.log#L2",
+            "tests/fixtures/V3SD4-C.log#L5",
+            "tests/fixtures/V3SD4-C.log#L9",
+            "tests/fixtures/V3SD4-C.log#L11"
+          ]
+        }
+      },
+      "review_intent_label": "benign_unusual"
+    },
+    {
+      "case_id": "V3SD4-D",
+      "group_id": "ssh-20261203-run04",
+      "source": "tests/fixtures/V3SD4-D.log",
+      "source_sha256": "210bd008624611753cb06624d231ce31e8d48506735f6c01b91cf5d6fcb82bd6",
+      "construction_intent_label": "simulated_attack",
+      "observed_failed_password_count": 2,
+      "baseline_v2_rule": {
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "status": "no_match",
+        "evidence_event_ids": []
+      },
+      "v3": {
+        "rule": {
+          "result_id": "V3SD4-D:ssh-v3-rule",
+          "observation_id": "V3SD4-D",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:26:07Z",
+          "window_end_utc": "2026-12-03T15:31:07Z",
+          "detector_id": "ssh_two_password_failures_then_success_ordered_v3",
+          "detector_version": "sha256:28197a1d27c33502ce19c0792568ee3334cf8ed1ecf4a7c150980cd8ff532a6c",
+          "status": "matched",
+          "score_type": "boolean",
+          "score": 1,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-D.log#L3",
+            "tests/fixtures/V3SD4-D.log#L7",
+            "tests/fixtures/V3SD4-D.log#L9"
+          ]
+        },
+        "ml": {
+          "result_id": "V3SD4-D:frozen-ssh-ml",
+          "observation_id": "V3SD4-D",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:26:07Z",
+          "window_end_utc": "2026-12-03T15:31:07Z",
+          "detector_id": "ssh_auth_logistic_ordered_candidate",
+          "detector_version": "ssh-logreg-v0-c3b754d454d7",
+          "status": "no_match",
+          "score_type": "candidate_score",
+          "score": 0.35348173476231853,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-D.log#L3",
+            "tests/fixtures/V3SD4-D.log#L7",
+            "tests/fixtures/V3SD4-D.log#L9"
+          ]
+        },
+        "hybrid": {
+          "finding_id": "V3SD4-D:ssh-or-v1",
+          "observation_id": "V3SD4-D",
+          "policy_version": "ssh-or-v1",
+          "status": "finding",
+          "priority": "medium",
+          "rule_result_id": "V3SD4-D:ssh-v3-rule",
+          "ml_result_id": "V3SD4-D:frozen-ssh-ml",
+          "disagreement": true,
+          "reason_codes": [
+            "rule_match",
+            "ml_no_match"
+          ],
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-D.log#L3",
+            "tests/fixtures/V3SD4-D.log#L7",
+            "tests/fixtures/V3SD4-D.log#L9"
+          ]
+        },
+        "context": {
+          "policy_version": "ssh-context-v0",
+          "observation_id": "V3SD4-D",
+          "rule_result_id": "V3SD4-D:ssh-v3-rule",
+          "ml_result_id": "V3SD4-D:frozen-ssh-ml",
+          "hybrid_finding_id": "V3SD4-D:ssh-or-v1",
+          "underlying_finding_status": "finding",
+          "underlying_priority": "medium",
+          "context_status": "context_mismatch",
+          "context_ref": null,
+          "status": "needs_review",
+          "priority": "medium",
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-D.log#L3",
+            "tests/fixtures/V3SD4-D.log#L7",
+            "tests/fixtures/V3SD4-D.log#L9"
+          ]
+        }
+      },
+      "review_intent_label": "simulated_attack"
+    },
+    {
+      "case_id": "V3SD4-E",
+      "group_id": "ssh-20261203-run04",
+      "source": "tests/fixtures/V3SD4-E.log",
+      "source_sha256": "1c2b1f439f70d87a54d9e3b623d083600ba344bbaa5bf5254d9af6248fd2dc9e",
+      "construction_intent_label": "simulated_attack",
+      "observed_failed_password_count": 3,
+      "baseline_v2_rule": {
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "status": "matched",
+        "evidence_event_ids": [
+          "tests/fixtures/V3SD4-E.log#L3",
+          "tests/fixtures/V3SD4-E.log#L7",
+          "tests/fixtures/V3SD4-E.log#L10",
+          "tests/fixtures/V3SD4-E.log#L12"
+        ]
+      },
+      "v3": {
+        "rule": {
+          "result_id": "V3SD4-E:ssh-v3-rule",
+          "observation_id": "V3SD4-E",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:33:12Z",
+          "window_end_utc": "2026-12-03T15:38:12Z",
+          "detector_id": "ssh_two_password_failures_then_success_ordered_v3",
+          "detector_version": "sha256:28197a1d27c33502ce19c0792568ee3334cf8ed1ecf4a7c150980cd8ff532a6c",
+          "status": "matched",
+          "score_type": "boolean",
+          "score": 1,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-E.log#L3",
+            "tests/fixtures/V3SD4-E.log#L7",
+            "tests/fixtures/V3SD4-E.log#L10",
+            "tests/fixtures/V3SD4-E.log#L12"
+          ]
+        },
+        "ml": {
+          "result_id": "V3SD4-E:frozen-ssh-ml",
+          "observation_id": "V3SD4-E",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:33:12Z",
+          "window_end_utc": "2026-12-03T15:38:12Z",
+          "detector_id": "ssh_auth_logistic_ordered_candidate",
+          "detector_version": "ssh-logreg-v0-c3b754d454d7",
+          "status": "matched",
+          "score_type": "candidate_score",
+          "score": 0.7299546686800922,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-E.log#L3",
+            "tests/fixtures/V3SD4-E.log#L7",
+            "tests/fixtures/V3SD4-E.log#L10",
+            "tests/fixtures/V3SD4-E.log#L12"
+          ]
+        },
+        "hybrid": {
+          "finding_id": "V3SD4-E:ssh-or-v1",
+          "observation_id": "V3SD4-E",
+          "policy_version": "ssh-or-v1",
+          "status": "finding",
+          "priority": "high",
+          "rule_result_id": "V3SD4-E:ssh-v3-rule",
+          "ml_result_id": "V3SD4-E:frozen-ssh-ml",
+          "disagreement": false,
+          "reason_codes": [
+            "rule_and_ml_match"
+          ],
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-E.log#L3",
+            "tests/fixtures/V3SD4-E.log#L7",
+            "tests/fixtures/V3SD4-E.log#L10",
+            "tests/fixtures/V3SD4-E.log#L12"
+          ]
+        },
+        "context": {
+          "policy_version": "ssh-context-v0",
+          "observation_id": "V3SD4-E",
+          "rule_result_id": "V3SD4-E:ssh-v3-rule",
+          "ml_result_id": "V3SD4-E:frozen-ssh-ml",
+          "hybrid_finding_id": "V3SD4-E:ssh-or-v1",
+          "underlying_finding_status": "finding",
+          "underlying_priority": "high",
+          "context_status": "context_mismatch",
+          "context_ref": null,
+          "status": "needs_review",
+          "priority": "high",
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD4-E.log#L3",
+            "tests/fixtures/V3SD4-E.log#L7",
+            "tests/fixtures/V3SD4-E.log#L10",
+            "tests/fixtures/V3SD4-E.log#L12"
+          ]
+        }
+      },
+      "review_intent_label": "simulated_attack"
+    },
+    {
+      "case_id": "V3SD5-A",
+      "group_id": "ssh-20261203-run05",
+      "source": "tests/fixtures/V3SD5-A.log",
+      "source_sha256": "fd3ca041feac02a1019acb07c3e1136f8a61a5787e1a065c2aaa3289419f03e6",
+      "construction_intent_label": "benign",
+      "observed_failed_password_count": 1,
+      "baseline_v2_rule": {
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "status": "no_match",
+        "evidence_event_ids": []
+      },
+      "v3": {
+        "rule": {
+          "result_id": "V3SD5-A:ssh-v3-rule",
+          "observation_id": "V3SD5-A",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:40:05Z",
+          "window_end_utc": "2026-12-03T15:45:05Z",
+          "detector_id": "ssh_two_password_failures_then_success_ordered_v3",
+          "detector_version": "sha256:28197a1d27c33502ce19c0792568ee3334cf8ed1ecf4a7c150980cd8ff532a6c",
+          "status": "no_match",
+          "score_type": "boolean",
+          "score": 0,
+          "evidence_event_ids": []
+        },
+        "ml": {
+          "result_id": "V3SD5-A:frozen-ssh-ml",
+          "observation_id": "V3SD5-A",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:40:05Z",
+          "window_end_utc": "2026-12-03T15:45:05Z",
+          "detector_id": "ssh_auth_logistic_ordered_candidate",
+          "detector_version": "ssh-logreg-v0-c3b754d454d7",
+          "status": "no_match",
+          "score_type": "candidate_score",
+          "score": 0.11745164816564721,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-A.log#L3",
+            "tests/fixtures/V3SD5-A.log#L5"
+          ]
+        },
+        "hybrid": {
+          "finding_id": "V3SD5-A:ssh-or-v1",
+          "observation_id": "V3SD5-A",
+          "policy_version": "ssh-or-v1",
+          "status": "no_finding",
+          "priority": "none",
+          "rule_result_id": "V3SD5-A:ssh-v3-rule",
+          "ml_result_id": "V3SD5-A:frozen-ssh-ml",
+          "disagreement": false,
+          "reason_codes": [
+            "neither_detector_matched"
+          ],
+          "evidence_event_ids": []
+        },
+        "context": {
+          "policy_version": "ssh-context-v0",
+          "observation_id": "V3SD5-A",
+          "rule_result_id": "V3SD5-A:ssh-v3-rule",
+          "ml_result_id": "V3SD5-A:frozen-ssh-ml",
+          "hybrid_finding_id": "V3SD5-A:ssh-or-v1",
+          "underlying_finding_status": "no_finding",
+          "underlying_priority": "none",
+          "context_status": "context_mismatch",
+          "context_ref": null,
+          "status": "no_finding",
+          "priority": "none",
+          "evidence_event_ids": []
+        }
+      },
+      "review_intent_label": "benign"
+    },
+    {
+      "case_id": "V3SD5-B",
+      "group_id": "ssh-20261203-run05",
+      "source": "tests/fixtures/V3SD5-B.log",
+      "source_sha256": "3bbf4f30e8c047643c2d5cf560d5af18ccb7467ed01a899513ee55b83f0938bc",
+      "construction_intent_label": "benign_unusual",
+      "observed_failed_password_count": 4,
+      "baseline_v2_rule": {
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "status": "matched",
+        "evidence_event_ids": [
+          "tests/fixtures/V3SD5-B.log#L2",
+          "tests/fixtures/V3SD5-B.log#L5",
+          "tests/fixtures/V3SD5-B.log#L9",
+          "tests/fixtures/V3SD5-B.log#L12",
+          "tests/fixtures/V3SD5-B.log#L14"
+        ]
+      },
+      "v3": {
+        "rule": {
+          "result_id": "V3SD5-B:ssh-v3-rule",
+          "observation_id": "V3SD5-B",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:47:17Z",
+          "window_end_utc": "2026-12-03T15:52:17Z",
+          "detector_id": "ssh_two_password_failures_then_success_ordered_v3",
+          "detector_version": "sha256:28197a1d27c33502ce19c0792568ee3334cf8ed1ecf4a7c150980cd8ff532a6c",
+          "status": "matched",
+          "score_type": "boolean",
+          "score": 1,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-B.log#L2",
+            "tests/fixtures/V3SD5-B.log#L5",
+            "tests/fixtures/V3SD5-B.log#L9",
+            "tests/fixtures/V3SD5-B.log#L12",
+            "tests/fixtures/V3SD5-B.log#L14"
+          ]
+        },
+        "ml": {
+          "result_id": "V3SD5-B:frozen-ssh-ml",
+          "observation_id": "V3SD5-B",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:47:17Z",
+          "window_end_utc": "2026-12-03T15:52:17Z",
+          "detector_id": "ssh_auth_logistic_ordered_candidate",
+          "detector_version": "ssh-logreg-v0-c3b754d454d7",
+          "status": "matched",
+          "score_type": "candidate_score",
+          "score": 0.9266317378226195,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-B.log#L2",
+            "tests/fixtures/V3SD5-B.log#L5",
+            "tests/fixtures/V3SD5-B.log#L9",
+            "tests/fixtures/V3SD5-B.log#L12",
+            "tests/fixtures/V3SD5-B.log#L14"
+          ]
+        },
+        "hybrid": {
+          "finding_id": "V3SD5-B:ssh-or-v1",
+          "observation_id": "V3SD5-B",
+          "policy_version": "ssh-or-v1",
+          "status": "finding",
+          "priority": "high",
+          "rule_result_id": "V3SD5-B:ssh-v3-rule",
+          "ml_result_id": "V3SD5-B:frozen-ssh-ml",
+          "disagreement": false,
+          "reason_codes": [
+            "rule_and_ml_match"
+          ],
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-B.log#L2",
+            "tests/fixtures/V3SD5-B.log#L5",
+            "tests/fixtures/V3SD5-B.log#L9",
+            "tests/fixtures/V3SD5-B.log#L12",
+            "tests/fixtures/V3SD5-B.log#L14"
+          ]
+        },
+        "context": {
+          "policy_version": "ssh-context-v0",
+          "observation_id": "V3SD5-B",
+          "rule_result_id": "V3SD5-B:ssh-v3-rule",
+          "ml_result_id": "V3SD5-B:frozen-ssh-ml",
+          "hybrid_finding_id": "V3SD5-B:ssh-or-v1",
+          "underlying_finding_status": "finding",
+          "underlying_priority": "high",
+          "context_status": "approved_matching",
+          "context_ref": "lab-schedule:SSH-CTX-D5-4",
+          "status": "expected_authorized_activity",
+          "priority": "informational",
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-B.log#L2",
+            "tests/fixtures/V3SD5-B.log#L5",
+            "tests/fixtures/V3SD5-B.log#L9",
+            "tests/fixtures/V3SD5-B.log#L12",
+            "tests/fixtures/V3SD5-B.log#L14"
+          ]
+        }
+      },
+      "review_intent_label": "benign_unusual"
+    },
+    {
+      "case_id": "V3SD5-C",
+      "group_id": "ssh-20261203-run05",
+      "source": "tests/fixtures/V3SD5-C.log",
+      "source_sha256": "1c49d6f7216e4ce999f7f3a7442ba485ca3ed55ee558f51c8634bacaeddec3d4",
+      "construction_intent_label": "simulated_attack",
+      "observed_failed_password_count": 4,
+      "baseline_v2_rule": {
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "status": "matched",
+        "evidence_event_ids": [
+          "tests/fixtures/V3SD5-C.log#L3",
+          "tests/fixtures/V3SD5-C.log#L6",
+          "tests/fixtures/V3SD5-C.log#L9",
+          "tests/fixtures/V3SD5-C.log#L13",
+          "tests/fixtures/V3SD5-C.log#L15"
+        ]
+      },
+      "v3": {
+        "rule": {
+          "result_id": "V3SD5-C:ssh-v3-rule",
+          "observation_id": "V3SD5-C",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:54:14Z",
+          "window_end_utc": "2026-12-03T15:59:14Z",
+          "detector_id": "ssh_two_password_failures_then_success_ordered_v3",
+          "detector_version": "sha256:28197a1d27c33502ce19c0792568ee3334cf8ed1ecf4a7c150980cd8ff532a6c",
+          "status": "matched",
+          "score_type": "boolean",
+          "score": 1,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-C.log#L3",
+            "tests/fixtures/V3SD5-C.log#L6",
+            "tests/fixtures/V3SD5-C.log#L9",
+            "tests/fixtures/V3SD5-C.log#L13",
+            "tests/fixtures/V3SD5-C.log#L15"
+          ]
+        },
+        "ml": {
+          "result_id": "V3SD5-C:frozen-ssh-ml",
+          "observation_id": "V3SD5-C",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T15:54:14Z",
+          "window_end_utc": "2026-12-03T15:59:14Z",
+          "detector_id": "ssh_auth_logistic_ordered_candidate",
+          "detector_version": "ssh-logreg-v0-c3b754d454d7",
+          "status": "matched",
+          "score_type": "candidate_score",
+          "score": 0.9260971216223246,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-C.log#L3",
+            "tests/fixtures/V3SD5-C.log#L6",
+            "tests/fixtures/V3SD5-C.log#L9",
+            "tests/fixtures/V3SD5-C.log#L13",
+            "tests/fixtures/V3SD5-C.log#L15"
+          ]
+        },
+        "hybrid": {
+          "finding_id": "V3SD5-C:ssh-or-v1",
+          "observation_id": "V3SD5-C",
+          "policy_version": "ssh-or-v1",
+          "status": "finding",
+          "priority": "high",
+          "rule_result_id": "V3SD5-C:ssh-v3-rule",
+          "ml_result_id": "V3SD5-C:frozen-ssh-ml",
+          "disagreement": false,
+          "reason_codes": [
+            "rule_and_ml_match"
+          ],
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-C.log#L3",
+            "tests/fixtures/V3SD5-C.log#L6",
+            "tests/fixtures/V3SD5-C.log#L9",
+            "tests/fixtures/V3SD5-C.log#L13",
+            "tests/fixtures/V3SD5-C.log#L15"
+          ]
+        },
+        "context": {
+          "policy_version": "ssh-context-v0",
+          "observation_id": "V3SD5-C",
+          "rule_result_id": "V3SD5-C:ssh-v3-rule",
+          "ml_result_id": "V3SD5-C:frozen-ssh-ml",
+          "hybrid_finding_id": "V3SD5-C:ssh-or-v1",
+          "underlying_finding_status": "finding",
+          "underlying_priority": "high",
+          "context_status": "context_mismatch",
+          "context_ref": null,
+          "status": "needs_review",
+          "priority": "high",
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-C.log#L3",
+            "tests/fixtures/V3SD5-C.log#L6",
+            "tests/fixtures/V3SD5-C.log#L9",
+            "tests/fixtures/V3SD5-C.log#L13",
+            "tests/fixtures/V3SD5-C.log#L15"
+          ]
+        }
+      },
+      "review_intent_label": "simulated_attack"
+    },
+    {
+      "case_id": "V3SD5-D",
+      "group_id": "ssh-20261203-run05",
+      "source": "tests/fixtures/V3SD5-D.log",
+      "source_sha256": "913096d277e9227dcce6d3467165a343566e82f50680840299bca83ae20de11a",
+      "construction_intent_label": "benign_unusual",
+      "observed_failed_password_count": 2,
+      "baseline_v2_rule": {
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "status": "no_match",
+        "evidence_event_ids": []
+      },
+      "v3": {
+        "rule": {
+          "result_id": "V3SD5-D:ssh-v3-rule",
+          "observation_id": "V3SD5-D",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T16:01:07Z",
+          "window_end_utc": "2026-12-03T16:06:07Z",
+          "detector_id": "ssh_two_password_failures_then_success_ordered_v3",
+          "detector_version": "sha256:28197a1d27c33502ce19c0792568ee3334cf8ed1ecf4a7c150980cd8ff532a6c",
+          "status": "matched",
+          "score_type": "boolean",
+          "score": 1,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-D.log#L2",
+            "tests/fixtures/V3SD5-D.log#L5",
+            "tests/fixtures/V3SD5-D.log#L7"
+          ]
+        },
+        "ml": {
+          "result_id": "V3SD5-D:frozen-ssh-ml",
+          "observation_id": "V3SD5-D",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T16:01:07Z",
+          "window_end_utc": "2026-12-03T16:06:07Z",
+          "detector_id": "ssh_auth_logistic_ordered_candidate",
+          "detector_version": "ssh-logreg-v0-c3b754d454d7",
+          "status": "no_match",
+          "score_type": "candidate_score",
+          "score": 0.3608663567925328,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-D.log#L2",
+            "tests/fixtures/V3SD5-D.log#L5",
+            "tests/fixtures/V3SD5-D.log#L7"
+          ]
+        },
+        "hybrid": {
+          "finding_id": "V3SD5-D:ssh-or-v1",
+          "observation_id": "V3SD5-D",
+          "policy_version": "ssh-or-v1",
+          "status": "finding",
+          "priority": "medium",
+          "rule_result_id": "V3SD5-D:ssh-v3-rule",
+          "ml_result_id": "V3SD5-D:frozen-ssh-ml",
+          "disagreement": true,
+          "reason_codes": [
+            "rule_match",
+            "ml_no_match"
+          ],
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-D.log#L2",
+            "tests/fixtures/V3SD5-D.log#L5",
+            "tests/fixtures/V3SD5-D.log#L7"
+          ]
+        },
+        "context": {
+          "policy_version": "ssh-context-v0",
+          "observation_id": "V3SD5-D",
+          "rule_result_id": "V3SD5-D:ssh-v3-rule",
+          "ml_result_id": "V3SD5-D:frozen-ssh-ml",
+          "hybrid_finding_id": "V3SD5-D:ssh-or-v1",
+          "underlying_finding_status": "finding",
+          "underlying_priority": "medium",
+          "context_status": "approved_matching",
+          "context_ref": "lab-schedule:SSH-CTX-D5-2",
+          "status": "expected_authorized_activity",
+          "priority": "informational",
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-D.log#L2",
+            "tests/fixtures/V3SD5-D.log#L5",
+            "tests/fixtures/V3SD5-D.log#L7"
+          ]
+        }
+      },
+      "review_intent_label": "benign_unusual"
+    },
+    {
+      "case_id": "V3SD5-E",
+      "group_id": "ssh-20261203-run05",
+      "source": "tests/fixtures/V3SD5-E.log",
+      "source_sha256": "8dcb22b94cb70f24e152a46bc509148fff31803777ce05737c55fcd3c94617ea",
+      "construction_intent_label": "simulated_attack",
+      "observed_failed_password_count": 2,
+      "baseline_v2_rule": {
+        "detector_id": "ssh_password_failures_then_success_ordered_v2",
+        "status": "no_match",
+        "evidence_event_ids": []
+      },
+      "v3": {
+        "rule": {
+          "result_id": "V3SD5-E:ssh-v3-rule",
+          "observation_id": "V3SD5-E",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T16:08:08Z",
+          "window_end_utc": "2026-12-03T16:13:08Z",
+          "detector_id": "ssh_two_password_failures_then_success_ordered_v3",
+          "detector_version": "sha256:28197a1d27c33502ce19c0792568ee3334cf8ed1ecf4a7c150980cd8ff532a6c",
+          "status": "matched",
+          "score_type": "boolean",
+          "score": 1,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-E.log#L2",
+            "tests/fixtures/V3SD5-E.log#L6",
+            "tests/fixtures/V3SD5-E.log#L8"
+          ]
+        },
+        "ml": {
+          "result_id": "V3SD5-E:frozen-ssh-ml",
+          "observation_id": "V3SD5-E",
+          "case_type": "authentication",
+          "window_start_utc": "2026-12-03T16:08:08Z",
+          "window_end_utc": "2026-12-03T16:13:08Z",
+          "detector_id": "ssh_auth_logistic_ordered_candidate",
+          "detector_version": "ssh-logreg-v0-c3b754d454d7",
+          "status": "no_match",
+          "score_type": "candidate_score",
+          "score": 0.3683173634162064,
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-E.log#L2",
+            "tests/fixtures/V3SD5-E.log#L6",
+            "tests/fixtures/V3SD5-E.log#L8"
+          ]
+        },
+        "hybrid": {
+          "finding_id": "V3SD5-E:ssh-or-v1",
+          "observation_id": "V3SD5-E",
+          "policy_version": "ssh-or-v1",
+          "status": "finding",
+          "priority": "medium",
+          "rule_result_id": "V3SD5-E:ssh-v3-rule",
+          "ml_result_id": "V3SD5-E:frozen-ssh-ml",
+          "disagreement": true,
+          "reason_codes": [
+            "rule_match",
+            "ml_no_match"
+          ],
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-E.log#L2",
+            "tests/fixtures/V3SD5-E.log#L6",
+            "tests/fixtures/V3SD5-E.log#L8"
+          ]
+        },
+        "context": {
+          "policy_version": "ssh-context-v0",
+          "observation_id": "V3SD5-E",
+          "rule_result_id": "V3SD5-E:ssh-v3-rule",
+          "ml_result_id": "V3SD5-E:frozen-ssh-ml",
+          "hybrid_finding_id": "V3SD5-E:ssh-or-v1",
+          "underlying_finding_status": "finding",
+          "underlying_priority": "medium",
+          "context_status": "context_mismatch",
+          "context_ref": null,
+          "status": "needs_review",
+          "priority": "medium",
+          "evidence_event_ids": [
+            "tests/fixtures/V3SD5-E.log#L2",
+            "tests/fixtures/V3SD5-E.log#L6",
+            "tests/fixtures/V3SD5-E.log#L8"
+          ]
+        }
+      },
+      "review_intent_label": "simulated_attack"
+    }
+  ]
+}
