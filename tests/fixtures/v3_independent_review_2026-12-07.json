@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "review_status": "user_confirmed_independent_results",
+  "provenance": {
+    "source": "user-forwarded final reviewer response",
+    "user_confirmation_date": "2026-12-08",
+    "user_confirmation": "The user states these are the reviewer's independent results. A prior table was generated with GPT assistance; this corrected response supersedes it. The reviewer ID for V3ND3-A is reviewer.",
+    "reviewer_identity_independently_verified": false,
+    "packet_isolation_independently_verified": false,
+    "note": "The project records the user's confirmation but cannot independently authenticate the reviewer or verify which materials the reviewer saw. All rows were supplied with reviewed_at_utc 2026-12-07T11:15:27Z; timestamps are preserved as provided."
+  },
+  "packets": [
+    "docs/ssh-20261203-run04-review-packet.md",
+    "docs/ssh-20261203-run05-review-packet.md",
+    "docs/network-dev-20261203-run01-review-packet.md",
+    "docs/network-dev-20261203-run03-review-packet.md"
+  ],
+  "reviews": [
+    {"group_id":"ssh-20261203-run04","case_id":"V3SD4-A","label":"benign","short_basis":"Запись оператора подтверждает обычный разрешённый вход. L1 фиксирует успешную аутентификацию без предшествующих ошибок, L2–L3 — открытие и закрытие сессии.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"ssh-20261203-run04","case_id":"V3SD4-B","label":"benign_unusual","short_basis":"Две неудачные попытки (L3, L6) завершились успешным входом (L8). Оператор подтверждает разрешённое действие, соответствующее предварительному расписанию SSH-CTX-D4-2.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"ssh-20261203-run04","case_id":"V3SD4-C","label":"benign_unusual","short_basis":"В L2, L5 и L9 зафиксированы три ошибки пароля, после которых выполнена успешная авторизация (L11). Действия соответствуют записи оператора и расписанию SSH-CTX-D4-3.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"ssh-20261203-run04","case_id":"V3SD4-D","label":"simulated_attack","short_basis":"Два отказа при аутентификации (L3, L7) сменились успешным входом (L9). Оператор характеризует последовательность как контролируемую учебную имитацию подбора учётных данных.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"ssh-20261203-run04","case_id":"V3SD4-E","label":"simulated_attack","short_basis":"Три неудачные попытки (L3, L7, L10) и последующая успешная авторизация (L12) соответствуют описанной оператором учебной симуляции неразрешённого подбора пароля.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"ssh-20261203-run05","case_id":"V3SD5-A","label":"benign","short_basis":"Разрешённый пользователь допустил одну ошибку пароля (L3), затем успешно вошёл (L5). Оператор не описывает попытку подбора; единичная ошибка соответствует обычной авторизации.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"ssh-20261203-run05","case_id":"V3SD5-B","label":"benign_unusual","short_basis":"Четыре отказа (L2, L5, L9, L12) предшествовали успешному входу (L14). Несмотря на сходство с подбором пароля, действия подтверждены оператором и соответствуют расписанию SSH-CTX-D5-4.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"ssh-20261203-run05","case_id":"V3SD5-C","label":"simulated_attack","short_basis":"L3, L6, L9 и L13 показывают четыре неудачные попытки, L15 — успешный вход. Запись оператора определяет этот эпизод как контролируемую имитацию несанкционированного подбора учётных данных.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"ssh-20261203-run05","case_id":"V3SD5-D","label":"benign_unusual","short_basis":"Две ошибки пароля (L2, L5) завершились успешной авторизацией (L7). Последовательность согласуется с разрешённым упражнением SSH-CTX-D5-2 и записью оператора.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"ssh-20261203-run05","case_id":"V3SD5-E","label":"simulated_attack","short_basis":"Журнал содержит два отказа (L2, L6) и успешный вход (L8). По записи оператора это учебная имитация подбора учётных данных, а не обычное упражнение по расписанию.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"network-dev-20261203-run01","case_id":"V3ND1-A","label":"benign","short_basis":"L1–L30 показывают 30 завершённых соединений (SF) с чередованием портов 33080 и 33081 за короткий интервал. Поведение выглядит интенсивным, но оператор подтверждает разрешённые подключения к локальным сервисам.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"network-dev-20261203-run01","case_id":"V3ND1-B","label":"benign_unusual","short_basis":"L31–L36 фиксируют шесть быстрых отклонённых подключений (REJ) к портам 33100–33105. Активность согласуется с разрешённой инвентаризацией по расписанию NET-CTX-D1-2.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"network-dev-20261203-run01","case_id":"V3ND1-C","label":"simulated_attack","short_basis":"В L37–L42 отражена быстрая проверка шести закрытых портов 33200–33205. Оператор определяет событие как учебную имитацию неразрешённого сканирования вне запланированных интервалов.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"network-dev-20261203-run01","case_id":"V3ND1-D","label":"benign_unusual","short_basis":"Семь отклонённых подключений к портам 33300–33306 (L43–L49) выполнялись последовательно с интервалами около 2,5 секунды. Действия соответствуют записи оператора и расписанию NET-CTX-D1-4.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"network-dev-20261203-run01","case_id":"V3ND1-E","label":"simulated_attack","short_basis":"L50–L56 демонстрируют семь отклонённых соединений с последовательными портами 33400–33406. По информации оператора, это контролируемая имитация незапланированного неразрешённого перебора портов.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"network-dev-20261203-run03","case_id":"V3ND3-A","label":"benign_unusual","short_basis":"L1–L24 содержат 24 завершённых соединения с двумя сервисами, затем L25–L30 показывают шесть отклонённых попыток к портам 34090–34095. Смешанная активность может выглядеть подозрительно, однако оператор подтверждает её разрешённый характер.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"network-dev-20261203-run03","case_id":"V3ND3-B","label":"benign_unusual","short_basis":"Девять отклонённых соединений (L31–L39) направлены на последовательные порты 34100–34108 с интервалами около четырёх секунд. Проверка соответствует расписанию NET-CTX-D3-2 и записи оператора.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"network-dev-20261203-run03","case_id":"V3ND3-C","label":"simulated_attack","short_basis":"L40–L48 показывают медленный последовательный перебор девяти закрытых портов 34200–34208. Оператор документирует контролируемую имитацию неразрешённой активности вне установленного расписания.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"network-dev-20261203-run03","case_id":"V3ND3-D","label":"benign_unusual","short_basis":"В L49–L56 зафиксированы восемь быстрых отклонённых подключений к портам 34300–34307. Проверка согласуется с разрешённой инвентаризацией NET-CTX-D3-4.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"},
+    {"group_id":"network-dev-20261203-run03","case_id":"V3ND3-E","label":"simulated_attack","short_basis":"Строки L57–L64 отражают восемь быстрых отклонённых подключений к последовательным портам 34400–34407. Оператор подтверждает учебную имитацию незапланированного неразрешённого сканирования. Непоследовательные номера строк не нарушают хронологию событий.","reviewer_id":"reviewer","reviewed_at_utc":"2026-12-07T11:15:27Z"}
+  ]
+}

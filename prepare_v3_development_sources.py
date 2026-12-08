@@ -44,7 +44,7 @@ def prepare_ssh(group, source_root, schedule_path=None):
     offset = offset[:3] + ":" + offset[3:]
     manifest = {"schema_version": 1, "group_id": group, "split": "development", "episodes": []}
     labels = {"schema_version": 1, "group_id": group,
-              "label_basis": "predeclared laboratory actions; independent review pending", "intent_labels": {}}
+              "label_basis": "predeclared laboratory actions; reviewer intent labels are stored separately", "intent_labels": {}}
     targets = {}
     sections = []
     for declared, actual in zip(plan["episodes"], receipt["episodes"]):
@@ -153,7 +153,7 @@ def prepare_network(group, source_root, schedule_path=None):
                 "source": source_rel, "source_sha256": sha(source), "pcap_sha256": receipt["pcap_sha256"],
                 "episodes": manifest_episodes}
     labels = {"schema_version": 1, "group_id": group,
-              "label_basis": "predeclared laboratory actions; independent review pending",
+              "label_basis": "predeclared laboratory actions; reviewer intent labels are stored separately",
               "intent_labels": intent, "behavior_labels": behavior}
     targets = {
         ROOT / source_rel: source,

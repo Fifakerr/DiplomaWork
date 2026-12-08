@@ -275,8 +275,10 @@ fixes the behavior targets, candidate rules/model settings, and later
 validation decision before new data are scored.
 The [v3 development capture result](docs/V3_DEVELOPMENT_CAPTURE_RESULT_2026-12-03.md)
 records 20 complete controlled cases across two SSH and two network groups,
-their source audits, and the excluded partial attempts. Independent review
-and v3 candidate fitting are the next gates; these sources are not a v3
+their source audits, and the excluded partial attempts. The user-confirmed
+independent review response and the V3ND3-A intent disagreement are recorded
+in [the review result](docs/V3_DEVELOPMENT_REVIEW_2026-12-07.md). Fixed v3
+candidate fitting and later validation remain; these sources are not a v3
 held-out evaluation.
 
 ## Combined offline analyst view

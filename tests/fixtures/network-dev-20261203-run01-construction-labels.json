@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "group_id": "network-dev-20261203-run01",
-  "label_basis": "predeclared laboratory actions; independent review pending",
+  "label_basis": "predeclared laboratory actions; independent review recorded separately",
   "intent_labels": {
     "V3ND1-A": "benign",
     "V3ND1-B": "benign_unusual",

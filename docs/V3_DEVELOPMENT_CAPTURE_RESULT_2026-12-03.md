@@ -1,9 +1,9 @@
 # v3 development source capture — 3 December 2026
 
-**Status:** source collection and integrity checks complete. Independent
-review, v3 model fitting, and validation have not yet taken place. These
-captures are small, controlled localhost exercises, not an estimate of SOC
-detection accuracy.
+**Status:** source collection, integrity checks, and user-confirmed
+independent review response are recorded. Fixed v3 candidate fitting and
+validation remain. These captures are small, controlled localhost
+exercises, not an estimate of SOC detection accuracy.
 
 ## Complete development groups
 
@@ -52,14 +52,11 @@ restored to their original 20 minutes for AC and battery.
 
 ## Next evidence gates
 
-1. Have a reviewer independently label each of the 20 cases from the four
-   review packets only, with line references, reviewer ID, and actual UTC
-   completion time. The reviewer must not see construction labels, example
-   answers, detector outputs, or the candidate registry during review.
-2. Record the review provenance and disagreements without treating the
-   construction labels as independent ground truth. Keep observable behavior
-   separate from intent and authorisation.
-3. Implement and fit only the [registered v3 candidates](V3_CANDIDATE_REGISTRY_2026-12-03.md)
+1. The user forwarded the reviewer response and confirmed it is the
+   independent result; see the [review record](V3_DEVELOPMENT_REVIEW_2026-12-07.md).
+   The sole difference from the construction intent labels is V3ND3-A,
+   preserved as a review disagreement.
+2. Implement and fit only the [registered v3 candidates](V3_CANDIDATE_REGISTRY_2026-12-03.md)
    on these complete development groups. Freeze source, code, feature, model,
    and threshold hashes before collecting later validation groups.
 
