@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 /lab_inbox/
 /demo/unified_offline_dashboard/chrome_preview_profile/
+/.codex-predefense-build/
